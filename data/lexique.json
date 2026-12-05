@@ -323,7 +323,8 @@
       "dépôts? de garantie",
       "recettes? d'entraînement",
       "recettes? écrites? à l'avance",
-      "puissance du modèle"
+      "puissance du modèle",
+      "apprennent au modèle"
     ],
     "en": [
       "embedding models?",

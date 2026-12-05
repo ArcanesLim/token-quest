@@ -2014,13 +2014,13 @@
       "en": {
         "term": "RAG",
         "question": "What does retrieval-augmented generation (RAG) do?",
-        "correct": "Adds relevant passages from your own sources to the prompt",
+        "correct": "Gives the model the relevant passages from your documents as context",
         "distractors": [
           "Retrains the model on your documents every time a question is asked",
           "Writes an answer first, then searches the web to decorate it with links",
           "Compresses your whole document library into the model's context window"
         ],
-        "principle": "A model does not know your documents: it learned from public text up to a certain date. RAG, retrieval-augmented generation, works around this without changing the model. When a question arrives, software first searches your sources (handbook, product sheets, contracts) for the few passages that look relevant, then pastes them into the prompt along with the question. The model then answers based on those passages, like an employee handed the right page of the binder. Nothing is retrained: you just keep the documents up to date.",
+        "principle": "A model does not know your documents: it learned from public text up to a certain date. RAG, retrieval-augmented generation, works around this without changing the model. In practice it is context: you provide your documents once (handbook, product sheets, contracts), then for each question the software picks the few relevant passages and passes them to the model along with your question, without them ever showing in your input box. The model then answers based on those passages, like an employee handed the right page of the binder. Nothing is retrained: you just keep the documents up to date.",
         "example": "An online shop's customer service has 300 help articles. A customer writes: “Can I return shoes I've worn once?” The software finds the 3 closest passages, including the returns policy (“30 days, unworn items”), and adds them to the prompt. The model replies: “Sorry, returns are only accepted for unworn items, within 30 days.” If the policy changes tomorrow, you edit the article, not the model.",
         "pitfall": "Believing RAG “teaches” your documents to the model. It only shows the model a few excerpts for each question: if the right passage isn't found, the model can't use it.",
         "practice": "Before launching an assistant on your documents, clean them up: delete outdated versions and duplicates, since the system can retrieve an old policy just as easily as the new one. Ask for every answer to cite its source, so you can check in one click where it comes from."
@@ -2028,13 +2028,13 @@
       "fr": {
         "term": "RAG (génération augmentée par récupération)",
         "question": "Que fait la génération augmentée par récupération (RAG) ?",
-        "correct": "Elle ajoute au prompt les passages pertinents de tes propres sources",
+        "correct": "Elle donne au modèle, comme contexte, les passages de tes documents utiles à ta question",
         "distractors": [
           "Elle réentraîne le modèle sur tes documents à chaque question posée",
           "Elle rédige d'abord une réponse, puis cherche sur le web des liens pour l'illustrer",
-          "Elle compresse toute ta bibliothèque de documents dans la fenêtre de contexte du modèle"
+          "Elle compresse toute ta bibliothèque de documents pour la faire tenir dans la fenêtre de contexte du modèle"
         ],
-        "principle": "Un modèle ne connaît pas tes documents : il a appris sur des textes publics, jusqu'à une certaine date. Le RAG (génération augmentée par récupération) contourne ce problème sans modifier le modèle. Quand une question arrive, un logiciel cherche d'abord dans tes sources (manuel, fiches produits, contrats) les quelques passages qui semblent pertinents, puis les colle dans le prompt avec la question. Le modèle répond alors en s'appuyant sur ces passages, comme un employé à qui l'on tend la bonne page du classeur. Rien n'est réentraîné : il suffit de tenir les documents à jour.",
+        "principle": "Un modèle ne connaît pas tes documents : il a appris sur des textes publics, jusqu'à une certaine date. Le RAG (génération augmentée par récupération) contourne ce problème sans modifier le modèle. Concrètement, c'est du contexte : tu fournis tes documents une fois (manuel, fiches produits, contrats), puis à chaque question le logiciel en choisit les quelques passages pertinents et les transmet au modèle avec ta question, sans que tu les voies dans ta fenêtre de saisie. Le modèle répond alors en s'appuyant sur ces passages, comme un employé à qui l'on tend la bonne page du classeur. Rien n'est réentraîné : il suffit de tenir les documents à jour.",
         "example": "Le service client d'une boutique en ligne dispose de 300 fiches d'aide. Une cliente écrit : « Puis-je retourner des chaussures portées une fois ? ». Le logiciel retrouve les 3 passages les plus proches, dont celui de la politique de retour (« 30 jours, articles non portés »), et les ajoute au prompt. Le modèle répond : « Désolé, les retours ne sont possibles que pour les articles non portés, sous 30 jours. » Si la politique change demain, on modifie la fiche, pas le modèle.",
         "pitfall": "Croire que le RAG « apprend » tes documents au modèle. Il ne fait que lui en montrer quelques extraits à chaque question : si le bon passage n'est pas trouvé, le modèle ne peut pas s'en servir.",
         "practice": "Avant de lancer un assistant sur tes documents, fais le ménage : supprime les versions périmées et les doublons, car le système peut retrouver une ancienne politique aussi bien que la nouvelle. Demande que chaque réponse cite sa source, pour vérifier en un clic d'où elle vient."

@@ -1,6 +1,6 @@
 # CLAUDE.md — token-quest
 
-Token Quest : jeu de QCM en anglais pour apprendre le fonctionnement de l'IA, du code et des workflows IA. Usage personnel de Cedric, société Arcanes.
+Token Quest : jeu de QCM en anglais et en français (sélecteur FR | EN) pour apprendre le fonctionnement de l'IA, du code et des workflows IA. Usage personnel de Cedric, société Arcanes.
 Règles communes : `~/Developer/CLAUDE.md`. Setup et format des questions : `README.md`.
 Projet Dropbox : `/Users/cedricroos/Dropbox/Societes/Arcanes lim srl 100% cedric/1. Portefeuille/IA developer/` (contexte : son `0. Contexte IA/`).
 Roadmap (jamais dans Git) : `/Users/cedricroos/Dropbox/Societes/Arcanes lim srl 100% cedric/1. Portefeuille/IA developer/1. Opérations/roadmap-token-quest.md`.
@@ -9,12 +9,13 @@ Roadmap (jamais dans Git) : `/Users/cedricroos/Dropbox/Societes/Arcanes lim srl 
 - Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Yarn 1.
 - Next.js 16 diffère des versions connues : lire `node_modules/next/dist/docs/` avant de coder (voir `AGENTS.md`, réécrit par `next dev` : le committer tel quel).
 - Export statique (`output: "export"`) : `yarn build` produit `out/`. Aucun serveur, aucune base de données, aucune variable d'environnement. `cacheComponents` et `partialPrefetching` sont incompatibles avec l'export statique.
-- Questions : `data/questions.json`, source unique du jeu, sans lien automatique avec l'abécédaire Dropbox (`/Users/cedricroos/Dropbox/Formation/Abecedaire-IA-Web/`).
+- Questions : `data/questions.json`, source unique du jeu, sans lien automatique avec l'abécédaire Dropbox (`/Users/cedricroos/Dropbox/Formation/Abecedaire-IA-Web/`). Bilingue : chaque thème et chaque question portent un bloc `en` et un bloc `fr` (format dans `README.md`).
+- Langue de l'interface : `lib/lang.ts` (langue du navigateur à la première visite, puis choix mémorisé, clé `token-quest:lang`) ; textes de l'interface dans `lib/i18n.ts` ; sélecteur `components/LanguageToggle.tsx`. Le titre de l'onglet est rendu par `components/TokenQuest.tsx` (pas dans les métadonnées de `app/layout.tsx`, que Next.js réapplique après coup).
 - Progression du joueur : `localStorage` du navigateur uniquement (clé `token-quest:v1`, `lib/progress.ts`).
 
 ## Contrôles automatiques
 - `yarn build` enchaîne `scripts/validate-questions.mjs` (contrôle de `data/questions.json`), `eslint`, puis `next build`. Un échec bloque le déploiement Vercel ; la version précédente reste en ligne.
-- Le contrôle avertit (sans bloquer) quand une bonne réponse est nettement plus longue que les mauvaises, et **bloque** si la bonne réponse est la plus longue dans plus de 40 % des questions (au hasard : 25 %). Sans cette règle, choisir toujours la réponse la plus longue donnait 87 % de réussite (constat de la relecture du 05/12/2026).
+- Le contrôle **bloque** si une question n'a pas ses deux langues, ou si la bonne réponse est la plus longue dans plus de 40 % des questions dans l'une des deux langues (au hasard : 25 %). Sans cette règle, choisir toujours la réponse la plus longue donnait 87 % de réussite (constat de la relecture du 05/12/2026). Il avertit (sans bloquer) quand une bonne réponse est nettement plus longue que les mauvaises, et quand un texte français a une espace ordinaire avant « : ; ? ! % ».
 
 ## Déploiement
 - Branche principale : `master`.
@@ -28,5 +29,5 @@ Roadmap (jamais dans Git) : `/Users/cedricroos/Dropbox/Societes/Arcanes lim srl 
 - E-mail Git du dépôt : `cedric@snootme.com`, réglé en local (`git config --local`).
 
 ## Contenu
-- Questions en anglais, niveau pointu et professionnel. Exemples génériques : jamais snootme.com ni détail d'infrastructure réelle (l'adresse du jeu est publique, même si le site n'est pas indexé).
+- Questions en anglais et en français, niveau pointu et professionnel. Français : vocabulaire de l'abécédaire (application web, modèle de langage, prompt, dépôt, déploiement, point de terminaison, base de données, environnement de développement / de recette / de production ; jamais « repo », « app », « la base », « mise en prod »), tutoiement, terme anglais rappelé entre parenthèses dans le champ `term` (« Dépôt (repository) »), espaces insécables (U+00A0 avant « : % » et dans « », U+202F avant « ; ? ! »). Exemples génériques : jamais snootme.com ni détail d'infrastructure réelle (l'adresse du jeu est publique, même si le site n'est pas indexé).
 - Chaque question : une seule bonne réponse défendable, trois mauvaises réponses plausibles et de longueur comparable, explication de deux phrases environ.

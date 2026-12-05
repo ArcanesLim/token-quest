@@ -1,6 +1,6 @@
 # Token Quest
 
-Jeu de questionnaire à choix multiples, en anglais, pour apprendre le fonctionnement de l'IA, du code et des workflows IA. Usage personnel, société Arcanes.
+Jeu de questionnaire à choix multiples, en anglais et en français (sélecteur FR | EN), pour apprendre le fonctionnement de l'IA, du code et des workflows IA. Usage personnel, société Arcanes.
 
 En ligne : https://token-quest-roan.vercel.app (tout push sur `master` y est déployé par Vercel, projet `token-quest` de l'équipe « Advizio »).
 
@@ -23,7 +23,18 @@ Enchaîne le contrôle des questions (`yarn validate`), le lint (`yarn lint`) et
 
 ## Ajouter une question
 
-Ajouter un objet dans la liste `questions` de `data/questions.json` :
+Ajouter un objet dans la liste `questions` de `data/questions.json`, avec ses deux langues :
+
+```json
+{
+  "id": "web-026",
+  "theme": "web",
+  "level": "practitioner",
+  "type": "scenario",
+  "en": { "term": "…", "question": "…", "correct": "…", "distractors": ["…", "…", "…"], "explanation": "…" },
+  "fr": { "term": "… (terme anglais)", "question": "…", "correct": "…", "distractors": ["…", "…", "…"], "explanation": "…" }
+}
+```
 
 | Champ | Contenu |
 |---|---|
@@ -31,16 +42,17 @@ Ajouter un objet dans la liste `questions` de `data/questions.json` :
 | `theme` | Un `id` de la liste `themes` (`llm`, `prompting`, `agents`, `coding`, `web`, `security`) |
 | `level` | `basics`, `practitioner` ou `expert` |
 | `type` | `definition`, `distinction` ou `scenario` |
-| `term` | Le terme travaillé, affiché sous l'explication |
+| `term` | Le terme travaillé, affiché sous l'explication ; en français, suivi du terme anglais entre parenthèses |
 | `question` | L'énoncé |
 | `correct` | La bonne réponse |
 | `distractors` | Exactement 3 mauvaises réponses, plausibles et de longueur comparable |
 | `explanation` | Deux phrases environ, affichées après la réponse |
 
-Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonne réponse ne doit pas être systématiquement la plus longue (le build bloque au-delà de 40 % des questions). Un nouveau thème s'ajoute dans la liste `themes` (`id`, `label`, `description`), sans toucher au code.
+Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonne réponse ne doit pas être systématiquement la plus longue (le build bloque au-delà de 40 % des questions, dans chaque langue). En français : vocabulaire de l'abécédaire, tutoiement, espace insécable avant « : ; ? ! % » (le contrôle avertit sinon). Un nouveau thème s'ajoute dans la liste `themes` (`id`, puis `en` et `fr` avec `label` et `description`), sans toucher au code.
 
 ## Fonctionnement
 
 - `app/page.tsx` affiche `components/TokenQuest.tsx`, qui enchaîne trois écrans : accueil (`Home`), partie (`Play`), résultats (`Results`).
 - `lib/deck.ts` tire 10 questions au hasard, en favorisant celles ratées et jamais vues (répétition espacée simplifiée).
-- `lib/progress.ts` garde la progression dans le navigateur (`localStorage`) : rien n'est envoyé à un serveur.
+- `lib/progress.ts` garde la progression dans le navigateur (`localStorage`) : rien n'est envoyé à un serveur. Elle est commune aux deux langues.
+- `lib/lang.ts` et `lib/i18n.ts` gèrent la langue (celle du navigateur à la première visite, puis le choix du sélecteur) et les textes de l'interface.

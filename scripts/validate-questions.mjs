@@ -1,8 +1,10 @@
 // Contrôle de data/questions.json, lancé avant chaque build (yarn validate).
 // Une erreur bloque le build, donc le déploiement Vercel : la version précédente reste en ligne.
+// Chaque thème et chaque question doivent exister en anglais (en) et en français (fr).
 import { readFileSync } from "node:fs";
 
 const FILE = new URL("../data/questions.json", import.meta.url);
+const LANGS = ["en", "fr"];
 const LEVELS = ["basics", "practitioner", "expert"];
 const TYPES = ["definition", "distinction", "scenario"];
 const errors = [];
@@ -23,12 +25,16 @@ if (!Array.isArray(data.questions) || data.questions.length === 0) errors.push("
 
 const themeIds = new Set();
 for (const theme of data.themes ?? []) {
-  if (!isText(theme.id) || !isText(theme.label) || !isText(theme.description)) {
-    errors.push(`Thème incomplet : ${JSON.stringify(theme)}`);
-  } else if (themeIds.has(theme.id)) {
-    errors.push(`Thème en double : ${theme.id}`);
-  } else {
-    themeIds.add(theme.id);
+  if (!isText(theme.id)) {
+    errors.push(`Thème sans identifiant : ${JSON.stringify(theme)}`);
+    continue;
+  }
+  if (themeIds.has(theme.id)) errors.push(`Thème en double : ${theme.id}`);
+  themeIds.add(theme.id);
+  for (const lang of LANGS) {
+    if (!isText(theme[lang]?.label) || !isText(theme[lang]?.description)) {
+      errors.push(`Thème ${theme.id} : « label » ou « description » manquant en ${lang}.`);
+    }
   }
 }
 
@@ -41,32 +47,54 @@ for (const [i, q] of (data.questions ?? []).entries()) {
   if (!themeIds.has(q.theme)) errors.push(`${where} : thème inconnu « ${q.theme} ».`);
   if (!LEVELS.includes(q.level)) errors.push(`${where} : niveau inconnu « ${q.level} » (${LEVELS.join(", ")}).`);
   if (!TYPES.includes(q.type)) errors.push(`${where} : type inconnu « ${q.type} » (${TYPES.join(", ")}).`);
-  for (const field of ["term", "question", "correct", "explanation"]) {
-    if (!isText(q[field])) errors.push(`${where} : champ « ${field} » manquant ou vide.`);
-  }
-  if (!Array.isArray(q.distractors) || q.distractors.length !== 3 || !q.distractors.every(isText)) {
-    errors.push(`${where} : « distractors » doit contenir exactement 3 mauvaises réponses.`);
-    continue;
-  }
-  const choices = [q.correct, ...q.distractors].map((c) => String(c).trim().toLowerCase());
-  if (new Set(choices).size !== choices.length) errors.push(`${where} : deux réponses identiques.`);
 
-  // Avertissement (non bloquant) : une bonne réponse nettement plus longue que les autres se devine.
-  const avg = q.distractors.reduce((sum, d) => sum + d.length, 0) / 3;
-  if (q.correct.length > avg * 1.5) {
-    warnings.push(`${where} : bonne réponse ${Math.round(q.correct.length / avg * 10) / 10}× plus longue que les mauvaises (se devine).`);
+  for (const lang of LANGS) {
+    const t = q[lang];
+    if (!t || typeof t !== "object") {
+      errors.push(`${where} : textes manquants en ${lang}.`);
+      continue;
+    }
+    for (const field of ["term", "question", "correct", "explanation"]) {
+      if (!isText(t[field])) errors.push(`${where} (${lang}) : champ « ${field} » manquant ou vide.`);
+    }
+    if (!Array.isArray(t.distractors) || t.distractors.length !== 3 || !t.distractors.every(isText)) {
+      errors.push(`${where} (${lang}) : « distractors » doit contenir exactement 3 mauvaises réponses.`);
+      continue;
+    }
+    if (!isText(t.correct)) continue;
+    const choices = [t.correct, ...t.distractors].map((c) => c.trim().toLowerCase());
+    if (new Set(choices).size !== choices.length) errors.push(`${where} (${lang}) : deux réponses identiques.`);
+
+    // Avertissement (non bloquant) : typographie française, espace insécable avant « : ; ? ! % » et dans « ».
+    if (lang === "fr") {
+      for (const text of [t.question, t.correct, ...t.distractors, t.explanation, t.term]) {
+        if (/ [:;?!%»]|« /.test(text)) {
+          warnings.push(`${where} (fr) : espace ordinaire avant une ponctuation (mettre une espace insécable) : « ${text.slice(0, 50)}… »`);
+          break;
+        }
+      }
+    }
+
+    // Avertissement (non bloquant) : une bonne réponse nettement plus longue que les autres se devine.
+    const avg = t.distractors.reduce((sum, d) => sum + d.length, 0) / 3;
+    if (t.correct.length > avg * 1.5) {
+      warnings.push(`${where} (${lang}) : bonne réponse ${Math.round((t.correct.length / avg) * 10) / 10}× plus longue que les mauvaises (se devine).`);
+    }
   }
 }
 
-// Biais de longueur sur toute la banque : si la bonne réponse est trop souvent la plus longue,
-// un joueur qui choisit toujours la réponse la plus longue marque des points sans rien savoir.
+// Biais de longueur sur toute la banque, langue par langue : si la bonne réponse est trop souvent
+// la plus longue, un joueur qui choisit toujours la réponse la plus longue marque sans rien savoir.
 // Au hasard, la bonne réponse serait la plus longue dans environ 25 % des questions.
-const complete = (data.questions ?? []).filter((q) => isText(q.correct) && Array.isArray(q.distractors) && q.distractors.every(isText));
-if (complete.length > 0) {
-  const longest = complete.filter((q) => q.correct.length > Math.max(...q.distractors.map((d) => d.length))).length;
+for (const lang of LANGS) {
+  const complete = (data.questions ?? [])
+    .map((q) => q[lang])
+    .filter((t) => t && isText(t.correct) && Array.isArray(t.distractors) && t.distractors.every(isText));
+  if (complete.length === 0) continue;
+  const longest = complete.filter((t) => t.correct.length > Math.max(...t.distractors.map((d) => d.length))).length;
   const share = Math.round((longest / complete.length) * 100);
   if (share > 40) {
-    errors.push(`biais de longueur : la bonne réponse est la plus longue dans ${share} % des questions (maximum 40 %). Allonger des mauvaises réponses ou raccourcir des bonnes.`);
+    errors.push(`biais de longueur (${lang}) : la bonne réponse est la plus longue dans ${share} % des questions (maximum 40 %). Allonger des mauvaises réponses ou raccourcir des bonnes.`);
   }
 }
 
@@ -78,6 +106,6 @@ if (errors.length > 0) {
 }
 
 const count = (key, value) => data.questions.filter((q) => q[key] === value).length;
-console.log(`✓ ${data.questions.length} questions valides.`);
+console.log(`✓ ${data.questions.length} questions valides, en anglais et en français.`);
 console.log(`  Thèmes : ${[...themeIds].map((t) => `${t} ${count("theme", t)}`).join(" · ")}`);
 console.log(`  Niveaux : ${LEVELS.map((l) => `${l} ${count("level", l)}`).join(" · ")}`);

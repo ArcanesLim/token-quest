@@ -123,8 +123,8 @@
           "estimate": true
         },
         {
-          "fr": "Plus de 16 000 processeurs graphiques H100 de Nvidia pour entraîner Llama 3.1 405B, la plus grande version de Llama 3.1.",
-          "en": "Over 16,000 Nvidia H100 graphics processors to train Llama 3.1 405B, the largest version of Llama 3.1.",
+          "fr": "Plus de 16 000 processeurs graphiques H100 de Nvidia pour entraîner Llama 3.1.",
+          "en": "More than 16,000 Nvidia H100 graphics processors to train Llama 3.1.",
           "source": "Meta",
           "url": "https://ai.meta.com/blog/meta-llama-3-1/",
           "date": "2024-07-23",

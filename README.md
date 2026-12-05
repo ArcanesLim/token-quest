@@ -1,0 +1,46 @@
+# Token Quest
+
+Jeu de questionnaire à choix multiples, en anglais, pour apprendre le fonctionnement de l'IA, du code et des workflows IA. Usage personnel, société Arcanes.
+
+En ligne : https://token-quest.vercel.app (tout push sur `master` y est déployé par Vercel).
+
+## Lancer en local
+
+```bash
+yarn install
+yarn dev
+```
+
+Puis ouvrir http://localhost:3000.
+
+## Vérifier avant de pousser
+
+```bash
+yarn build
+```
+
+Enchaîne le contrôle des questions (`yarn validate`), le lint (`yarn lint`) et l'export statique dans `out/`. Vercel lance la même commande : une erreur bloque le déploiement et laisse la version précédente en ligne.
+
+## Ajouter une question
+
+Ajouter un objet dans la liste `questions` de `data/questions.json` :
+
+| Champ | Contenu |
+|---|---|
+| `id` | Identifiant unique au format `theme-001` |
+| `theme` | Un `id` de la liste `themes` (`llm`, `prompting`, `agents`, `coding`, `web`, `security`) |
+| `level` | `basics`, `practitioner` ou `expert` |
+| `type` | `definition`, `distinction` ou `scenario` |
+| `term` | Le terme travaillé, affiché sous l'explication |
+| `question` | L'énoncé |
+| `correct` | La bonne réponse |
+| `distractors` | Exactement 3 mauvaises réponses, plausibles et de longueur comparable |
+| `explanation` | Deux phrases environ, affichées après la réponse |
+
+Les réponses sont mélangées à chaque affichage. Un nouveau thème s'ajoute dans la liste `themes` (`id`, `label`, `description`), sans toucher au code.
+
+## Fonctionnement
+
+- `app/page.tsx` affiche `components/TokenQuest.tsx`, qui enchaîne trois écrans : accueil (`Home`), partie (`Play`), résultats (`Results`).
+- `lib/deck.ts` tire 10 questions au hasard, en favorisant celles ratées et jamais vues (répétition espacée simplifiée).
+- `lib/progress.ts` garde la progression dans le navigateur (`localStorage`) : rien n'est envoyé à un serveur.

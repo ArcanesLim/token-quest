@@ -637,8 +637,8 @@
       },
       "figures": [
         {
-          "fr": "1 million de tokens (des morceaux de mots), soit environ 555 000 mots anglais selon Anthropic : la context window de tous les LLM Claude actuels, contre 200 000 tokens pour Claude Opus 4.5 un an plus tôt.",
-          "en": "1 million tokens (chunks of words), about 555,000 English words according to Anthropic: the context window of every current Claude LLM, up from 200,000 tokens for Claude Opus 4.5 a year earlier.",
+          "fr": "1 million de tokens (des morceaux de mots), soit environ 555 000 mots anglais : la context window de tous les LLM Claude actuels, contre 200 000 tokens pour Claude Opus 4.5 un an plus tôt.",
+          "en": "1 million tokens (chunks of words), about 555,000 English words: the context window of every current Claude LLM, up from 200,000 tokens for Claude Opus 4.5 a year earlier.",
           "source": "Anthropic",
           "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
           "date": "2026-12-05",

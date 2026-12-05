@@ -54,9 +54,10 @@ for (const [i, q] of (data.questions ?? []).entries()) {
       errors.push(`${where} : textes manquants en ${lang}.`);
       continue;
     }
-    for (const field of ["term", "question", "correct", "explanation"]) {
+    for (const field of ["term", "question", "correct", "principle", "example", "practice"]) {
       if (!isText(t[field])) errors.push(`${where} (${lang}) : champ « ${field} » manquant ou vide.`);
     }
+    if (typeof t.pitfall !== "string") errors.push(`${where} (${lang}) : champ « pitfall » manquant (mettre "" s'il n'y a pas de piège).`);
     if (!Array.isArray(t.distractors) || t.distractors.length !== 3 || !t.distractors.every(isText)) {
       errors.push(`${where} (${lang}) : « distractors » doit contenir exactement 3 mauvaises réponses.`);
       continue;
@@ -67,8 +68,8 @@ for (const [i, q] of (data.questions ?? []).entries()) {
 
     // Avertissement (non bloquant) : typographie française, espace insécable avant « : ; ? ! % » et dans « ».
     if (lang === "fr") {
-      for (const text of [t.question, t.correct, ...t.distractors, t.explanation, t.term]) {
-        if (/ [:;?!%»]|« /.test(text)) {
+      for (const text of [t.question, t.correct, ...t.distractors, t.principle, t.example, t.pitfall, t.practice, t.term]) {
+        if (typeof text === "string" && / [:;?!%»]|« /.test(text)) {
           warnings.push(`${where} (fr) : espace ordinaire avant une ponctuation (mettre une espace insécable) : « ${text.slice(0, 50)}… »`);
           break;
         }

@@ -1,7 +1,9 @@
 // Contrôle de data/questions.json, lancé avant chaque build (yarn validate).
 // Une erreur bloque le build, donc le déploiement Vercel : la version précédente reste en ligne.
-// Chaque thème et chaque question doivent exister en anglais (en) et en français (fr).
+// Chaque thème et chaque question doivent exister en anglais (en) et en français (fr),
+// et respecter le lexique unique (scripts/lexique.mjs, data/lexique.json).
 import { readFileSync } from "node:fs";
+import { ecartsLexique } from "./lexique.mjs";
 
 const FILE = new URL("../data/questions.json", import.meta.url);
 const LANGS = ["en", "fr"];
@@ -34,6 +36,10 @@ for (const theme of data.themes ?? []) {
   for (const lang of LANGS) {
     if (!isText(theme[lang]?.label) || !isText(theme[lang]?.description)) {
       errors.push(`Thème ${theme.id} : « label » ou « description » manquant en ${lang}.`);
+      continue;
+    }
+    for (const ecart of [...ecartsLexique(theme[lang].label, lang), ...ecartsLexique(theme[lang].description, lang)]) {
+      errors.push(`Thème ${theme.id} (${lang}) : lexique, ${ecart}.`);
     }
   }
 }
@@ -63,6 +69,11 @@ for (const [i, q] of (data.questions ?? []).entries()) {
       continue;
     }
     if (!isText(t.correct)) continue;
+    for (const field of ["term", "question", "correct", "distractors", "principle", "example", "pitfall", "practice"]) {
+      for (const texte of [t[field]].flat()) {
+        for (const ecart of ecartsLexique(texte, lang)) errors.push(`${where} (${lang}) ${field} : lexique, ${ecart}.`);
+      }
+    }
     const choices = [t.correct, ...t.distractors].map((c) => c.trim().toLowerCase());
     if (new Set(choices).size !== choices.length) errors.push(`${where} (${lang}) : deux réponses identiques.`);
 

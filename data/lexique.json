@@ -1,0 +1,334 @@
+{
+  "_regle": "Lexique unique de Token Quest (décision de Cedric, 05/12/2026). Le jargon technique devenu générique garde sa forme d'origine : ni traduit ni remplacé par un synonyme. Il est expliqué une fois entre parenthèses à sa première apparition, puis toujours écrit tel quel. Le contrôle du build retire le contenu entre parenthèses, puis bloque tout synonyme interdit ci-dessous.",
+  "termes": [
+    {
+      "terme": "LLM",
+      "fr": "grand modèle de langage, le programme qui écrit le texte",
+      "en": "large language model, the program that writes the text"
+    },
+    {
+      "terme": "token",
+      "fr": "un morceau de mot",
+      "en": "a chunk of a word"
+    },
+    {
+      "terme": "prompt",
+      "fr": "tout le texte envoyé au LLM",
+      "en": "all the text sent to the LLM"
+    },
+    {
+      "terme": "system prompt",
+      "fr": "les consignes permanentes fixées par l'application",
+      "en": "the standing instructions set by the application"
+    },
+    {
+      "terme": "session",
+      "fr": "une conversation suivie",
+      "en": "one ongoing conversation"
+    },
+    {
+      "terme": "context window",
+      "fr": "la quantité de texte que le LLM peut lire d'un coup",
+      "en": "how much text the LLM can read at once"
+    },
+    {
+      "terme": "agent",
+      "fr": "un LLM avec un prompt, des outils et une boucle",
+      "en": "an LLM with a prompt, tools and a loop"
+    },
+    {
+      "terme": "workflow",
+      "fr": "des étapes fixées à l'avance par le code",
+      "en": "steps fixed in advance by code"
+    },
+    {
+      "terme": "skill",
+      "fr": "un prompt emballé, chargé à la demande",
+      "en": "a packaged prompt, loaded on demand"
+    },
+    {
+      "terme": "harness",
+      "fr": "le logiciel autour du LLM",
+      "en": "the software around the LLM"
+    },
+    {
+      "terme": "fine-tuning",
+      "fr": "un entraînement complémentaire sur des exemples choisis",
+      "en": "extra training on chosen examples"
+    },
+    {
+      "terme": "embedding",
+      "fr": "une liste de nombres qui représente le sens d'un texte",
+      "en": "a list of numbers representing a text's meaning"
+    },
+    {
+      "terme": "RAG",
+      "fr": "aller chercher des passages de tes documents pour les donner au LLM",
+      "en": "fetching passages from your documents to give to the LLM"
+    },
+    {
+      "terme": "chunking",
+      "fr": "le découpage des documents en passages",
+      "en": "splitting documents into passages"
+    },
+    {
+      "terme": "reranking",
+      "fr": "le reclassement des passages trouvés",
+      "en": "re-sorting the passages found"
+    },
+    {
+      "terme": "streaming",
+      "fr": "l'affichage de la réponse au fur et à mesure",
+      "en": "showing the answer as it is written"
+    },
+    {
+      "terme": "cache",
+      "fr": "une réserve de copies gardées sous la main",
+      "en": "a store of copies kept close at hand"
+    },
+    {
+      "terme": "webhook",
+      "fr": "un message envoyé automatiquement quand un événement se produit",
+      "en": "a message sent automatically when an event happens"
+    },
+    {
+      "terme": "endpoint",
+      "fr": "une adresse précise d'une API",
+      "en": "one specific address of an API"
+    },
+    {
+      "terme": "API",
+      "fr": "la porte d'entrée d'un service pour les programmes",
+      "en": "a service's entrance for programs"
+    },
+    {
+      "terme": "repository",
+      "fr": "le dossier de code dont Git garde l'historique",
+      "en": "the code folder whose history Git keeps"
+    },
+    {
+      "terme": "commit",
+      "fr": "une version enregistrée du code",
+      "en": "a saved version of the code"
+    },
+    {
+      "terme": "merge",
+      "fr": "la réunion de deux branches",
+      "en": "joining two branches"
+    },
+    {
+      "terme": "pull request",
+      "fr": "une demande de merge relue avant d'être acceptée",
+      "en": "a merge request reviewed before it is accepted"
+    },
+    {
+      "terme": "staging",
+      "fr": "la copie de test de l'application, avant la production",
+      "en": "the test copy of the application, before production"
+    },
+    {
+      "terme": "lockfile",
+      "fr": "la liste exacte des versions installées",
+      "en": "the exact list of installed versions"
+    },
+    {
+      "terme": "open-weight",
+      "fr": "un LLM dont les poids sont téléchargeables",
+      "en": "an LLM whose weights can be downloaded"
+    },
+    {
+      "terme": "prompt injection",
+      "fr": "des ordres cachés dans un contenu que lit le LLM",
+      "en": "orders hidden in content the LLM reads"
+    },
+    {
+      "terme": "phishing",
+      "fr": "un faux message qui imite un vrai service",
+      "en": "a fake message imitating a real service"
+    },
+    {
+      "terme": "man-in-the-middle",
+      "fr": "un attaquant glissé entre toi et un site",
+      "en": "an attacker slipped between you and a site"
+    },
+    {
+      "terme": "sandbox",
+      "fr": "un espace isolé où un programme ne peut rien casser d'autre",
+      "en": "an isolated space where a program can't break anything else"
+    },
+    {
+      "terme": "business model",
+      "fr": "la façon dont une entreprise gagne de l'argent",
+      "en": "how a company makes money"
+    },
+    {
+      "terme": "SDK",
+      "fr": "une boîte à outils de code fournie pour utiliser un service",
+      "en": "a code toolkit provided to use a service"
+    },
+    {
+      "terme": "rebase",
+      "fr": "rejouer ses commits par-dessus la dernière version d'une branche",
+      "en": "replaying your commits on top of the latest version of a branch"
+    },
+    {
+      "terme": "framework",
+      "fr": "une structure de code toute prête, qui impose sa façon de faire",
+      "en": "a ready-made code structure that sets how you work"
+    },
+    {
+      "terme": "middleware",
+      "fr": "un programme placé entre la requête et la réponse, qui la contrôle au passage",
+      "en": "code placed between the request and the response, checking it on the way"
+    },
+    {
+      "terme": "linter",
+      "fr": "un outil qui relit le code à la recherche d'erreurs courantes",
+      "en": "a tool that scans code for common mistakes"
+    },
+    {
+      "terme": "jailbreak",
+      "fr": "une ruse pour faire sortir le LLM de ses règles",
+      "en": "a trick to make the LLM break its rules"
+    },
+    {
+      "terme": "rate limit",
+      "fr": "le nombre maximal de requêtes permis par minute",
+      "en": "the maximum number of requests allowed per minute"
+    }
+  ],
+  "interdits": {
+    "fr": [
+      {
+        "motif": "\\bmodèles?\\b",
+        "utiliser": "LLM"
+      },
+      {
+        "motif": "\\ble moteur\\b",
+        "utiliser": "LLM"
+      },
+      {
+        "motif": "\\bMML\\b",
+        "utiliser": "LLM"
+      },
+      {
+        "motif": "\\bjetons?\\b",
+        "utiliser": "token"
+      },
+      {
+        "motif": "\\b(une|l')invites?\\b",
+        "utiliser": "prompt"
+      },
+      {
+        "motif": "\\b(consignes?|prompts?) système\\b",
+        "utiliser": "system prompt"
+      },
+      {
+        "motif": "\\bfenêtres? de contexte\\b",
+        "utiliser": "context window"
+      },
+      {
+        "motif": "\\bharnais\\b",
+        "utiliser": "harness"
+      },
+      {
+        "motif": "\\bréglage fin\\b",
+        "utiliser": "fine-tuning"
+      },
+      {
+        "motif": "\\bplongements?\\b",
+        "utiliser": "embedding"
+      },
+      {
+        "motif": "\\bdécoupage\\b",
+        "utiliser": "chunking"
+      },
+      {
+        "motif": "\\bpoints? de terminaison\\b",
+        "utiliser": "endpoint"
+      },
+      {
+        "motif": "\\bmises? en cache\\b",
+        "utiliser": "cache"
+      },
+      {
+        "motif": "\\bdépôts?\\b",
+        "utiliser": "repository"
+      },
+      {
+        "motif": "\\brepo\\b",
+        "utiliser": "repository"
+      },
+      {
+        "motif": "\\bfusion\\w*",
+        "utiliser": "merge"
+      },
+      {
+        "motif": "\\brecette\\b",
+        "utiliser": "staging"
+      },
+      {
+        "motif": "\\bfichiers? de verrouillage\\b",
+        "utiliser": "lockfile"
+      },
+      {
+        "motif": "\\bpoids ouverts\\b",
+        "utiliser": "open-weight"
+      },
+      {
+        "motif": "\\binjections? de prompt\\b",
+        "utiliser": "prompt injection"
+      },
+      {
+        "motif": "\\bhameçonnage\\b",
+        "utiliser": "phishing"
+      },
+      {
+        "motif": "\\bhomme du milieu\\b",
+        "utiliser": "man-in-the-middle"
+      },
+      {
+        "motif": "\\bbacs? à sable\\b",
+        "utiliser": "sandbox"
+      },
+      {
+        "motif": "\\bmodèles? économiques?\\b",
+        "utiliser": "business model"
+      },
+      {
+        "motif": "\\bcompétences? (d'agent|chargée|à la demande)",
+        "utiliser": "skill"
+      }
+    ],
+    "en": [
+      {
+        "motif": "\\bmodels?\\b",
+        "utiliser": "LLM"
+      },
+      {
+        "motif": "\\bthe engine\\b",
+        "utiliser": "LLM"
+      },
+      {
+        "motif": "\\brepo\\b",
+        "utiliser": "repository"
+      }
+    ]
+  },
+  "exceptions": {
+    "fr": [
+      "modèles? d'embedding",
+      "parallélisme de modèles?",
+      "business models?",
+      "dépôts? de garantie",
+      "recettes? d'entraînement",
+      "recettes? écrites? à l'avance"
+    ],
+    "en": [
+      "embedding models?",
+      "business models?",
+      "model parallelism",
+      "Model Context Protocol"
+    ]
+  }
+}

@@ -31,8 +31,10 @@ Ajouter un objet dans la liste `questions` de `data/questions.json`, avec ses de
   "theme": "web",
   "level": "practitioner",
   "type": "scenario",
-  "en": { "term": "…", "question": "…", "correct": "…", "distractors": ["…", "…", "…"], "explanation": "…" },
-  "fr": { "term": "… (terme anglais)", "question": "…", "correct": "…", "distractors": ["…", "…", "…"], "explanation": "…" }
+  "en": { "term": "…", "question": "…", "correct": "…", "distractors": ["…", "…", "…"],
+          "principle": "…", "example": "…", "pitfall": "…", "practice": "…" },
+  "fr": { "term": "… (terme anglais)", "question": "…", "correct": "…", "distractors": ["…", "…", "…"],
+          "principle": "…", "example": "…", "pitfall": "…", "practice": "…" }
 }
 ```
 
@@ -46,7 +48,10 @@ Ajouter un objet dans la liste `questions` de `data/questions.json`, avec ses de
 | `question` | L'énoncé |
 | `correct` | La bonne réponse |
 | `distractors` | Exactement 3 mauvaises réponses, plausibles et de longueur comparable |
-| `explanation` | Deux phrases environ, affichées après la réponse |
+| `principle` | « Le principe » : ce qui se passe et pourquoi la bonne réponse est juste, en langage simple, chaque terme technique expliqué là où il apparaît (60 à 110 mots) |
+| `example` | « Exemple » : une situation générique d'entreprise avec des chiffres ou des phrases réelles ; retours à la ligne permis (50 à 100 mots) |
+| `pitfall` | « Le piège » : l'erreur classique, en une ou deux phrases ; `""` s'il n'y en a pas |
+| `practice` | « Dans ta pratique » : 1 à 3 actions applicables, mises en évidence et reprises dans l'écran de résultats (30 à 70 mots) |
 
 Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonne réponse ne doit pas être systématiquement la plus longue (le build bloque au-delà de 40 % des questions, dans chaque langue). En français : vocabulaire de l'abécédaire, tutoiement, espace insécable avant « : ; ? ! % » (le contrôle avertit sinon). Un nouveau thème s'ajoute dans la liste `themes` (`id`, puis `en` et `fr` avec `label` et `description`), sans toucher au code.
 

@@ -324,13 +324,17 @@
       "recettes? d'entraînement",
       "recettes? écrites? à l'avance",
       "puissance du modèle",
-      "apprennent au modèle"
+      "apprennent au modèle",
+      "le bon modèle",
+      "un modèle rapide"
     ],
     "en": [
       "embedding models?",
       "business models?",
       "model parallelism",
-      "Model Context Protocol"
+      "Model Context Protocol",
+      "the right model",
+      "a fast model"
     ]
   }
 }

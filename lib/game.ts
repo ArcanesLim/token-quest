@@ -4,7 +4,7 @@ import type { Card } from "@/lib/deck";
 export const GAME_LENGTH = 10;
 
 export type Selection = { theme: string; level: Level | "all" }; // theme "all" = Mixed
-export type Mode = "normal" | "review";
+export type Mode = "normal" | "review" | "guide"; // guide = « Teste-toi » d'une section de « Comprendre »
 export type AnswerLog = { card: Card; chosen: number; ok: boolean };
 
 export function selectionKey(selection: Selection): string {

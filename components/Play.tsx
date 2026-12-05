@@ -117,6 +117,7 @@ export default function Play({ lang, t, deck, mode, onQuit, onFinish }: Props) {
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
         {mode === "review" && <Pill className="border-rose-400/40 text-rose-200">{t.reviewBadge}</Pill>}
+        {mode === "guide" && <Pill className="border-indigo-400/40 text-indigo-200">{t.guideBadge}</Pill>}
         <Pill>{themeText(card.q.theme, lang).label}</Pill>
         <Pill>{t.levels[card.q.level]}</Pill>
         <Pill>{t.types[card.q.type]}</Pill>

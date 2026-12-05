@@ -1,0 +1,1334 @@
+{
+  "sections": [
+    {
+      "id": "naissance-llm",
+      "updated": "2026-12-05",
+      "questions": [
+        "llm-001",
+        "llm-002",
+        "llm-006",
+        "llm-016",
+        "llm-018",
+        "llm-007"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Le crawl",
+            "detail": "on aspire le web"
+          },
+          {
+            "label": "Le filtrage",
+            "detail": "balises, scripts et doublons retirés des pages web, pour ne garder que les textes"
+          },
+          {
+            "label": "La tokenisation",
+            "detail": "les mots deviennent des nombres"
+          },
+          {
+            "label": "Le pré-entraînement",
+            "detail": "des mois de calcul"
+          },
+          {
+            "label": "Les poids",
+            "detail": "un fichier de nombres, plus aucun mot"
+          },
+          {
+            "label": "Le post-entraînement",
+            "detail": "réglé par des humains et des programmes"
+          },
+          {
+            "label": "L'inférence",
+            "detail": "il répond dans ton application"
+          }
+        ],
+        "en": [
+          {
+            "label": "The crawl",
+            "detail": "scraping the web"
+          },
+          {
+            "label": "Filtering",
+            "detail": "tags, scripts and duplicates stripped from web pages, keeping only the text"
+          },
+          {
+            "label": "Tokenization",
+            "detail": "words become numbers"
+          },
+          {
+            "label": "Pre-training",
+            "detail": "months of computing"
+          },
+          {
+            "label": "The weights",
+            "detail": "a file of numbers, not a single word"
+          },
+          {
+            "label": "Post-training",
+            "detail": "tuned by humans and programs"
+          },
+          {
+            "label": "Inference",
+            "detail": "it answers in your application"
+          }
+        ]
+      },
+      "fr": {
+        "title": "C'est quoi un LLM et comment naît-il ?",
+        "summary": "Le programme qui écrit les réponses, et son parcours du web jusqu'à ton ChatGPT ou ton Claude.",
+        "principle": "Un LLM (grand modèle de langage, le programme qui écrit le texte), c'est le programme qui fabrique les réponses de ChatGPT, de l'application Claude ou de Gemini. Il ne sait faire qu'une chose : lire un texte et écrire la suite, morceau par morceau. Les plus connus s'appellent GPT (OpenAI), Claude (Anthropic), Gemini (Google), Llama (Meta) ou Mistral. Il apprend en lisant, en cinq étapes.\n1. Le crawl : on aspire le web (pages, livres, code).\n2. Le filtrage : on nettoie. D'abord le code qui sert à afficher les pages : balises HTML (les étiquettes invisibles de mise en page), scripts (les petits programmes), bandeaux de cookies, menus, publicités. Puis les doublons, le spam et souvent une partie des données personnelles. Il ne reste que du texte brut.\n3. La tokenisation : le code au plus près de la machine est le binaire : des 0 et des 1. Chaque lettre est une suite de 0 et de 1. Les mots deviennent des nombres. Le texte est découpé en tokens (des morceaux de mots : un mot court, un bout de mot long ou un signe), et chacun reçoit un numéro, son identifiant : de 0 à environ 128 000 pour Llama 3, de Meta (« chat » peut devenir 9 421). Une phrase devient une suite de tokens, donc une suite de numéros. Le LLM ne voit jamais une lettre, seulement des nombres.\n4. Le pré-entraînement. Pour un grand LLM, pendant des mois, des milliers de processeurs graphiques (des puces qui font d'innombrables calculs à la fois) lui font deviner le numéro suivant, des milliers de milliards de fois, en corrigeant ses réglages à chaque erreur. Ces réglages, des milliards de nombres, sont les poids : une sorte de compression chiffrée de tout ce qu'il a lu. Le fichier final ne contient plus aucun mot : que des nombres.\n5. Le post-entraînement : le réglage final, notamment par fine-tuning (un entraînement complémentaire sur des exemples choisis). Des humains, parfois des experts payés à l'heure par des sociétés spécialisées, et des programmes de notation lui apprennent à répondre comme un assistant utile. Ce réglage ne coûte qu'une fraction du calcul, selon Epoch AI.\nEnsuite vient l'inférence : le LLM terminé répond dans ton application, sans plus rien apprendre.",
+        "example": "Imagine un élève qui aurait lu une bibliothèque entière, puis rendu tous les livres. Il garde surtout des réflexes : après « Il était une », vient presque toujours « fois ». C'est pour ça qu'un LLM rédige comme un pro, et peut aussi se tromper avec aplomb sur un chiffre précis : il ne relit pas le livre, il se souvient d'une tendance. Ensuite, des professeurs particuliers (médecins, avocats, ingénieurs) lui apprennent à bien répondre : à la question posée, utilement et poliment. Leurs cours coûtent bien moins cher que ses années de lecture, mais changent sa façon de répondre.",
+        "pitfall": "Croire qu'il apprend pendant que tu lui parles. Ses poids sont figés à la fin de l'entraînement : ils ne bougent pas pendant la conversation, et il ignore ce qui s'est passé après ses dernières lectures. Pour qu'une information entre dans ses poids, il faut un nouvel entraînement, qui coûte des centaines de millions de dollars pour un LLM de pointe selon les estimations d'Epoch AI, toujours plus cher, même si les nouveaux LLM sont chaque année plus nombreux selon l'AI Index de Stanford ; en attendant, tu peux la lui donner dans le prompt (tout le texte envoyé au LLM), comme l'explique « Étendre le LLM ».",
+        "practice": "Avant de confier une tâche à un LLM, demande-toi si elle repose sur des réflexes (rédiger, reformuler, résumer : il est fort, mais relis) ou sur des faits précis et récents (prix, lois, chiffres : donne-lui tes sources, ou vérifie). Pour une information récente, passe par une application qui cherche sur le web, et ouvre les liens qu'elle cite."
+      },
+      "en": {
+        "title": "What is an LLM, and how is it born?",
+        "summary": "The program that writes the answers, and its journey from the web to your ChatGPT or your Claude.",
+        "principle": "An LLM (large language model, the program that writes the text) is the program that produces the answers in ChatGPT, the Claude app or Gemini. It can do only one thing: read a text and write what comes next, piece by piece. The best known are GPT (OpenAI), Claude (Anthropic), Gemini (Google), Llama (Meta) and Mistral. It learns by reading, in five steps.\n1. The crawl: scraping the web (pages, books, code).\n2. Filtering: cleaning it up. First, strip out all the technical code used to display pages: HTML tags (the invisible labels that lay out the page), scripts (the small programs inside pages), cookie banners, menus, ads. Then remove duplicates, spam and often some of the personal data. Only plain text is left.\n3. Tokenization: the code closest to the machine is binary: 0s and 1s. Each letter is a string of 0s and 1s. Words become numbers. The text is cut into tokens (chunks of words: a short word, part of a long word, or a symbol), and each token gets a number, its ID: from 0 to about 128,000 for Meta's Llama 3 (“cat” might become, say, 9,421). A sentence becomes a sequence of tokens, so a sequence of numbers. The LLM never sees a letter: only numbers.\n4. Pre-training. For a large LLM, thousands of graphics processors (chips that do countless calculations at once) spend months making the LLM guess the next number, trillions of times, adjusting its settings after every mistake. Those settings, billions of numbers, are the weights: a kind of numeric compression of everything it has read. The final file contains no words at all: only numbers.\n5. Post-training: the final tuning, notably through fine-tuning (extra training on chosen examples). Humans, sometimes experts paid by the hour by specialist firms, and scoring programs teach it to answer like a helpful assistant. This tuning costs only a fraction of the computing, according to Epoch AI.\nThen comes inference: the finished LLM answers in your application, without learning anything more.",
+        "example": "Picture a student who read an entire library, then gave every book back. What remains is mostly reflexes: after “Once upon a”, almost always comes “time”. That's why an LLM writes like a pro, yet can be confidently wrong about a precise figure: it doesn't reread the book, it remembers a pattern. Then private tutors (doctors, lawyers, engineers) teach it to answer well: the question asked, usefully and politely. Their lessons cost far less than all those years of reading, yet they change how it answers.",
+        "pitfall": "Thinking it learns while you talk to it. Its weights are frozen when training ends: they don't move during the conversation, and it knows nothing of what happened after its last reading. Getting information into its weights takes a new training run, which costs hundreds of millions of dollars for a frontier LLM by Epoch AI's estimates, more every year, even though more new LLMs come out each year according to Stanford's AI Index; meanwhile, you can give it that information in the prompt (all the text sent to the LLM), as “Extending the LLM” explains.",
+        "practice": "Before handing a task to an LLM, ask yourself whether it rests on reflexes (writing, rephrasing, summarizing: it's good at this, but reread) or on precise, recent facts (prices, laws, figures: give it your sources, or check). For anything recent, use an app that searches the web, and open the links it cites."
+      },
+      "figures": [
+        {
+          "fr": "Plus de 15 000 milliards de tokens : ce qu'a lu Llama 3, de Meta, pendant son entraînement.",
+          "en": "Over 15 trillion tokens: what Meta's Llama 3 read during training.",
+          "source": "Meta",
+          "url": "https://ai.meta.com/blog/meta-llama-3/",
+          "date": "2024-04-18",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 128 000 tokens différents : le vocabulaire de Llama 3, de Meta. Chacun y a son numéro.",
+          "en": "About 128,000 different tokens: the vocabulary of Meta's Llama 3. Each one has its own number.",
+          "source": "Meta",
+          "url": "https://ai.meta.com/blog/meta-llama-3/",
+          "date": "2024-04-18",
+          "estimate": false
+        },
+        {
+          "fr": "Plus de 16 000 processeurs graphiques H100 de Nvidia pour entraîner Llama 3.1 405B, la plus grande version de Llama 3.1.",
+          "en": "Over 16,000 Nvidia H100 graphics processors to train Llama 3.1 405B, the largest version of Llama 3.1.",
+          "source": "Meta",
+          "url": "https://ai.meta.com/blog/meta-llama-3-1/",
+          "date": "2024-07-23",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 490 millions de dollars pour entraîner Grok 4 (xAI, 2025), selon une estimation d'Epoch AI.",
+          "en": "About $490 million to train Grok 4 (xAI, 2025), according to an Epoch AI estimate.",
+          "source": "Epoch AI",
+          "url": "https://epoch.ai/data-insights/grok-4-training-resources",
+          "date": "2025-09-12",
+          "estimate": true
+        },
+        {
+          "fr": "Multiplié par 3,5 chaque année depuis 2020 : le coût de calcul des entraînements de pointe, selon Epoch AI, soit un doublement tous les 7 mois environ.",
+          "en": "3.5 times higher every year since 2020: the computing cost of frontier training runs, according to Epoch AI, which means doubling about every 7 months.",
+          "source": "Epoch AI",
+          "url": "https://epoch.ai/trends",
+          "date": "2026-11-05",
+          "estimate": false
+        },
+        {
+          "fr": "Jusqu'à 400 dollars de l'heure proposés pour certaines missions d'avocats spécialisés qui règlent des LLM en 2026, selon Bloomberg ; 170 dollars pour des physiciens.",
+          "en": "Up to $400 an hour offered on some assignments for specialist lawyers tuning LLMs in 2026, according to Bloomberg; $170 for physicists.",
+          "source": "Bloomberg via PYMNTS",
+          "url": "https://www.pymnts.com/news/artificial-intelligence/2026/ai-labs-pay-lawyers-400-an-hour-to-train-models/",
+          "date": "2026-10-20",
+          "estimate": false
+        },
+        {
+          "fr": "50 systèmes d'IA notables sortis par des entreprises américaines en 2025, contre 40 en 2024 ; 30 par la Chine, contre 15, selon l'AI Index de Stanford.",
+          "en": "50 notable AI systems released by US companies in 2025, up from 40 in 2024; 30 from China, up from 15, according to Stanford's AI Index.",
+          "source": "Stanford HAI via The Next Web",
+          "url": "https://thenextweb.com/news/stanford-ai-index-2026-china-us-performance-gap",
+          "date": "2026-04-19",
+          "estimate": false
+        }
+      ]
+    },
+    {
+      "id": "llm-application",
+      "updated": "2026-12-05",
+      "questions": [
+        "agents-002",
+        "prompting-001",
+        "llm-003",
+        "prompting-009",
+        "llm-017",
+        "llm-005"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Ta demande",
+            "detail": "ce que tu tapes"
+          },
+          {
+            "label": "Le harness",
+            "detail": "consignes, mémoire, outils, réglages"
+          },
+          {
+            "label": "Le prompt",
+            "detail": "tout assemblé en un texte"
+          },
+          {
+            "label": "Le LLM",
+            "detail": "prédit la suite, token après token"
+          },
+          {
+            "label": "La réponse",
+            "detail": "affichée par l'application"
+          }
+        ],
+        "en": [
+          {
+            "label": "Your request",
+            "detail": "what you type"
+          },
+          {
+            "label": "The harness",
+            "detail": "instructions, memory, tools, settings"
+          },
+          {
+            "label": "The prompt",
+            "detail": "everything joined into one text"
+          },
+          {
+            "label": "The LLM",
+            "detail": "predicts what comes next"
+          },
+          {
+            "label": "The answer",
+            "detail": "shown by the app"
+          }
+        ]
+      },
+      "fr": {
+        "title": "C'est quoi une application ?",
+        "summary": "ChatGPT n'est pas le LLM : c'est le logiciel autour, et il change tout.",
+        "principle": "L'application, c'est le logiciel où tu tapes ta demande et où s'affiche la réponse : ChatGPT, l'application Claude, Gemini, Microsoft Copilot. Le LLM (grand modèle de langage, le programme qui écrit le texte), lui, travaille en coulisse, sur les ordinateurs de son fournisseur (l'entreprise qui le fabrique et le fait tourner : OpenAI, Anthropic, Google).\nSeul, un LLM se résume à ses poids, un énorme fichier de nombres, qu'un logiciel fait tourner. Il sait faire une chose : lire un prompt (tout le texte envoyé au LLM) et prédire le token (un morceau de mot) suivant. Il n'a ni mémoire, ni accès au web.\nL'application l'entoure d'un harness (le logiciel autour du LLM) :\n1. un system prompt (les consignes permanentes fixées par l'application) : ton, règles, date du jour ;\n2. une mémoire : des notes sur toi, recopiées au début des conversations ;\n3. des outils : le LLM demande une recherche web, le harness la lance et lui rend le résultat ;\n4. des réglages, comme la température (la part de hasard dans le choix de chaque token).\nÀ chaque message, le harness assemble tout cela, plus l'historique de la session (une conversation suivie), en un seul prompt. Le LLM relit tout ce que l'application lui envoie, à chaque fois. Sa limite : la context window (la quantité de texte que le LLM peut lire d'un coup). Une session trop longue déborde, et ses débuts sont coupés ou résumés.\nVoilà pourquoi un même LLM, dans deux harness différents, se comporte différemment.",
+        "example": "Pense à une télévision et à ses chaînes. La télévision, c'est l'application : l'écran, la télécommande, les menus. La chaîne, c'est le LLM : c'est elle qui produit ce que tu regardes. Sur la même télévision, tu peux changer de chaîne : dans ChatGPT ou dans Microsoft Copilot, tu peux choisir quel LLM te répond. Et une même chaîne passe sur plusieurs télévisions : l'assistant d'une boutique en ligne peut être le même LLM que dans ChatGPT. La boutique a seulement écrit son propre system prompt (« Tu vouvoies le client, tu ne promets jamais de date de livraison ») et ajouté un outil qui consulte son stock.",
+        "pitfall": "Croire que ChatGPT et le LLM sont la même chose : « Claude », par exemple, désigne à la fois le LLM et l'application d'Anthropic, et l'IA, c'est tout le domaine, pas un programme précis. Ou croire que le LLM se souvient de toi : c'est l'application qui garde des notes et les recopie dans le prompt ; le LLM repart de zéro à chaque message.",
+        "practice": "1. Dans ton application, cherche quel LLM te répond : son nom apparaît souvent dans un menu en haut de la conversation.\n2. Quand une réponse te surprend, demande-toi ce que contenait le prompt : ta question, mais aussi la mémoire et les consignes de l'application.\n3. Quand une conversation s'éternise, ouvre-en une nouvelle avec un court résumé de l'essentiel.\n4. Une consigne du system prompt peut être mal suivie : pour un engagement (prix, délai), garde un contrôle par le logiciel ou par un humain."
+      },
+      "en": {
+        "title": "What is an application?",
+        "summary": "ChatGPT is not the LLM: it is the software around it, and that changes everything.",
+        "principle": "The application is the software where you type your request and where the answer appears: ChatGPT, the Claude app, Gemini, Microsoft Copilot. The LLM (large language model, the program that writes the text) works behind the scenes, on the computers of its provider (the company that builds and runs it: OpenAI, Anthropic, Google).\nOn its own, an LLM boils down to its weights, a huge file of numbers that software runs. It does one thing: read a prompt (all the text sent to the LLM) and predict the next token (a chunk of a word). It has no memory and no web access.\nThe application wraps it in a harness (the software around the LLM):\n1. a system prompt (the standing instructions set by the app): tone, rules, today's date;\n2. a memory: notes about you, copied into each conversation;\n3. tools: the LLM asks for a web search, the harness runs it and hands back the result;\n4. settings, such as temperature (how much chance goes into picking each token).\nWith every message, the harness bundles all this, plus the history of the session (one ongoing conversation), into a single prompt. The LLM rereads everything the app sends it, every time. Its limit is the context window (how much text the LLM can read at once). An overlong session spills over, and its beginning gets cut or summarized.\nThat's why the same LLM, in two different harnesses, behaves differently.",
+        "example": "Think of a television and its channels. The television is the application: the screen, the remote, the menus. The channel is the LLM: it produces what you watch. On the same television you can switch channels: in ChatGPT or Microsoft Copilot, you can choose which LLM answers you. And one channel shows on many televisions: an online shop's assistant may be the very LLM that answers in ChatGPT. The shop has simply written its own system prompt (“Stay formal with customers, never promise a delivery date”) and added a tool that checks its stock.",
+        "pitfall": "Thinking ChatGPT and the LLM are the same thing: “Claude”, for instance, is both Anthropic's LLM and its application, and AI is the whole field, not one particular program. Or thinking the LLM remembers you: the application keeps notes and copies them into the prompt; the LLM itself starts from scratch with every message.",
+        "practice": "1. In your application, find out which LLM is answering you: its name often appears in a menu at the top of the conversation.\n2. When an answer surprises you, ask what the prompt contained: your question, but also the application's memory and instructions.\n3. When a conversation drags on, start a new one with a short summary of the essentials.\n4. An instruction in the system prompt can be poorly followed: for any commitment (price, deadline), have the software or a human check it."
+      },
+      "figures": [
+        {
+          "fr": "1,2 milliard d'utilisateurs par semaine pour ChatGPT, selon OpenAI.",
+          "en": "1.2 billion weekly users for ChatGPT, according to OpenAI.",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/devday-2026-recap/",
+          "date": "2026-09-29",
+          "estimate": false
+        },
+        {
+          "fr": "En janvier 2026, Apple et Google ont annoncé que la prochaine génération des LLM d'Apple, derrière Siri et Apple Intelligence, serait construite sur Gemini.",
+          "en": "In January 2026, Apple and Google announced that Apple's next generation of LLMs, behind Siri and Apple Intelligence, would be built on Gemini.",
+          "source": "Google",
+          "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
+          "date": "2026-01-12",
+          "estimate": false
+        },
+        {
+          "fr": "Depuis septembre 2025, Microsoft 365 Copilot propose les LLM d'OpenAI et aussi ceux d'Anthropic.",
+          "en": "Since September 2025, Microsoft 365 Copilot offers OpenAI's LLMs and Anthropic's as well.",
+          "source": "Microsoft",
+          "url": "https://microsoft.com/en-us/microsoft-365/blog/2025/09/24/expanding-model-choice-in-microsoft-365-copilot/",
+          "date": "2025-09-24",
+          "estimate": false
+        },
+        {
+          "fr": "Près de 32 milliards de tokens par minute : ce que traitent les LLM de Google, selon Alphabet.",
+          "en": "Nearly 32 billion tokens a minute: what Google's LLMs process, according to Alphabet.",
+          "source": "Alphabet",
+          "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+          "date": "2026-10-28",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 5 200 mots : le system prompt publié par Anthropic pour Claude Opus 5.5 dans ses applications (pas dans l'API), contre environ 120 mots pour Claude 3 Haiku en 2024.",
+          "en": "About 5,200 words: the system prompt Anthropic published for Claude Opus 5.5 in its apps (not the API), versus about 120 words for Claude 3 Haiku in 2024.",
+          "source": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5",
+          "date": "2026-11-09",
+          "estimate": false
+        }
+      ]
+    },
+    {
+      "id": "ferme-open-weight",
+      "updated": "2026-12-05",
+      "questions": [
+        "llm-008",
+        "llm-021",
+        "llm-020",
+        "llm-023",
+        "llm-009"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Les poids",
+            "detail": "le fichier du LLM"
+          },
+          {
+            "label": "Fermé",
+            "detail": "gardés par le fournisseur"
+          },
+          {
+            "label": "Open-weight",
+            "detail": "publiés par l'éditeur"
+          },
+          {
+            "label": "Hugging Face",
+            "detail": "où on les télécharge"
+          },
+          {
+            "label": "Quantization",
+            "detail": "arrondis pour peser moins"
+          },
+          {
+            "label": "Ton GPU",
+            "detail": "assez de mémoire pour tourner"
+          }
+        ],
+        "en": [
+          {
+            "label": "The weights",
+            "detail": "the LLM's file"
+          },
+          {
+            "label": "Closed",
+            "detail": "kept by the provider"
+          },
+          {
+            "label": "Open-weight",
+            "detail": "published by their maker"
+          },
+          {
+            "label": "Hugging Face",
+            "detail": "where you download them"
+          },
+          {
+            "label": "Quantization",
+            "detail": "rounded to weigh less"
+          },
+          {
+            "label": "Your GPU",
+            "detail": "enough memory to run"
+          }
+        ]
+      },
+      "ordered": false,
+      "fr": {
+        "title": "LLM fermés et open-weight",
+        "summary": "Certains LLM se téléchargent gratuitement : pourquoi, et avec quelles limites.",
+        "principle": "Un LLM (grand modèle de langage, le programme qui écrit le texte) se résume à ses poids, un énorme fichier de nombres, qu'un logiciel fait tourner. Toute la différence entre « fermé » et « open-weight » tient à une question : ce fichier reste-t-il secret chez le fournisseur, ou est-il publié pour que chacun puisse le télécharger ?\n1. Fermé : le fournisseur garde le fichier secret, sur ses propres ordinateurs. Exemples : GPT (le LLM de ChatGPT, chez OpenAI), Claude (Anthropic) ou Gemini (Google). Tu ne peux pas le télécharger : tu l'utilises à distance, par son application ou son API (la porte d'entrée d'un service pour les programmes).\n2. Open-weight (un LLM dont les poids sont téléchargeables) : l'éditeur publie le fichier. Par exemple Llama de Meta, DeepSeek, Mistral, Qwen d'Alibaba, certaines versions de Grok (xAI), et même gpt-oss d'OpenAI. On les télécharge sur Hugging Face, la grande plateforme de partage.\nPourquoi offrir ce qui a coûté des centaines de millions (surtout en calcul pour l'entraînement) ? Parce que l'éditeur gagne son argent ailleurs :\n- Meta vit de la publicité : vendre l'accès à Llama n'est pas son métier. Un LLM ouvert devient un standard que des milliers de développeurs adoptent et améliorent, et Meta ne dépend pas du LLM fermé d'un concurrent.\n- Alibaba loue des serveurs dans son cloud : Qwen, gratuit, attire des clients qui paient pour le faire tourner.\n- Mistral offre ses petits LLM pour se faire connaître, et fait payer les plus avancés et ses services aux entreprises.\nGratuit à télécharger ne veut pas dire gratuit à utiliser : il faut du matériel, ou un hébergeur qui te facture.\nOpen-weight ne veut pas dire open source : le plus souvent, les données et la recette d'entraînement ne sont pas publiées, et la licence (les règles d'utilisation) peut poser des conditions. Tu as le gâteau, pas de quoi le refaire.\nLes poids doivent tenir dans la mémoire du GPU (la carte graphique qui fait les calculs). La quantization (arrondir chaque poids pour l'écrire avec moins de chiffres) divise cette mémoire par deux ou par quatre, souvent au prix d'un peu de précision, à tester sur tes propres cas.",
+        "example": "Une agence veut un assistant qui rédige des fiches produits pour ses clients. Option fermée : elle paie le fournisseur à l'usage, n'installe rien, et obtient souvent le meilleur niveau du moment. Option open-weight : elle télécharge Qwen sur Hugging Face et le fait tourner sur un serveur loué. La grande version ne tient pas dans la mémoire de son GPU ; elle en prend une plus petite, compressée par quantization. Les fiches sont parfois un peu moins fines : l'agence compare sur de vraies fiches avant de choisir. Elle dépend moins d'un fournisseur de LLM, et peut même adapter le LLM à son style par fine-tuning (un entraînement complémentaire sur des exemples choisis).",
+        "pitfall": "Croire qu'open-weight veut dire open source, ou gratuit. En général, tu ne peux pas refaire le LLM, et le faire tourner demande du matériel coûteux. Et si tu l'utilises sur le site d'un hébergeur, tes données partent quand même chez quelqu'un d'autre.",
+        "practice": "Pour essayer un LLM open-weight sans rien installer, teste-le sur le site de son éditeur, avec des données sans risque. Avant d'acheter du matériel, compare la taille des poids à la mémoire du GPU visé. Avant tout usage commercial, lis la licence : certaines sont très libres (Apache 2.0, MIT), d'autres posent des conditions."
+      },
+      "en": {
+        "title": "Closed and open-weight LLMs",
+        "summary": "Some LLMs can be downloaded for free: why, and with what limits.",
+        "principle": "An LLM (large language model, the program that writes the text) boils down to its weights, a huge file of numbers that software runs. The whole difference between “closed” and “open-weight” comes down to one question: does this file stay secret at the provider, or is it published so anyone can download it?\n1. Closed: the provider keeps the file secret, on its own computers. Examples: GPT (the LLM behind ChatGPT, from OpenAI), Claude (Anthropic) or Gemini (Google). You cannot download it: you use it remotely, through its app or its API (a service's entrance for programs).\n2. Open-weight (an LLM whose weights can be downloaded): its maker publishes the file. For example Meta's Llama, DeepSeek, Mistral, Alibaba's Qwen, some versions of xAI's Grok, even OpenAI's gpt-oss. You download them from Hugging Face, the big sharing platform.\nWhy give away something that cost hundreds of millions (mostly in computing for training)? Because the publisher makes its money elsewhere:\n- Meta lives on advertising: selling access to Llama is not its business. An open LLM becomes a standard that thousands of developers adopt and improve, and Meta does not depend on a rival's closed LLM.\n- Alibaba rents out servers in its cloud: Qwen, free, brings in customers who pay to run it.\n- Mistral gives away its small LLMs to get known, and charges businesses for its most advanced ones and its services.\nFree to download does not mean free to use: you need hardware, or a host that bills you.\nOpen-weight doesn't mean open source: most of the time, the data and the training recipe aren't published, and the license (the rules of use) can set conditions. You get the cake, not the means to bake it again.\nThe weights must fit in the memory of the GPU (the graphics card that does the computing). Quantization (rounding each weight so it's written with fewer digits) cuts that memory by two or by four, often at the cost of a little accuracy, to be tested on your own cases.",
+        "example": "An agency wants an assistant that writes product descriptions for its clients. Closed option: it pays the provider per use, installs nothing, and often gets the best quality available. Open-weight option: it downloads Qwen from Hugging Face and runs it on a rented server. The large version doesn't fit in its GPU's memory, so it picks a smaller one, compressed by quantization. The descriptions are sometimes a little less polished: the agency compares both options on real descriptions before choosing. It depends less on an LLM provider, and can even adapt the LLM to its style through fine-tuning (extra training on chosen examples).",
+        "pitfall": "Thinking open-weight means open source, or free. In general, you can't rebuild the LLM, and running it takes costly hardware. And if you use it on a hosting company's website, your data still goes to someone else.",
+        "practice": "To try an open-weight LLM without installing anything, test it on its maker's website with harmless data. Before buying hardware, compare the size of the weights with the memory of the GPU you have in mind. Before any commercial use, read the license: some are very permissive (Apache 2.0, MIT), others set conditions."
+      },
+      "figures": [
+        {
+          "fr": "2024 : Meta explique que vendre l'accès à ses LLM n'est pas son business model, et qu'un Llama ouvert devient un standard autour duquel se construisent des outils.",
+          "en": "2024: Meta explains that selling access to its LLMs is not its business model, and that an open Llama becomes a standard that tools are built around.",
+          "source": "Meta (Mark Zuckerberg)",
+          "url": "https://about.fb.com/news/2024/07/open-source-ai-is-the-path-forward/",
+          "date": "2024-07-23",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 140 Go (gigaoctets, l'unité de taille des fichiers) de mémoire graphique rien que pour charger les poids d'un LLM qui en compte 70 milliards, écrits sur 16 bits (les 0 et 1 qui écrivent chaque nombre) ; 70 Go sur 8 bits, 35 Go sur 4 bits, et il faut prévoir davantage pour les calculs et la conversation.",
+          "en": "About 140 GB (gigabytes, the unit for file sizes) of graphics memory just to load the weights of an LLM that has 70 billion of them, stored at 16 bits (the 0s and 1s that write each number); 70 GB at 8 bits, 35 GB at 4 bits, and you need more on top for the computing and the conversation.",
+          "source": "Hugging Face",
+          "url": "https://huggingface.co/blog/llama31",
+          "date": "2024-07-23",
+          "estimate": false
+        },
+        {
+          "fr": "109 milliards de poids, et pourtant Llama 4 Scout, de Meta, tient sur un seul GPU H100 une fois compressé sur 4 bits.",
+          "en": "109 billion weights, and yet Meta's Llama 4 Scout fits on a single H100 GPU once compressed to 4 bits.",
+          "source": "Meta",
+          "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+          "date": "2025-04-05",
+          "estimate": false
+        },
+        {
+          "fr": "25 000 à 30 000 dollars pour un GPU H100 de Nvidia, qui ne publie pas ses prix, selon une estimation des analystes de Raymond James (2024).",
+          "en": "$25,000 to $30,000 for one Nvidia H100 GPU (Nvidia doesn't publish prices), according to a 2024 estimate by Raymond James analysts.",
+          "source": "CNBC",
+          "url": "https://www.cnbc.com/2024/01/18/mark-zuckerberg-indicates-meta-is-spending-billions-on-nvidia-ai-chips.html",
+          "date": "2024-01-18",
+          "estimate": true
+        },
+        {
+          "fr": "Environ 5,6 millions de dollars : le coût de calcul estimé (heures de GPU) du dernier entraînement de DeepSeek-V3, selon DeepSeek, hors recherche et essais préalables.",
+          "en": "About $5.6 million: the estimated computing cost (GPU hours) of DeepSeek-V3's final training run, according to DeepSeek, excluding research and earlier experiments.",
+          "source": "DeepSeek",
+          "url": "https://arxiv.org/abs/2412.19437",
+          "date": "2024-12-27",
+          "estimate": true
+        },
+        {
+          "fr": "151 448 versions dérivées de Qwen, d'Alibaba : la famille qui compte le plus de versions dérivées sur Hugging Face.",
+          "en": "151,448 derivative versions of Alibaba's Qwen: the family with the most derivative versions on Hugging Face.",
+          "source": "Hugging Face",
+          "url": "https://huggingface.co/blog/state-of-open-models-summer-2026",
+          "date": "2026-08-14",
+          "estimate": false
+        },
+        {
+          "fr": "Avril 2026 : Meta sort Muse Spark, son premier grand LLM sans poids publiés.",
+          "en": "April 2026: Meta releases Muse Spark, its first major LLM without published weights.",
+          "source": "The Decoder",
+          "url": "https://the-decoder.com/metas-muse-spark-is-its-first-frontier-model-and-its-first-without-open-weights/",
+          "date": "2026-04-08",
+          "estimate": false
+        }
+      ]
+    },
+    {
+      "id": "tes-donnees",
+      "updated": "2026-12-05",
+      "questions": [
+        "security-014",
+        "prompting-009",
+        "security-023",
+        "llm-002",
+        "llm-008"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Ton message",
+            "detail": "tapé dans l'application"
+          },
+          {
+            "label": "Le fournisseur",
+            "detail": "là où tourne le LLM"
+          },
+          {
+            "label": "L'entraînement",
+            "detail": "oui ou non, selon le réglage"
+          },
+          {
+            "label": "La conservation",
+            "detail": "gardé un temps, même sans entraînement"
+          },
+          {
+            "label": "La justice",
+            "detail": "peut exiger de tout garder"
+          },
+          {
+            "label": "Open-weight interne",
+            "detail": "tout reste chez toi, si c'est bien réglé"
+          }
+        ],
+        "en": [
+          {
+            "label": "Your message",
+            "detail": "typed into the app"
+          },
+          {
+            "label": "The provider",
+            "detail": "where the LLM runs"
+          },
+          {
+            "label": "Training",
+            "detail": "yes or no, per setting"
+          },
+          {
+            "label": "Retention",
+            "detail": "kept a while, even without training"
+          },
+          {
+            "label": "The courts",
+            "detail": "can order everything kept"
+          },
+          {
+            "label": "In-house open-weight",
+            "detail": "everything stays in-house, if set up right"
+          }
+        ]
+      },
+      "ordered": false,
+      "fr": {
+        "title": "Tes données",
+        "summary": "Ce que « ne pas servir à l'entraînement » veut dire, et ne dit pas.",
+        "principle": "Un LLM (grand modèle de langage, le programme qui écrit le texte) fermé ne tourne que sur les serveurs de son fournisseur, ou chez les grands hébergeurs avec qui ce fournisseur a signé (Amazon, Google et Microsoft pour Claude). Pour l'utiliser, ton texte doit donc quitter ton entreprise. Ensuite, deux questions.\n1. Sert-il à l'entraînement ? Dans les applications grand public, souvent oui par défaut : c'est à toi de couper le réglage. Par l'API (la porte d'entrée d'un service pour les programmes) et dans les offres entreprises, c'est non par défaut.\n2. Est-il gardé ? Oui, un temps, même sans entraînement : le fournisseur conserve les échanges pour repérer les abus. Un juge peut aussi ordonner de tout garder, comme dans le procès du New York Times contre OpenAI.\n« Ne pas servir à l'entraînement » veut donc dire : ton texte n'entre pas dans les poids du prochain LLM. Pas qu'il n'est stocké nulle part. Il est conservé un temps, et peut fuiter comme toute donnée.\nPour que rien ne sorte, le LLM doit tourner sur tes propres machines : c'est possible avec un LLM open-weight (un LLM dont les poids sont téléchargeables), à condition de vérifier que ses outils et ses sauvegardes n'envoient rien dehors.",
+        "example": "Un cabinet comptable veut faire résumer les bilans de ses clients. Trois options.\n1. L'application grand public, réglages par défaut : les bilans peuvent servir à entraîner le prochain LLM.\n2. L'offre entreprise ou l'API : pas d'entraînement, mais les bilans peuvent rester stockés un temps chez le fournisseur (souvent jusqu'à 30 jours), selon l'offre.\n3. Un LLM open-weight sur un serveur du cabinet : les bilans restent au bureau, à condition de vérifier que ses outils et ses sauvegardes n'envoient rien dehors ; il faut aussi acheter la machine et l'entretenir.\nLe cabinet choisit la troisième pour les dossiers sensibles, la deuxième pour le reste.",
+        "pitfall": "Croire que « pas d'entraînement » veut dire « pas de copie ». Tes messages partent quand même chez le fournisseur, y restent un temps, et un juge peut en exiger la remise.",
+        "practice": "Aujourd'hui, ouvre les réglages de ton application et vérifie si tes conversations servent à l'entraînement. Avant d'envoyer des données de clients, lis les conditions du fournisseur : entraînement, durée de conservation, lieu de stockage. Pour les documents vraiment sensibles, n'envoie que le nécessaire (retire noms, adresses, numéros et tout ce qui permet de reconnaître un client), ou réserve-les à un LLM open-weight installé chez toi."
+      },
+      "en": {
+        "title": "Your data",
+        "summary": "What “not used for training” really means, and what it doesn't.",
+        "principle": "A closed LLM (large language model, the program that writes the text) runs only on its provider's servers, or at the big cloud hosts the provider has signed with (Amazon, Google and Microsoft for Claude). To use it, your text has to leave your company. Then come two questions.\n1. Is it used for training? In consumer apps, often yes by default: it's up to you to switch the setting off. Through the API (a service's entrance for programs) and in business plans, it's no by default.\n2. Is it kept? Yes, for a while, even without training: the provider stores exchanges to spot abuse. A judge can also order everything kept, as in The New York Times' lawsuit against OpenAI.\nSo “not used for training” means your text doesn't go into the weights of the next LLM. It doesn't mean it's stored nowhere. It is kept for a while, and can leak like any data.\nFor nothing to leave at all, the LLM has to run on your own machines: that's possible with an open-weight LLM (an LLM whose weights can be downloaded), provided you check that its tools and backups send nothing outside.",
+        "example": "An accounting firm wants its clients' balance sheets summarized. Three options.\n1. The consumer app, default settings: the balance sheets may be used to train the next LLM.\n2. The business plan or the API: no training, but the balance sheets may stay stored with the provider for a while (often up to 30 days), depending on the plan.\n3. An open-weight LLM on the firm's own server: the balance sheets stay in the office, provided its tools and backups send nothing outside; the firm also has to buy the machine and maintain it.\nThe firm picks the third for sensitive files, the second for the rest.",
+        "pitfall": "Thinking “no training” means “no copy”. Your messages still go to the provider, stay there for a while, and a judge can demand they be handed over.",
+        "practice": "Today, open your app's settings and check whether your conversations are used for training. Before sending client data, read the provider's terms: training, how long data is kept, where it is stored. For truly sensitive documents, send only what's needed (remove names, addresses, numbers and anything that could identify a client), or keep them for an open-weight LLM installed in-house."
+      },
+      "figures": [
+        {
+          "fr": "Sur les comptes ChatGPT personnels, l'entraînement est activé par défaut ; une « discussion temporaire » en est exclue, mais peut être gardée jusqu'à 30 jours pour la sécurité.",
+          "en": "On personal ChatGPT accounts, training is switched on by default; a “temporary chat” is excluded, but may be kept for up to 30 days for safety.",
+          "source": "OpenAI",
+          "url": "https://help.openai.com/en/articles/7730893-data-controls-faq",
+          "date": "2026-12",
+          "estimate": false
+        },
+        {
+          "fr": "5 ans : la conservation des conversations Claude (offres Free, Pro et Max) si l'utilisateur accepte qu'elles servent à l'entraînement, selon la règle fixée par Anthropic en août 2025 ; sinon, la règle de conservation de 30 jours déjà en place s'applique.",
+          "en": "5 years: how long Claude conversations (Free, Pro and Max plans) are kept if the user agrees to their use for training, under a rule set by Anthropic in August 2025; otherwise, the existing 30-day retention rule applies.",
+          "source": "Anthropic",
+          "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+          "date": "2025-08-28",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 2 mois : la durée pendant laquelle Google garde désormais les conversations Gemini, même historique coupé, contre 72 heures avant novembre 2026 ; jusqu'à 3 ans pour celles relues par des humains.",
+          "en": "About 2 months: how long Google now keeps Gemini chats even with history switched off, up from 72 hours before November 2026; up to 3 years for those reviewed by humans.",
+          "source": "Google",
+          "url": "https://support.google.com/gemini/answer/13594961?hl=en",
+          "date": "2026-12-02",
+          "estimate": false
+        },
+        {
+          "fr": "Depuis le 1er mars 2023, les données envoyées à l'API d'OpenAI ne servent pas à l'entraînement par défaut, mais sont gardées jusqu'à 30 jours pour repérer les abus.",
+          "en": "Since 1 March 2023, data sent to OpenAI's API is not used for training by default, but is kept for up to 30 days to spot abuse.",
+          "source": "OpenAI",
+          "url": "https://openai.com/enterprise-privacy/",
+          "date": "2026-01-08",
+          "estimate": false
+        },
+        {
+          "fr": "Mai à septembre 2025 : sur ordre d'une juge, dans le procès du New York Times, OpenAI a dû garder les conversations ChatGPT et les données de l'API, même celles que les utilisateurs avaient effacées.",
+          "en": "May to September 2025: on a judge's order in The New York Times lawsuit, OpenAI had to keep ChatGPT conversations and API data, even those users had deleted.",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/response-to-nyt-data-demands/",
+          "date": "2025-10-22",
+          "estimate": false
+        },
+        {
+          "fr": "20 millions de conversations ChatGPT anonymisées : ce qu'OpenAI doit remettre aux journaux qui l'attaquent, a confirmé un juge fédéral américain en janvier 2026.",
+          "en": "20 million anonymized ChatGPT conversations: what OpenAI must hand over to the newspapers suing it, a US federal judge confirmed in January 2026.",
+          "source": "ABA Journal",
+          "url": "https://www.abajournal.com/news/article/chatgpt-creator-must-turn-over-20m-chat-logs-in-copyright-litigation-federal-judge-says",
+          "date": "2026-01-08",
+          "estimate": false
+        }
+      ]
+    },
+    {
+      "id": "etendre-llm",
+      "updated": "2026-12-05",
+      "questions": [
+        "llm-003",
+        "agents-008",
+        "agents-003",
+        "agents-005",
+        "agents-006",
+        "llm-013",
+        "agents-013"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Context window",
+            "detail": "tu colles ton document"
+          },
+          {
+            "label": "RAG",
+            "detail": "les passages utiles, retrouvés"
+          },
+          {
+            "label": "Connecteurs MCP",
+            "detail": "outils et données branchés"
+          },
+          {
+            "label": "Skills",
+            "detail": "consignes chargées au besoin"
+          },
+          {
+            "label": "Agent",
+            "detail": "agit, lit le résultat, recommence"
+          },
+          {
+            "label": "Le LLM",
+            "detail": "poids jamais modifiés"
+          }
+        ],
+        "en": [
+          {
+            "label": "Context window",
+            "detail": "paste your document"
+          },
+          {
+            "label": "RAG",
+            "detail": "useful passages, retrieved"
+          },
+          {
+            "label": "MCP connectors",
+            "detail": "tools and data plugged in"
+          },
+          {
+            "label": "Skills",
+            "detail": "instructions loaded when needed"
+          },
+          {
+            "label": "Agent",
+            "detail": "acts, reads the result, repeats"
+          },
+          {
+            "label": "The LLM",
+            "detail": "weights never changed"
+          }
+        ]
+      },
+      "ordered": false,
+      "fr": {
+        "title": "Étendre le LLM",
+        "summary": "Documents, outils, skills, agents : comment on étend un LLM sans le réentraîner.",
+        "principle": "Les poids d'un LLM (grand modèle de langage, le programme qui écrit le texte) ne contiennent que ce qu'il a lu à l'entraînement. Pour lui en donner plus, on enrichit son prompt (tout le texte envoyé au LLM). Cinq moyens, qui se combinent.\n1. La context window (la quantité de texte que le LLM peut lire d'un coup) : tu colles ton document, il peut le lire d'un coup, mais un détail peut lui échapper.\n2. Le RAG (aller chercher des passages de tes documents pour les donner au LLM) : quand tout ne tient pas, tes documents passent par le chunking (le découpage des documents en passages) ; à chaque question, un programme retrouve les passages utiles et les ajoute au prompt.\n3. Les connecteurs : MCP (Model Context Protocol), une prise standard pour brancher des outils et des données, comme un agenda.\n4. Les skills (des prompts emballés, chargés à la demande) : des consignes, parfois avec des scripts (de petits programmes), rangées dans un dossier.\n5. L'agent (un LLM avec un prompt, des outils et une boucle) : il demande une action, un logiciel l'exécute, il lit le résultat, et recommence jusqu'au but, ou jusqu'à la limite d'étapes et de budget fixée par le logiciel.\nAgent et skill ne touchent jamais aux poids : ce sont des prompts, des outils et du logiciel autour du LLM. Rien n'est réentraîné.",
+        "example": "Le service client d'une boutique en ligne veut un assistant. Le RAG lui donne les passages utiles du catalogue et des conditions de retour. Un connecteur MCP lui permet de lire l'état d'une commande. Un skill « remboursement », chargé seulement quand un client en parle, décrit la procédure. L'agent enchaîne : il lit la commande, vérifie la date d'achat et propose un remboursement. Au-delà d'un certain montant, le logiciel bloque tout remboursement tant qu'un humain ne l'a pas validé. Le LLM, lui, n'a pas changé : tout passe par le prompt.",
+        "pitfall": "Croire qu'un agent ou un skill « apprend » ton métier. Rien n'entre dans les poids : c'est du texte ajouté au prompt, à chaque fois. Modifier les poids, c'est le fine-tuning (un entraînement complémentaire sur des exemples choisis), rarement utile pour des règles qui changent souvent.",
+        "practice": "Pour une question sur un seul document, colle-le : la context window suffit souvent ; demande au LLM de citer le passage qu'il a utilisé. Si tu répètes la même consigne chaque semaine, range-la dans un skill plutôt que de la retaper. Avant de brancher un connecteur MCP, vérifie qui l'a publié (n'importe qui peut en inscrire un au registre officiel), commence en lecture seule et exige une confirmation avant toute action."
+      },
+      "en": {
+        "title": "Extending the LLM",
+        "summary": "Documents, tools, skills, agents: how to extend an LLM without retraining it.",
+        "principle": "The weights of an LLM (large language model, the program that writes the text) only contain what it read during training. To give it more, you enrich its prompt (all the text sent to the LLM). Five ways, which can be combined.\n1. The context window (how much text the LLM can read at once): you paste your document, and it can read it in one go, but a detail may slip past it.\n2. RAG (fetching passages from your documents to give to the LLM): when everything won't fit, your documents go through chunking (splitting documents into passages); for each question, a program finds the useful passages and adds them to the prompt.\n3. Connectors: MCP (Model Context Protocol), a standard plug for connecting tools and data, such as a calendar.\n4. Skills (packaged prompts, loaded on demand): instructions, sometimes with scripts (small programs), stored in a folder.\n5. The agent (an LLM with a prompt, tools and a loop): it asks for an action, a program carries it out, it reads the result, and starts again until the goal is reached, or until the limit on steps and budget set by the software.\nAgents and skills never touch the weights: they are prompts, tools and software around the LLM. Nothing is retrained.",
+        "example": "An online shop's customer service wants an assistant. RAG gives it the useful passages from the catalog and the returns policy. An MCP connector lets it read an order's status. A “refund” skill, loaded only when a customer brings it up, describes the procedure. The agent links it all together: it reads the order, checks the purchase date and offers a refund. Above a set amount, the software blocks any refund until a human has approved it. The LLM itself hasn't changed: everything goes through the prompt.",
+        "pitfall": "Thinking an agent or a skill “learns” your trade. Nothing goes into the weights: it's text added to the prompt, every time. Changing the weights is fine-tuning (extra training on chosen examples), rarely worth it for rules that change often.",
+        "practice": "For a question about a single document, just paste it: the context window is often enough; ask the LLM to quote the passage it used. If you repeat the same instructions every week, store them in a skill rather than retyping them. Before plugging in an MCP connector, check who published it (anyone can list one in the official registry), start in read-only mode and require a confirmation before any action."
+      },
+      "figures": [
+        {
+          "fr": "1 million de tokens (des morceaux de mots), soit environ 555 000 mots anglais selon Anthropic : la context window de tous les LLM Claude actuels, contre 200 000 tokens pour Claude Opus 4.5 un an plus tôt.",
+          "en": "1 million tokens (chunks of words), about 555,000 English words according to Anthropic: the context window of every current Claude LLM, up from 200,000 tokens for Claude Opus 4.5 a year earlier.",
+          "source": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "1,05 million de tokens : la context window de GPT-6.2 Astra, le LLM phare d'OpenAI.",
+          "en": "1.05 million tokens: the context window of GPT-6.2 Astra, OpenAI's flagship LLM.",
+          "source": "OpenAI",
+          "url": "https://developers.openai.com/api/docs/models",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "Novembre 2024 : Anthropic lance MCP ; un an plus tard, ChatGPT, Gemini, Microsoft Copilot, Cursor et Visual Studio Code l'utilisent.",
+          "en": "November 2024: Anthropic launches MCP; a year later, ChatGPT, Gemini, Microsoft Copilot, Cursor and Visual Studio Code all use it.",
+          "source": "Anthropic",
+          "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation",
+          "date": "2025-12-09",
+          "estimate": false
+        },
+        {
+          "fr": "83 459 serveurs MCP au registre officiel, selon notre comptage du 5 décembre 2026 ; n'importe qui peut s'y inscrire, sans contrôle de qualité.",
+          "en": "83,459 MCP servers in the official registry, by our count on 5 December 2026; anyone can list one, with no quality check.",
+          "source": "MCP Registry",
+          "url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "Plus de 70 plateformes d'agents ont intégré les skills au format Agent Skills, lancé par Anthropic en octobre 2025, dont ChatGPT, Cursor, GitHub Copilot et VS Code.",
+          "en": "Over 70 agent platforms have adopted skills in the Agent Skills format, launched by Anthropic in October 2025, including ChatGPT, Cursor, GitHub Copilot and VS Code.",
+          "source": "Anthropic",
+          "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
+          "date": "2026-10-22",
+          "estimate": false
+        }
+      ]
+    },
+    {
+      "id": "parametrer",
+      "updated": "2026-12-05",
+      "questions": [
+        "prompting-001",
+        "prompting-009",
+        "prompting-015",
+        "security-023"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "System prompt",
+            "detail": "consignes fixées par l'application"
+          },
+          {
+            "label": "Tes instructions",
+            "detail": "ton métier, ton style"
+          },
+          {
+            "label": "La mémoire",
+            "detail": "faits notés sur toi"
+          },
+          {
+            "label": "Le projet",
+            "detail": "documents et consignes partagés"
+          },
+          {
+            "label": "Les connecteurs",
+            "detail": "Drive, Slack, agenda"
+          },
+          {
+            "label": "Ta question",
+            "detail": "ce que tu demandes"
+          },
+          {
+            "label": "Le LLM choisi",
+            "detail": "lit tout cela, puis répond"
+          }
+        ],
+        "en": [
+          {
+            "label": "System prompt",
+            "detail": "instructions set by the application"
+          },
+          {
+            "label": "Your instructions",
+            "detail": "your job, your style"
+          },
+          {
+            "label": "Memory",
+            "detail": "facts noted about you"
+          },
+          {
+            "label": "The project",
+            "detail": "shared documents and instructions"
+          },
+          {
+            "label": "Connectors",
+            "detail": "Drive, Slack, calendar"
+          },
+          {
+            "label": "Your question",
+            "detail": "what you ask"
+          },
+          {
+            "label": "The chosen LLM",
+            "detail": "reads all of it, then answers"
+          }
+        ]
+      },
+      "fr": {
+        "title": "Paramétrer ChatGPT et Claude",
+        "summary": "Instructions, mémoire, projets : la plupart des réglages complètent ce que lit le LLM.",
+        "principle": "Un LLM (grand modèle de langage, le programme qui écrit le texte) ne s'entraîne pas pendant tes conversations : ses poids (les milliards de nombres appris pendant l'entraînement) ne bougent pas. C'est l'application qui peut garder des informations et les lui redonner. Presque tous les réglages de ChatGPT et de l'application Claude servent donc à compléter ce que l'application envoie au LLM avant chaque réponse.\n1. Les instructions personnalisées : des consignes permanentes (ton métier, le ton voulu, le format) ajoutées à chaque conversation.\n2. La mémoire : l'application note des faits sur toi, puis les recopie dans les conversations suivantes.\n3. Les projets : des documents et des consignes partagés par toutes les conversations d'un même dossier.\n4. Les connecteurs : des branchements vers tes outils (Google Drive, Slack, agenda), dont les résultats sont ajoutés au prompt (tout le texte envoyé au LLM).\nL'application rassemble tout cela avec le system prompt (les consignes permanentes fixées par l'application) et ta question, puis l'envoie au LLM.\n5. Le choix du LLM décide qui lit ce prompt : un LLM rapide pour les tâches simples, un plus puissant, qui réfléchit plus longtemps, pour les problèmes durs.\n6. Les réglages de données décident de ce que devient la conversation : servir ou non à entraîner les futurs LLM, ou rester temporaire.",
+        "example": "Une comptable reçoit chaque jour des questions de clients. Dans ses instructions personnalisées, elle écrit une fois pour toutes : « Je suis comptable en Belgique. Réponds en phrases courtes et signale toute incertitude. » Elle crée un projet « Clients PME » avec sa grille d'honoraires et ses lettres types : chaque nouvelle conversation du projet les a sous la main. Elle branche son agenda pour proposer des rendez-vous. Pour un dossier délicat, elle ouvre une conversation temporaire, qui ne servira pas à entraîner les LLM, sans y mettre les noms de ses clients. Elle n'a plus à retaper le contexte à chaque fois.",
+        "pitfall": "Croire que la mémoire modifie le LLM. Elle ne touche pas à son entraînement : c'est un texte recopié dans le prompt, que tu peux lire, corriger ou effacer. Un document piégé peut d'ailleurs y glisser une fausse consigne, qui peut ensuite revenir dans tes conversations suivantes.",
+        "practice": "1. Écris tes instructions personnalisées : ton métier, ton public, le ton et le format que tu veux.\n2. Une fois par mois, ouvre ta mémoire et efface ce qui est faux, périmé ou trop sensible.\n3. Crée un projet par dossier récurrent, avec ses documents de référence, et vérifie dans tes réglages (données ou confidentialité) si tes conversations servent à l'entraînement."
+      },
+      "en": {
+        "title": "Setting up ChatGPT and Claude",
+        "summary": "Instructions, memory, projects: most settings add to what the LLM reads.",
+        "principle": "An LLM (large language model, the program that writes the text) doesn't train during your conversations: its weights (the billions of numbers learned in training) don't move. It's the application that can keep information and give it back to the LLM. So almost every setting in ChatGPT and the Claude app does one job: it fills out what the application sends to the LLM before each answer.\n1. Custom instructions: standing guidance (your job, the tone you want, the format) added to every conversation.\n2. Memory: the application notes facts about you, then copies them into later conversations.\n3. Projects: documents and instructions shared by every conversation in the same folder.\n4. Connectors: links to your tools (Google Drive, Slack, your calendar), whose results are added to the prompt (all the text sent to the LLM).\nThe application gathers all of this with the system prompt (the standing instructions set by the application) and your question, then sends it to the LLM.\n5. Choosing the LLM decides who reads that prompt: a fast LLM for simple tasks, a stronger one that thinks longer for hard problems.\n6. Data settings decide what happens to the conversation: whether it helps train future LLMs, or stays temporary.",
+        "example": "An accountant gets client questions every day. In her custom instructions, she writes once and for all: “I'm an accountant in Belgium. Answer in short sentences and flag anything uncertain.” She creates a “Small business clients” project holding her fee schedule and standard letters, so every new conversation in it has them at hand. She connects her calendar to offer appointments. For a sensitive case, she opens a temporary chat, which won't be used to train LLMs, without putting her clients' names in it. She no longer has to retype the background every time.",
+        "pitfall": "Thinking memory changes the LLM. It doesn't touch its training: it's text copied into the prompt, which you can read, fix or delete. A booby-trapped document can even slip a false instruction into it, which can then come back in your later conversations.",
+        "practice": "1. Write your custom instructions: your job, your audience, the tone and format you want.\n2. Once a month, open your memory and delete anything wrong, outdated or too sensitive.\n3. Create one project per recurring case, with its reference documents, and check in your settings (data controls or privacy) whether your conversations are used for training."
+      },
+      "figures": [
+        {
+          "fr": "1 500 caractères au plus pour les instructions personnalisées de ChatGPT en Free et Go, 5 000 dans les autres formules payantes.",
+          "en": "1,500 characters max for ChatGPT custom instructions on Free and Go, 5,000 on the other paid plans.",
+          "source": "OpenAI Help Center",
+          "url": "https://help.openai.com/en/articles/8096356-custom-instructions-for-chatgpt",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "5 fichiers par projet ChatGPT en Free, 25 en Go et Plus, 40 en Pro, Business et Enterprise.",
+          "en": "5 files per ChatGPT project on Free, 25 on Go and Plus, 40 on Pro, Business and Enterprise.",
+          "source": "OpenAI Help Center",
+          "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "5 projets au plus pour un compte gratuit de l'application Claude.",
+          "en": "5 projects max for a free account in the Claude app.",
+          "source": "Claude Help Center",
+          "url": "https://support.claude.com/en/articles/9519177",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "1 seul connecteur personnalisé pour un compte gratuit de l'application Claude.",
+          "en": "Just 1 custom connector for a free account in the Claude app.",
+          "source": "Claude Help Center",
+          "url": "https://support.claude.com/en/articles/11176164-use-connectors",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "30 jours au plus : la durée de conservation des conversations temporaires de ChatGPT, qui ne servent pas à l'entraînement.",
+          "en": "30 days max: how long ChatGPT keeps temporary chats, which are not used for training.",
+          "source": "OpenAI Help Center",
+          "url": "https://help.openai.com/en/articles/7730893-data-controls-faq",
+          "date": "2026-12-05",
+          "estimate": false
+        }
+      ],
+      "ordered": false
+    },
+    {
+      "id": "couts",
+      "updated": "2026-12-05",
+      "questions": [
+        "llm-012",
+        "prompting-003",
+        "prompting-019",
+        "agents-022",
+        "agents-019",
+        "web-003"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Abonnement",
+            "detail": "prix fixe, usage plafonné"
+          },
+          {
+            "label": "API",
+            "detail": "chaque token facturé"
+          },
+          {
+            "label": "Entrée",
+            "detail": "texte envoyé, moins cher"
+          },
+          {
+            "label": "Sortie",
+            "detail": "texte écrit, plus cher"
+          },
+          {
+            "label": "Cache",
+            "detail": "début répété, moins cher"
+          },
+          {
+            "label": "Agents",
+            "detail": "des dizaines d'appels"
+          }
+        ],
+        "en": [
+          {
+            "label": "Subscription",
+            "detail": "fixed price, capped use"
+          },
+          {
+            "label": "API",
+            "detail": "every token billed"
+          },
+          {
+            "label": "Input",
+            "detail": "text sent, cheaper"
+          },
+          {
+            "label": "Output",
+            "detail": "text written, pricier"
+          },
+          {
+            "label": "Cache",
+            "detail": "repeated start, cheaper"
+          },
+          {
+            "label": "Agents",
+            "detail": "dozens of calls"
+          }
+        ]
+      },
+      "fr": {
+        "title": "Les LLM et leurs coûts",
+        "summary": "Abonnement ou paiement au token : comprends ta facture avant qu'elle ne grimpe.",
+        "principle": "Il y a deux façons courantes de payer un LLM (grand modèle de langage, le programme qui écrit le texte).\n1. L'abonnement : un prix fixe par mois dans une application comme ChatGPT, avec des limites d'usage. Le prix d'un token (un morceau de mot) reste invisible.\n2. L'API (la porte d'entrée d'un service pour les programmes) : tu paies chaque token envoyé (l'entrée) et chaque token écrit (la sortie). La sortie coûte plusieurs fois plus cher : le LLM traite l'entrée en parallèle, mais écrit la sortie token par token. Un rate limit (le nombre maximal de requêtes permis par minute) bride aussi le rythme.\n3. Le cache (une réserve de copies gardées sous la main) rend moins cher, selon le fournisseur, le début du prompt (tout le texte envoyé au LLM) quand il se répète à l'identique.\n4. Les appels s'additionnent : un agent (un LLM avec un prompt, des outils et une boucle) ou un workflow (des étapes fixées à l'avance par le code) appelle le LLM des dizaines de fois, en renvoyant souvent tout l'historique et la description des outils branchés.\n5. Les agrégateurs, comme OpenRouter, vendent l'accès à des centaines de LLM par crédit prépayé, sans abonnement.\nÀ capacité égale, les prix ont nettement baissé d'année en année.",
+        "example": "Une boutique en ligne imaginaire fait répondre ses e-mails clients par l'API. Au début, un appel par e-mail : la facture du mois ne dépasse pas le prix d'une place de cinéma. Puis elle passe à un agent qui consulte la commande, le stock et le transporteur avant de répondre : une dizaine d'appels par e-mail, chacun renvoyant tout l'échange précédent. La facture s'envole. Deux réglages la font redescendre : les consignes fixes, toujours identiques, placées en tête du prompt pour profiter du cache, et un LLM économique pour le tri simple, le plus puissant étant gardé pour les cas difficiles.",
+        "pitfall": "Croire que c'est la réponse qui coûte le plus. Le token de sortie est plus cher, mais pour résumer un long rapport, l'entrée est bien plus volumineuse : c'est souvent elle qui fait la facture.",
+        "practice": "1. Avant de lancer un agent, compte les appels par tâche et la longueur du texte renvoyé à chaque fois, puis fixe un plafond de dépense et un nombre maximal d'étapes.\n2. Mets les consignes fixes au début du prompt et ce qui change (date, nom du client) à la fin, pour profiter du cache.\n3. Confie le tri et le classement à un LLM économique, et garde le plus puissant pour les cas difficiles."
+      },
+      "en": {
+        "title": "LLMs and what they cost",
+        "summary": "Subscription or pay per token: understand your bill before it climbs.",
+        "principle": "There are two common ways to pay for an LLM (large language model, the program that writes the text).\n1. A subscription: a fixed monthly price in an application like ChatGPT, with usage limits. The price of a token (a chunk of a word) stays invisible.\n2. The API (a service's entrance for programs): you pay for every token sent (the input) and every token written (the output). Output costs several times more: the LLM processes the input in parallel but writes the output token by token. A rate limit (the maximum number of requests allowed per minute) also caps the pace.\n3. Depending on the provider, the cache (a store of copies kept close at hand) makes the start of the prompt (all the text sent to the LLM) cheaper when it repeats exactly.\n4. Calls add up: an agent (an LLM with a prompt, tools and a loop) or a workflow (steps fixed in advance by code) calls the LLM dozens of times, often resending the whole history and the description of the connected tools.\n5. Aggregators such as OpenRouter sell access to hundreds of LLMs with prepaid credit, no subscription.\nFor the same capability, prices have dropped markedly year after year.",
+        "example": "An imaginary online shop uses the API to answer customer emails. At first, one call per email: the monthly bill is less than a cinema ticket. Then it switches to an agent that checks the order, the stock and the carrier before replying: about ten calls per email, each resending the whole exchange so far. The bill takes off. Two changes bring it back down: the fixed instructions, always identical, go at the start of the prompt to benefit from the cache, and a budget LLM handles simple sorting, keeping the strongest one for hard cases.",
+        "pitfall": "Thinking the answer is what costs the most. Output tokens are pricier, but when you summarize a long report, the input is far bigger: it's often what drives the bill.",
+        "practice": "1. Before launching an agent, count the calls per task and how much text is resent each time, then set a spending cap and a maximum number of steps.\n2. Put fixed instructions at the start of the prompt and anything that changes (date, customer name) at the end, so the cache works.\n3. Give sorting and filing to a budget LLM, and keep the strongest one for hard cases."
+      },
+      "figures": [
+        {
+          "fr": "0, 20, 100 ou 200 $ par mois : les formules de l'application Claude (Free, Pro, Max, Ultra).",
+          "en": "$0, $20, $100 or $200 a month: the Claude app's plans (Free, Pro, Max, Ultra).",
+          "source": "Anthropic",
+          "url": "https://claude.com/pricing",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "4 $ par million de tokens en entrée et 20 $ en sortie pour Claude Opus 5.5 : la sortie coûte 5 fois plus. Claude Haiku 5.5 coûte 0,10 $ et 0,50 $, soit 40 fois moins (pour des requêtes jusqu'à 100 000 tokens).",
+          "en": "$4 per million input tokens and $20 per million output tokens for Claude Opus 5.5: output costs 5 times more. Claude Haiku 5.5 costs $0.10 and $0.50, 40 times less (for requests up to 100,000 tokens).",
+          "source": "Anthropic (Claude API Docs)",
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "Près de 4 fois moins cher : Claude Opus 4 coûtait 15 $ en entrée et 75 $ en sortie par million de tokens, Claude Opus 5.5 coûte 4 $ et 20 $. Mais les LLM Claude récents découpent un même texte en environ 30 % de tokens en plus, selon Anthropic.",
+          "en": "Almost 4 times cheaper: Claude Opus 4 cost $15 input and $75 output per million tokens; Claude Opus 5.5 costs $4 and $20. But recent Claude LLMs cut the same text into about 30% more tokens, according to Anthropic.",
+          "source": "Anthropic (Claude API Docs)",
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "date": "2026-12-05",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 13 fois moins cher chaque année depuis 2023, pour un même niveau de performance, selon une estimation d'Epoch AI ; la baisse ralentit avec le temps.",
+          "en": "About 13 times cheaper every year since 2023 for the same level of performance, according to an Epoch AI estimate; the decline slows over time.",
+          "source": "Epoch AI",
+          "url": "https://epoch.ai/publications/the-plunging-price-of-thought",
+          "date": "2026-09-22",
+          "estimate": true
+        },
+        {
+          "fr": "Plus de 700 LLM accessibles avec un seul crédit prépayé chez l'agrégateur OpenRouter, sans majoration du prix des requêtes ; il prend 5,5 % de frais sur l'achat de crédits par carte.",
+          "en": "700+ LLMs reachable with a single prepaid credit on the OpenRouter aggregator, with no markup on request prices; it charges a 5.5% fee on credits bought by card.",
+          "source": "OpenRouter",
+          "url": "https://openrouter.ai/pricing",
+          "date": "2026-12-05",
+          "estimate": false
+        }
+      ],
+      "ordered": false
+    },
+    {
+      "id": "prompt-systeme",
+      "updated": "2026-12-05",
+      "questions": [
+        "agents-001",
+        "agents-011",
+        "agents-007",
+        "agents-009",
+        "coding-022",
+        "coding-020"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Demande directe",
+            "detail": "un prompt, une réponse"
+          },
+          {
+            "label": "Vibe coding",
+            "detail": "tu décris, l'agent code"
+          },
+          {
+            "label": "Workflow",
+            "detail": "chemin fixé par le code"
+          },
+          {
+            "label": "Agent",
+            "detail": "le LLM choisit les étapes"
+          },
+          {
+            "label": "Contrôle humain",
+            "detail": "valider avant d'agir"
+          },
+          {
+            "label": "Garde-fous",
+            "detail": "droits limités, plafonds, tests"
+          }
+        ],
+        "en": [
+          {
+            "label": "Direct request",
+            "detail": "one prompt, one answer"
+          },
+          {
+            "label": "Vibe coding",
+            "detail": "you describe, the agent codes"
+          },
+          {
+            "label": "Workflow",
+            "detail": "path fixed by code"
+          },
+          {
+            "label": "Agent",
+            "detail": "the LLM picks the steps"
+          },
+          {
+            "label": "Human check",
+            "detail": "approve before it acts"
+          },
+          {
+            "label": "Guardrails",
+            "detail": "limited rights, caps, tests"
+          }
+        ]
+      },
+      "fr": {
+        "title": "Du prompt au système",
+        "summary": "Demande directe, vibe coding, workflow, agent : de la question posée à l'outil qui travaille seul.",
+        "principle": "Avec un LLM (grand modèle de langage, le programme qui écrit le texte), on peut aller de la simple question à l'outil qui travaille seul.\n1. La demande directe. Tu écris un prompt (tout le texte envoyé au LLM), il répond. Tu relis, tu copies, tu décides.\nPour aller plus loin, on construit un outil. Le vibe coding est une façon de le construire : tu décris en langage courant l'outil que tu veux, par exemple « une page qui calcule mes devis », et un agent de code (un LLM avec un prompt, des outils et une boucle, ici spécialisé dans le code) écrit l'application à ta place. Tu peux ainsi monter des applications et des systèmes plus ou moins automatisés. C'est rapide, mais souvent sans lire le code produit. Un prototype obtenu en un après-midi n'est pas prêt pour de vraies données.\nCet outil peut travailler de deux façons.\n2. Le workflow (des étapes fixées à l'avance par le code). Les règles d'enchaînement sont fixées à l'avance (si ceci, alors cela) : recevoir, classer, enregistrer. Le LLM n'intervient qu'à certaines étapes, parfois à aucune.\n3. L'agent. Cette fois, le LLM choisit lui-même la prochaine étape : chercher, lire, écrire, puis recommencer jusqu'au résultat, ou jusqu'à une limite fixée.\nDans tous les cas, tu peux garder un contrôle humain : une personne valide avant toute action qui engage, comme un paiement ou un e-mail à un client. Plus le système agit seul, plus il lui faut de garde-fous (droits limités, plafonds de dépense) et de tests.",
+        "example": "Une agence immobilière imaginaire reçoit des demandes de visite par e-mail. Étape 1 : une employée colle chaque e-mail dans ChatGPT pour rédiger la réponse. Étape 2 : en vibe coding, le gérant décrit à un agent de code l'outil qu'il veut, et en obtient une première version en un après-midi. Étape 3 : chaque matin, l'outil fait tourner un workflow qui trie les e-mails en trois catégories et les note dans un tableau ; le LLM ne fait que classer. Étape 4 : l'outil devient un agent, qui lit la demande, consulte l'agenda, propose un créneau et prépare la réponse. Une personne la valide avant l'envoi.",
+        "pitfall": "Croire qu'un agent vaut toujours mieux qu'un workflow. Quand le chemin est connu et répétitif, le workflow est souvent moins cher, plus prévisible et plus facile à tester ; l'agent se justifie quand le chemin change d'un cas à l'autre.",
+        "practice": "1. Pour une nouvelle tâche, commence par la demande directe ; automatise seulement quand tu répètes les mêmes étapes.\n2. Repère les actions qui engagent (payer, envoyer, supprimer) et place une validation humaine juste avant.\n3. En vibe coding, demande des changements petits et relisibles, et vérifie qu'une bibliothèque proposée (du code réutilisable écrit par d'autres) existe vraiment et est connue avant de l'installer : les LLM en inventent parfois."
+      },
+      "en": {
+        "title": "From prompt to system",
+        "summary": "Direct request, vibe coding, workflow, agent: from one question to a self-running tool.",
+        "principle": "With an LLM (large language model, the program that writes the text), you can go from a simple question to a tool that works on its own.\n1. The direct request. You write a prompt (all the text sent to the LLM) and it answers. You read, copy and decide.\nTo go further, you build a tool. Vibe coding is one way to build it: you describe the tool you want in plain language, say “a page that works out my quotes”, and a coding agent (an LLM with a prompt, tools and a loop, here specialized in code) writes the application for you. That way you can set up applications and systems that are more or less automated. It's fast, but often done without reading the code it produces. A prototype built in an afternoon isn't ready for real data.\nThat tool can work in two ways.\n2. The workflow (steps fixed in advance by code). The rules for what comes next are set in advance (if this, then that): receive, sort, record. The LLM steps in only at some stages, sometimes at none.\n3. The agent. This time the LLM picks the next step itself: search, read, write, then go again until it gets the result, or hits a set limit.\nIn every case you can keep a human check: someone approves before any action with real consequences, such as a payment or an email to a customer. The more the system acts alone, the more guardrails (limited rights, spending caps) and tests it needs.",
+        "example": "An imaginary estate agency gets viewing requests by email. Step 1: an employee pastes each email into ChatGPT to draft the reply. Step 2: through vibe coding, the manager describes the tool he wants to a coding agent and gets a first version in one afternoon. Step 3: every morning, the tool runs a workflow that sorts the emails into three categories and logs them in a spreadsheet; the LLM only does the sorting. Step 4: the tool becomes an agent, which reads the request, checks the calendar, suggests a slot and drafts the reply. A person approves it before it goes out.",
+        "pitfall": "Thinking an agent always beats a workflow. When the path is known and repetitive, a workflow is often cheaper, more predictable and easier to test; an agent earns its place when the path changes from one case to the next.",
+        "practice": "1. For a new task, start with a direct request; automate only once you're repeating the same steps.\n2. Spot the actions with real consequences (paying, sending, deleting) and put a human approval right before them.\n3. When vibe coding, ask for small changes you can actually read, and check that a suggested library (reusable code written by others) really exists and is well known before installing it: LLMs sometimes make them up."
+      },
+      "figures": [
+        {
+          "fr": "Février 2025 : Andrej Karpathy, cofondateur d'OpenAI, lance l'expression « vibe coding », élue mot de l'année 2025 par le dictionnaire Collins.",
+          "en": "February 2025: OpenAI co-founder Andrej Karpathy coins the phrase “vibe coding”, later named the Collins dictionary's word of the year for 2025.",
+          "source": "Euronews",
+          "url": "https://www.euronews.com/2025/11/06/vibe-coding-named-word-of-the-year-by-collins-dictionary",
+          "date": "2025-11-06",
+          "estimate": false
+        },
+        {
+          "fr": "Un quart des start-up de la promotion d'hiver 2025 de Y Combinator avaient un code écrit à 95 % par des outils d'IA, selon Jared Friedman, associé de Y Combinator.",
+          "en": "A quarter of the startups in Y Combinator's winter 2025 batch had code 95% written by AI tools, according to Y Combinator partner Jared Friedman.",
+          "source": "TechCrunch",
+          "url": "https://techcrunch.com/2025/03/06/a-quarter-of-startups-in-ycs-current-cohort-have-codebases-that-are-almost-entirely-ai-generated",
+          "date": "2025-03-06",
+          "estimate": false
+        },
+        {
+          "fr": "75 % du nouveau code de Google est généré par des outils d'IA puis approuvé par des ingénieurs, contre 50 % à l'automne 2025, selon Sundar Pichai, son patron.",
+          "en": "75% of Google's new code is generated by AI tools and then approved by engineers, up from 50% in autumn 2025, according to its CEO Sundar Pichai.",
+          "source": "Google",
+          "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/",
+          "date": "2026-04-22",
+          "estimate": false
+        },
+        {
+          "fr": "Plus de 10 670 applications peuvent être reliées entre elles par l'outil d'automatisation Zapier.",
+          "en": "More than 10,670 apps can be linked together by the automation tool Zapier.",
+          "source": "Zapier",
+          "url": "https://zapier.com/apps",
+          "date": "2026-12-05",
+          "estimate": false
+        }
+      ],
+      "ordered": false
+    },
+    {
+      "id": "economie-llm",
+      "updated": "2026-12-05",
+      "questions": [
+        "llm-002",
+        "llm-009",
+        "llm-012",
+        "llm-019",
+        "llm-023"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Abonnés",
+            "detail": "prix fixe chaque mois"
+          },
+          {
+            "label": "Entreprises",
+            "detail": "offres pour les équipes"
+          },
+          {
+            "label": "API",
+            "detail": "paiement au token"
+          },
+          {
+            "label": "Entraînement",
+            "detail": "calcul des prochains LLM"
+          },
+          {
+            "label": "Inférence",
+            "detail": "calcul à chaque réponse"
+          },
+          {
+            "label": "Salaires",
+            "detail": "chercheurs rares"
+          },
+          {
+            "label": "Le pari",
+            "detail": "dépenser avant de gagner"
+          }
+        ],
+        "en": [
+          {
+            "label": "Subscribers",
+            "detail": "fixed monthly price"
+          },
+          {
+            "label": "Businesses",
+            "detail": "plans for teams"
+          },
+          {
+            "label": "API",
+            "detail": "pay per token"
+          },
+          {
+            "label": "Training",
+            "detail": "computing the next LLMs"
+          },
+          {
+            "label": "Inference",
+            "detail": "computing every answer"
+          },
+          {
+            "label": "Salaries",
+            "detail": "scarce researchers"
+          },
+          {
+            "label": "The bet",
+            "detail": "spend before earning"
+          }
+        ]
+      },
+      "fr": {
+        "title": "L'économie des grands LLM",
+        "summary": "Qui paie les LLM, ce qu'ils coûtent, et pourquoi certains perdent encore de l'argent.",
+        "principle": "Une entreprise qui fabrique un LLM (grand modèle de langage, le programme qui écrit le texte), comme OpenAI ou Anthropic, gagne de l'argent de trois façons.\n1. Les abonnements grand public : un prix fixe par mois pour utiliser l'application.\n2. Les offres entreprises : des abonnements pour des équipes entières.\n3. L'API (la porte d'entrée d'un service pour les programmes) : les logiciels des entreprises paient chaque token (un morceau de mot) envoyé et reçu.\nL'ordre dépend du fournisseur : début 2026, OpenAI tirait la plus grosse part de ses revenus des abonnements grand public ; Anthropic, de l'usage facturé au token.\nEn face, trois grosses dépenses : le calcul pour entraîner chaque nouveau LLM, pendant des mois ; l'inférence (le travail des processeurs graphiques à chaque réponse) ; les salaires de chercheurs rares.\nChez OpenAI, les revenus grimpent vite mais ne couvrent pas encore les dépenses : selon Bloomberg, elle dépensait environ deux fois ce qu'elle gagnait au troisième trimestre 2026. Les fournisseurs signent des contrats de calcul géants pour les années à venir, en pariant que les revenus suivront. Et la concurrence tire les prix vers le bas : petits LLM entraînés à imiter les grands, LLM open-weight (dont les poids sont téléchargeables, souvent gratuitement).",
+        "example": "Imagine une boulangerie qui doit construire chaque année un four géant, toujours plus cher, pour cuire un meilleur pain. Chaque baguette vendue coûte aussi un peu de farine et d'électricité : c'est l'inférence. Mais le prochain four coûte plus que ce que rapportent toutes les baguettes de l'année, et la boulangerie d'en face baisse ses prix chaque mois. Alors la boulangerie lève de l'argent auprès d'investisseurs, en pariant qu'avec le meilleur pain du quartier, les clients afflueront. C'est, en simplifiant, le pari des grands fournisseurs de LLM.",
+        "pitfall": "Confondre revenu annualisé et chiffre d'affaires. Un revenu « annualisé » prend le rythme du moment et le prolonge sur un an : pour une entreprise qui grandit vite, il dépasse nettement ce qu'elle a vraiment facturé dans l'année.",
+        "practice": "1. Devant un chiffre sur un fournisseur, vérifie de quoi il s'agit (revenu annualisé, chiffre d'affaires, projection) et qui le donne : l'entreprise, ou la presse d'après des sources anonymes.\n2. Avant d'adopter un outil, regarde comment son fournisseur gagne de l'argent et vérifie que tu peux récupérer tes données si tu pars : un service qui perd encore de l'argent peut changer ses prix ou ses limites.\n3. Sur ton volume réel, compare le prix d'un abonnement et celui de l'API."
+      },
+      "en": {
+        "title": "The economics of big LLMs",
+        "summary": "Who pays for LLMs, what they cost, and why some still lose money.",
+        "principle": "A company that builds an LLM (large language model, the program that writes the text), such as OpenAI or Anthropic, makes money in three ways.\n1. Consumer subscriptions: a fixed monthly price to use the application.\n2. Business plans: subscriptions for whole teams.\n3. The API (a service's entrance for programs): companies' software pays for every token (a chunk of a word) sent and received.\nThe order depends on the provider: in early 2026, OpenAI earned its biggest share from consumer subscriptions; Anthropic, from usage billed per token.\nAgainst that come three big costs: the computing to train each new LLM, over months; inference (the work graphics processors do for every answer); and the salaries of scarce researchers.\nAt OpenAI, revenue is climbing fast but doesn't yet cover spending: according to Bloomberg, it spent about twice what it earned in the third quarter of 2026. Providers sign huge computing contracts for years ahead, betting that revenue will follow. And competition pushes prices down: small LLMs trained to imitate big ones, and open-weight LLMs (whose weights can be downloaded, often for free).",
+        "example": "Picture a bakery that has to build a giant oven every year, each one more expensive, to bake better bread. Every baguette sold also costs a little flour and electricity: that's inference. But next year's oven costs more than all the year's baguettes bring in, and the bakery across the street cuts its prices every month. So the bakery raises money from investors, betting that with the best bread in town, customers will flock in. That, simplified, is the bet the big LLM providers are making.",
+        "pitfall": "Confusing annualized revenue with actual revenue. “Annualized” revenue takes the current pace and stretches it over a year: for a fast-growing company, it's well above what it actually billed during the year.",
+        "practice": "1. When you see a figure about a provider, check what it is (annualized revenue, actual revenue, projection) and who gives it: the company, or the press citing anonymous sources.\n2. Before adopting a tool, look at how its provider makes money and check that you can get your data back if you leave: a service that still loses money may change its prices or limits.\n3. On your real volume, compare the price of a subscription with that of the API."
+      },
+      "figures": [
+        {
+          "fr": "Plus de 20 milliards de dollars de revenus annualisés pour OpenAI fin 2025, contre environ 2 milliards en 2023.",
+          "en": "More than $20 billion in annualized revenue for OpenAI at the end of 2025, up from about $2 billion in 2023.",
+          "source": "OpenAI",
+          "url": "https://openai.com/blog/a-business-that-scales-with-the-value-of-intelligence",
+          "date": "2026-01-18",
+          "estimate": false
+        },
+        {
+          "fr": "13,1 milliards de dollars de chiffre d'affaires pour OpenAI en 2025, et 8 milliards de dollars de trésorerie consommée (dépensés en plus de ce qu'elle a encaissé), selon CNBC.",
+          "en": "$13.1 billion in revenue for OpenAI in 2025, and $8 billion of cash burned (spent beyond what it took in), according to CNBC.",
+          "source": "CNBC",
+          "url": "https://www.cnbc.com/2026/02/20/openai-resets-spend-expectations-targets-around-600-billion-by-2030.html",
+          "date": "2026-02-20",
+          "estimate": false
+        },
+        {
+          "fr": "Plus de 40 % des revenus d'OpenAI venaient des entreprises en mars 2026 ; le reste, surtout des abonnements grand public.",
+          "en": "More than 40% of OpenAI's revenue came from businesses in March 2026; the rest came mostly from consumer subscriptions.",
+          "source": "OpenAI",
+          "url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+          "date": "2026-03-31",
+          "estimate": false
+        },
+        {
+          "fr": "80 % des revenus d'Anthropic au premier semestre 2026 venaient de l'usage facturé au token (API et entreprises), 20 % des abonnements, selon son prospectus d'entrée en Bourse.",
+          "en": "80% of Anthropic's revenue in the first half of 2026 came from usage billed per token (API and businesses), 20% from subscriptions, according to its IPO filing.",
+          "source": "CNBC",
+          "url": "https://www.cnbc.com/2026/10/26/anthropic-ipo-live-updates-ai-s-1-filing.html",
+          "date": "2026-10-26",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 10 milliards de dollars de revenus pour OpenAI au troisième trimestre 2026, mais environ deux fois plus de dépenses, selon Bloomberg.",
+          "en": "About $10 billion in revenue for OpenAI in the third quarter of 2026, but roughly twice that in spending, according to Bloomberg.",
+          "source": "TechCrunch / Bloomberg",
+          "url": "https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time/",
+          "date": "2026-11-11",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 895 milliards de dollars : des engagements d'achats futurs d'Anthropic, presque tous en calcul, étalés sur plusieurs années, selon son prospectus d'entrée en Bourse. Ce n'est pas une dette déjà contractée.",
+          "en": "About $895 billion: Anthropic's commitments to future purchases, almost all of them computing, spread over several years, according to its IPO filing. This is not debt already taken on.",
+          "source": "CNBC",
+          "url": "https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html",
+          "date": "2026-11-02",
+          "estimate": false
+        }
+      ],
+      "ordered": false
+    },
+    {
+      "id": "data-centers",
+      "updated": "2026-12-05",
+      "questions": [
+        "llm-009",
+        "llm-002",
+        "llm-016",
+        "llm-021"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Data center",
+            "detail": "GPU, électricité, refroidissement"
+          },
+          {
+            "label": "Les géants",
+            "detail": "leur caisse ne suffit plus"
+          },
+          {
+            "label": "L'emprunt",
+            "detail": "sur la signature ou sur les machines"
+          },
+          {
+            "label": "Les montages",
+            "detail": "une société à part, des loyers"
+          },
+          {
+            "label": "Les banques",
+            "detail": "prêtent, puis revendent"
+          },
+          {
+            "label": "Crédit privé, assureurs",
+            "detail": "reprennent une part du risque"
+          }
+        ],
+        "en": [
+          {
+            "label": "Data center",
+            "detail": "GPUs, power, cooling"
+          },
+          {
+            "label": "The giants",
+            "detail": "their cash no longer suffices"
+          },
+          {
+            "label": "Borrowing",
+            "detail": "on their name or on their machines"
+          },
+          {
+            "label": "The structures",
+            "detail": "a separate company, rents"
+          },
+          {
+            "label": "The banks",
+            "detail": "lend, then sell on"
+          },
+          {
+            "label": "Private credit, insurers",
+            "detail": "take on part of the risk"
+          }
+        ]
+      },
+      "fr": {
+        "title": "Data centers : financement et risque de bulle",
+        "summary": "Qui finance les usines de l'IA, et qui porte le risque ?",
+        "principle": "Un data center pour l'IA est un bâtiment rempli de serveurs équipés de GPU (des puces qui font d'innombrables petits calculs à la fois), gourmand en électricité et refroidi sans arrêt : c'est là qu'un LLM (grand modèle de langage, le programme qui écrit le texte) est entraîné, puis répond.\n1. Les géants paient d'abord avec leur caisse : Amazon, Microsoft, Alphabet (Google) et Meta y investissent des centaines de milliards de dollars par an. Mais la facture dépasse désormais ce que certains encaissent : beaucoup empruntent.\n2. Une grande entreprise emprunte d'habitude sur sa seule solidité financière (on parle de sa « signature »). De plus en plus, elle donne aussi ses machines en garantie, comme pour un crédit auto : si elle ne rembourse pas, le prêteur reprend le matériel.\n3. Souvent, une société à part, montée avec un fonds, emprunte, construit le bâtiment et le loue au géant. Les banques prêtent parce que le locataire est solide. Mais ce locataire dépend parfois lui-même d'un seul client : Oracle loue des campus pour faire tourner les calculs d'OpenAI.\n4. Pour les banques, deux soucis : les puces vieillissent vite, alors que les prêts durent des années ; et les règles bancaires (Bâle) les obligent à bloquer plus de fonds propres (l'argent des actionnaires, qui sert à absorber les pertes) pour un chantier pas encore en service. Certaines revendent aussi des morceaux de prêts, parfois avec une remise.\n5. Selon la Fed (la banque centrale des États-Unis), le risque change aussi de mains : crédit privé (des fonds qui prêtent à la place des banques), assureurs et fonds de pension y sont exposés.\nLe FMI avertit qu'un recul des profits de l'IA pourrait faire chuter les marchés, aggravé par la dette. Un économiste de la Fed de Dallas, lui, juge ces prêts un peu plus sûrs, car garantis par la capacité de calcul elle-même (à condition que l'IA soit largement adoptée).",
+        "example": "Imagine qu'une banque te prête de quoi acheter mille consoles de jeu, que tu loues à une grande chaîne de salles de jeux. Tu rembourses sur cinq ans, et les consoles servent de garantie : si tu ne paies plus, la banque les reprend. Mais elles sont dépassées au bout de deux ou trois ans. Si la chaîne veut des neuves, ton stock vaut beaucoup moins, et la garantie de la banque aussi. Inquiète, la banque revend ton prêt avec une remise à un fonds ou à un assureur, qui accepte le risque en échange du rabais. Le risque n'a pas disparu : il a changé de mains. C'est, en petit, ce qui se joue avec les data centers.",
+        "pitfall": "Croire qu'une bulle voudrait dire que l'IA ne sert à rien. Le débat porte sur les montants et sur la façon de les financer : une technologie peut être utile, et les investissements faits en son nom trop chers ou financés par trop de dettes.",
+        "practice": "1. Quand tu lis « bulle de l'IA », regarde qui parle (banque centrale, FMI, analyste) et de quoi : cours de Bourse, dette ou utilité.\n2. Devant un montant géant, distingue l'argent déjà dépensé, l'argent promis et l'argent emprunté.\n3. Si ton activité dépend d'un seul fournisseur de LLM, prévois une solution de repli chez un autre : un secteur aussi endetté peut vite changer de prix ou d'offre."
+      },
+      "en": {
+        "title": "Data centers: financing and bubble risk",
+        "summary": "Who pays for the AI factories, and who carries the risk?",
+        "principle": "An AI data center is a building full of servers fitted with GPUs (chips that do countless small calculations at once), hungry for electricity and cooled non-stop: it's where an LLM (large language model, the program that writes the text) is trained, then answers.\n1. The giants pay first from their cash: Amazon, Microsoft, Alphabet (Google) and Meta invest hundreds of billions of dollars a year. But the bill now exceeds what some of them bring in: many borrow.\n2. A large company usually borrows on its financial strength alone (bankers call this its “name”). Increasingly, it also pledges its machines, like a car loan: if it doesn't repay, the lender takes the equipment.\n3. Often, a separate company set up with a fund borrows, builds the building and rents it to the giant. Banks lend because the tenant is solid. But that tenant sometimes depends on a single customer itself: Oracle rents campuses to run OpenAI's computing.\n4. Banks have two worries: chips age fast, while loans last for years; and banking rules (Basel) make them set aside more capital (shareholders' money, which serves to absorb losses) for a project not yet in service. Some also sell off slices of loans, sometimes at a discount.\n5. According to the Fed (the US central bank), the risk also changes hands: private credit (funds that lend instead of banks), insurers and pension funds are exposed to it.\nThe IMF warns that a fall in AI profits could bring markets down, made worse by debt. A Dallas Fed economist, for his part, sees these loans as somewhat safer, because they are backed by the computing capacity itself (provided AI is widely adopted).",
+        "example": "Imagine a bank lends you enough to buy a thousand game consoles, which you rent to a big chain of gaming arcades. You repay over five years, and the consoles serve as collateral: if you stop paying, the bank takes them. But they are outdated after two or three years. If the chain wants new ones, your stock is worth much less, and so is the bank's collateral. Worried, the bank sells your loan at a discount to a fund or an insurer, which takes on the risk in exchange for the markdown. The risk hasn't disappeared: it has changed hands. That, in miniature, is what is playing out with data centers.",
+        "pitfall": "Thinking a bubble would mean AI is useless. The debate is about the amounts and how they're financed: a technology can be useful while the investment made in its name is too expensive or carries too much debt.",
+        "practice": "1. When you read “AI bubble”, check who's speaking (central bank, IMF, analyst) and about what: share prices, debt or usefulness.\n2. Faced with a giant figure, separate money already spent, money promised and money borrowed.\n3. If your business depends on a single LLM provider, keep a fallback with another: a sector this indebted can change its prices or offers quickly."
+      },
+      "figures": [
+        {
+          "fr": "Environ 220 milliards de dollars : les investissements totaux qu'Amazon prévoit pour 2026, pas seulement pour l'IA.",
+          "en": "About $220 billion: the total investment Amazon plans for 2026, not just for AI.",
+          "source": "Amazon",
+          "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
+          "date": "2026-10-29",
+          "estimate": false
+        },
+        {
+          "fr": "−42,4 milliards de dollars : le flux de trésorerie libre d'Amazon sur douze mois (ce qui reste une fois l'activité encaissée et les investissements payés), contre +14,8 milliards un an plus tôt, à cause de 94,8 milliards d'achats d'équipements en plus.",
+          "en": "−$42.4 billion: Amazon's free cash flow over twelve months (what is left once the business is paid and investments are covered), versus +$14.8 billion a year earlier, because of $94.8 billion more spent on equipment.",
+          "source": "Amazon",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+          "date": "2026-10-29",
+          "estimate": false
+        },
+        {
+          "fr": "Jusqu'à environ 80 milliards de dollars : la nouvelle ligne de prêt d'Amazon pour acheter du matériel d'infrastructure, garantie par une partie de ce matériel ; chaque somme empruntée se rembourse en cinq ans. C'est un plafond : rien n'était encore emprunté au 30 septembre 2026.",
+          "en": "Up to about $80 billion: Amazon's new loan facility to buy infrastructure equipment, secured by part of that equipment; each amount drawn is repaid within five years. It's a ceiling: nothing had been drawn yet as of September 30, 2026.",
+          "source": "Amazon (rapport trimestriel 10-Q)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+          "date": "2026-10-30",
+          "estimate": false
+        },
+        {
+          "fr": "Près de la moitié des commandes restantes d'Oracle (contrats signés pas encore exécutés) viennent de contrats avec OpenAI ; en juillet 2026, S&P a abaissé la note d'Oracle à BBB-, un cran au-dessus de la catégorie spéculative, selon Reuters.",
+          "en": "Nearly half of Oracle's remaining orders (signed contracts not yet carried out) come from contracts with OpenAI; in July 2026, S&P cut Oracle's rating to BBB-, one notch above speculative grade, according to Reuters.",
+          "source": "Reuters (repris par Euronext)",
+          "url": "https://live.euronext.com/en/financial-news/analysis-oracle-corp-goes-high-stakes-ratings-gamble-ai-strategy",
+          "date": "2026-08-04",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 85 cents par dollar : le prix auquel HSBC a revendu environ 300 millions de dollars de sa part d'un prêt de 18 milliards, qui finance un campus de data centers lié à Oracle, selon Bloomberg.",
+          "en": "About 85 cents on the dollar: the price at which HSBC sold about $300 million of its share of an $18 billion loan funding a data center campus linked to Oracle, according to Bloomberg.",
+          "source": "Bloomberg (The Star)",
+          "url": "https://www.thestar.com.my/business/business-news/2026/11/17/hsbc-sold-us300mil-troubled-data-centre-loan-at-discount",
+          "date": "2026-11-17",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 500 millions de dollars de crédits liés à une douzaine de data centers : ING les a mis aux enchères sans trouver assez d'acheteurs, selon Bloomberg.",
+          "en": "About $500 million of loans tied to a dozen data centers: ING put them up for auction without finding enough buyers, according to Bloomberg.",
+          "source": "Bloomberg Law",
+          "url": "https://news.bloomberglaw.com/insurance/ings-500-million-data-center-loan-auction-stalls-on-low-bids",
+          "date": "2026-11-20",
+          "estimate": false
+        },
+        {
+          "fr": "1 à 3 ans : la durée de vie économique du matériel d'IA, selon des informations de marché citées par la BCE, alors que les grands groupes amortissent leurs serveurs sur 5 à 6 ans dans leurs comptes.",
+          "en": "1 to 3 years: the economic life of AI hardware, according to market information cited by the ECB, while the big groups write off their servers over 5 to 6 years in their accounts.",
+          "source": "BCE / ECB",
+          "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2026/html/ecb.fsrbox202611_03~4fd1449eaa.en.html",
+          "date": "2026-11",
+          "estimate": true
+        },
+        {
+          "fr": "Octobre 2026 : le FMI avertit qu'un investissement et des profits plus faibles ou moins durables dans l'IA pourraient déclencher une correction des marchés, amplifiée par l'endettement.",
+          "en": "October 2026: the IMF warns that weaker or less durable investment and profits in AI could trigger a market correction, amplified by debt.",
+          "source": "FMI / IMF",
+          "url": "https://www.imf.org/en/publications/gfsr/issues/2026/10/13/global-financial-stability-report-october-2026",
+          "date": "2026-10-13",
+          "estimate": false
+        },
+        {
+          "fr": "Octobre 2026 : Srini Ramaswamy, économiste de la Fed de Dallas, juge le financement des data centers un peu plus sûr, car garanti par la capacité de calcul elle-même, à condition que l'IA soit largement adoptée.",
+          "en": "October 2026: Srini Ramaswamy, a Dallas Fed economist, sees data center financing as somewhat safer, because it is backed by the computing capacity itself, provided AI is widely adopted.",
+          "source": "Fed de Dallas / Dallas Fed",
+          "url": "https://www.dallasfed.org/research/swe/2026/swe2619",
+          "date": "2026-10-07",
+          "estimate": false
+        }
+      ],
+      "ordered": false
+    }
+  ]
+}

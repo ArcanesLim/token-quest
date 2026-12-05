@@ -63,6 +63,21 @@ export type Strings = {
   yourAnswer: string;
   correctAnswer: string;
   verdict: (pct: number) => string;
+  tabsLabel: string;
+  tabPlay: string;
+  tabLearn: string;
+  learnTitle: string;
+  learnIntro: string;
+  allSections: string;
+  sectionOf: (n: number, total: number) => string;
+  schemaLabel: string;
+  figuresLabel: string;
+  estimateBadge: string;
+  sourceLabel: string;
+  updatedOn: (date: string) => string;
+  testYourself: (n: number) => string;
+  guideBadge: string;
+  backToSection: string;
 };
 
 const en: Strings = {
@@ -136,6 +151,21 @@ const en: Strings = {
     if (pct >= 40) return "Getting there. Read the explanations below.";
     return "Good start. The review below is where the learning happens.";
   },
+  tabsLabel: "Sections of the game",
+  tabPlay: "Play",
+  tabLearn: "Learn",
+  learnTitle: "Understand AI",
+  learnIntro: "The big principles behind AI, explained simply, with sourced figures. Each section ends with a short quiz.",
+  allSections: "All sections",
+  sectionOf: (n, total) => `Section ${n} of ${total}`,
+  schemaLabel: "Diagram",
+  figuresLabel: "The figures",
+  estimateBadge: "Estimate",
+  sourceLabel: "Source:",
+  updatedOn: (date) => `Figures checked on ${date}.`,
+  testYourself: (n) => `Test yourself · ${n} questions`,
+  guideBadge: "Learn",
+  backToSection: "Back to the section",
 };
 
 const fr: Strings = {
@@ -209,6 +239,21 @@ const fr: Strings = {
     if (pct >= 40) return "Ça vient. Lis les explications ci-dessous.";
     return "Bon début. C'est en relisant tes erreurs ci-dessous que tu progresses.";
   },
+  tabsLabel: "Rubriques du jeu",
+  tabPlay: "Jouer",
+  tabLearn: "Comprendre",
+  learnTitle: "Comprendre l'IA",
+  learnIntro: "Les grands principes de l'IA, expliqués simplement, avec des chiffres sourcés. Chaque section se termine par une mini-partie.",
+  allSections: "Toutes les sections",
+  sectionOf: (n, total) => `Section ${n} sur ${total}`,
+  schemaLabel: "Schéma",
+  figuresLabel: "Les chiffres",
+  estimateBadge: "Estimation",
+  sourceLabel: "Source :",
+  updatedOn: (date) => `Chiffres vérifiés le ${date}.`,
+  testYourself: (n) => `Teste-toi · ${n} questions`,
+  guideBadge: "Comprendre",
+  backToSection: "Revenir à la section",
 };
 
 export const STRINGS: Record<Lang, Strings> = { en, fr };

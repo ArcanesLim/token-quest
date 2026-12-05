@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { QUESTIONS } from "@/lib/content";
+import type { Section } from "@/lib/guide";
 import { buildDeck, pickWeighted, type Card } from "@/lib/deck";
 import {
   GAME_LENGTH,
@@ -20,13 +21,14 @@ import {
   recordGame,
   subscribeProgress,
 } from "@/lib/progress";
+import Guide from "@/components/Guide";
 import Home from "@/components/Home";
 import LanguageToggle from "@/components/LanguageToggle";
 import Play from "@/components/Play";
 import Results from "@/components/Results";
 
 type Screen =
-  | { name: "home" }
+  | { name: "home" | "learn" }
   | { name: "play"; mode: Mode; deck: Card[]; run: number }
   | { name: "results"; mode: Mode; log: AnswerLog[]; bestStreak: number; newBest: boolean };
 
@@ -37,6 +39,9 @@ export default function TokenQuest() {
   const [selection, setSelection] = useState<Selection>({ theme: "all", level: "all" });
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const [run, setRun] = useState(0);
+  // Onglet « Comprendre » : section ouverte, et section dont on joue le « Teste-toi ».
+  const [guideOpen, setGuideOpen] = useState<string | null>(null);
+  const [guideTest, setGuideTest] = useState<Section | null>(null);
 
   // La langue de la page (lecteurs d'écran, césure) suit le sélecteur.
   useEffect(() => {
@@ -45,8 +50,14 @@ export default function TokenQuest() {
 
   const reviewPool = QUESTIONS.filter((q) => isMissed(progress.questions[q.id]));
 
-  function start(mode: Mode) {
-    const pool = mode === "review" ? reviewPool : poolFor(selection);
+  function start(mode: Mode, section: Section | null = guideTest) {
+    const pool =
+      mode === "review"
+        ? reviewPool
+        : mode === "guide" && section
+          ? QUESTIONS.filter((q) => section.questions.includes(q.id))
+          : poolFor(selection);
+    if (mode === "guide") setGuideTest(section);
     const picked = pickWeighted(pool, Math.min(GAME_LENGTH, pool.length), getProgress());
     if (picked.length === 0) return;
     setRun(run + 1);
@@ -64,13 +75,40 @@ export default function TokenQuest() {
     window.scrollTo({ top: 0 });
   }
 
+  const tab = screen.name === "learn" || ("mode" in screen && screen.mode === "guide") ? "learn" : "play";
+
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-4 sm:px-6 sm:py-8">
       {/* React place ce titre dans le <head> et le met à jour à chaque changement de langue. */}
       <title>{t.title}</title>
-      <div className="mb-4 flex justify-end">
+      <div className="mb-6 flex items-center justify-between gap-3">
+        {screen.name === "play" ? (
+          <span />
+        ) : (
+          <nav aria-label={t.tabsLabel} className="inline-flex rounded-full border border-slate-700 p-0.5 text-sm">
+            {(["play", "learn"] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-current={tab === id ? "page" : undefined}
+                onClick={() => {
+                  setScreen({ name: id === "play" ? "home" : "learn" });
+                  window.scrollTo({ top: 0 });
+                }}
+                className={`rounded-full px-4 py-1.5 font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
+                  tab === id ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-slate-200"
+                }`}
+              >
+                {id === "play" ? t.tabPlay : t.tabLearn}
+              </button>
+            ))}
+          </nav>
+        )}
         <LanguageToggle lang={lang} label={t.languageLabel} />
       </div>
+      {screen.name === "learn" && (
+        <Guide lang={lang} t={t} openId={guideOpen} onOpen={setGuideOpen} onTest={(section) => start("guide", section)} />
+      )}
       {screen.name === "home" && (
         <Home
           lang={lang}
@@ -90,7 +128,7 @@ export default function TokenQuest() {
           t={t}
           deck={screen.deck}
           mode={screen.mode}
-          onQuit={() => setScreen({ name: "home" })}
+          onQuit={() => setScreen({ name: screen.mode === "guide" ? "learn" : "home" })}
           onFinish={(log, bestStreak) => finish(screen.mode, log, bestStreak)}
         />
       )}
@@ -103,9 +141,11 @@ export default function TokenQuest() {
           bestStreak={screen.bestStreak}
           newBest={screen.newBest}
           reviewCount={reviewPool.length}
-          onAgain={() => start(screen.mode === "review" && reviewPool.length > 0 ? "review" : "normal")}
+          onAgain={() =>
+            start(screen.mode === "guide" ? "guide" : screen.mode === "review" && reviewPool.length > 0 ? "review" : "normal")
+          }
           onReview={() => start("review")}
-          onHome={() => setScreen({ name: "home" })}
+          onHome={() => setScreen({ name: screen.mode === "guide" ? "learn" : "home" })}
         />
       )}
     </main>

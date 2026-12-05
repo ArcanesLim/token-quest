@@ -95,7 +95,7 @@ export default function Results({
           onClick={onHome}
           className="rounded-xl border border-slate-700 px-5 py-3 font-medium text-slate-300 transition hover:border-slate-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
         >
-          {t.changeSelection}
+          {mode === "guide" ? t.backToSection : t.changeSelection}
         </button>
       </div>
 

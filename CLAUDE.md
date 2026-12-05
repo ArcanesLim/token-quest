@@ -19,7 +19,9 @@ Roadmap (jamais dans Git) : `/Users/cedricroos/Dropbox/Societes/Arcanes lim srl 
 ## Déploiement
 - Branche principale : `master`.
 - **Exception à la Règle 8, décidée par Cedric le 05/12/2026** : pas de branche `staging` ni de preview ; le travail se fait directement sur `master`. Garde-fous : vérification locale (`yarn dev`, navigateur intégré de Claude Code) et `yarn build` réussi avant chaque push.
-- **Vercel = production** : tout push sur `master` déploie sur https://token-quest.vercel.app.
+- **Vercel = production** : tout push sur `master` déploie sur https://token-quest-roan.vercel.app (projet `token-quest`, équipe Vercel « Advizio », plan Hobby, société Arcanes). `token-quest.vercel.app` appartient à un autre site.
+- Tableau de bord Vercel : https://vercel.com/advizio/token-quest — le connecteur Vercel de Claude est relié à l'équipe « Snootme » (Luminaries), pas à celle-ci : vérifier les déploiements par l'adresse publique ou demander à Cedric.
+- Les adresses techniques (`token-quest-advizio.vercel.app`…) demandent une connexion Vercel (protection par défaut) ; l'adresse de production est publique.
 
 ## Identité et cloisonnement
 - Compte GitHub `ArcanesLim`, alias SSH `github-arcanes`, repository privé `ArcanesLim/token-quest`.

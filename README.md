@@ -2,7 +2,7 @@
 
 Jeu de questionnaire à choix multiples, en anglais, pour apprendre le fonctionnement de l'IA, du code et des workflows IA. Usage personnel, société Arcanes.
 
-En ligne : https://token-quest.vercel.app (tout push sur `master` y est déployé par Vercel).
+En ligne : https://token-quest-roan.vercel.app (tout push sur `master` y est déployé par Vercel, projet `token-quest` de l'équipe « Advizio »).
 
 ## Lancer en local
 

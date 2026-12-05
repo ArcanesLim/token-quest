@@ -10,11 +10,11 @@ const ALIGN = {
 // Masquée par display:none (et non par transparence) pour ne jamais élargir la page sur mobile.
 export default function Hint({
   text,
-  label = "More info",
+  label,
   align = "center",
 }: {
   text: string;
-  label?: string;
+  label: string;
   align?: keyof typeof ALIGN;
 }) {
   const id = useId();

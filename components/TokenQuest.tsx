@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { QUESTIONS } from "@/lib/content";
 import { buildDeck, pickWeighted, type Card } from "@/lib/deck";
 import {
@@ -11,6 +11,8 @@ import {
   type Mode,
   type Selection,
 } from "@/lib/game";
+import { STRINGS } from "@/lib/i18n";
+import { getLang, getServerLang, subscribeLang } from "@/lib/lang";
 import {
   getProgress,
   getServerProgress,
@@ -19,6 +21,7 @@ import {
   subscribeProgress,
 } from "@/lib/progress";
 import Home from "@/components/Home";
+import LanguageToggle from "@/components/LanguageToggle";
 import Play from "@/components/Play";
 import Results from "@/components/Results";
 
@@ -29,9 +32,16 @@ type Screen =
 
 export default function TokenQuest() {
   const progress = useSyncExternalStore(subscribeProgress, getProgress, getServerProgress);
+  const lang = useSyncExternalStore(subscribeLang, getLang, getServerLang);
+  const t = STRINGS[lang];
   const [selection, setSelection] = useState<Selection>({ theme: "all", level: "all" });
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const [run, setRun] = useState(0);
+
+  // La langue de la page (lecteurs d'écran, césure) suit le sélecteur.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const reviewPool = QUESTIONS.filter((q) => isMissed(progress.questions[q.id]));
 
@@ -55,9 +65,16 @@ export default function TokenQuest() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-6 sm:px-6 sm:py-10">
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-4 sm:px-6 sm:py-8">
+      {/* React place ce titre dans le <head> et le met à jour à chaque changement de langue. */}
+      <title>{t.title}</title>
+      <div className="mb-4 flex justify-end">
+        <LanguageToggle lang={lang} label={t.languageLabel} />
+      </div>
       {screen.name === "home" && (
         <Home
+          lang={lang}
+          t={t}
           progress={progress}
           selection={selection}
           onSelect={setSelection}
@@ -69,6 +86,8 @@ export default function TokenQuest() {
       {screen.name === "play" && (
         <Play
           key={screen.run}
+          lang={lang}
+          t={t}
           deck={screen.deck}
           mode={screen.mode}
           onQuit={() => setScreen({ name: "home" })}
@@ -77,6 +96,8 @@ export default function TokenQuest() {
       )}
       {screen.name === "results" && (
         <Results
+          lang={lang}
+          t={t}
           log={screen.log}
           mode={screen.mode}
           bestStreak={screen.bestStreak}

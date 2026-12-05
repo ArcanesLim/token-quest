@@ -12,8 +12,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Le titre de l'onglet est rendu par components/TokenQuest.tsx, dans la langue choisie.
 export const metadata: Metadata = {
-  title: "Token Quest — learn how AI really works",
   description: "A multiple-choice game to sharpen your understanding of AI, code and AI workflows.",
   // Jeu à usage personnel : pas d'indexation par les moteurs de recherche.
   robots: { index: false, follow: false },

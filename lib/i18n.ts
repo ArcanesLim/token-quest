@@ -1,0 +1,199 @@
+import type { Level, QuestionType } from "@/lib/content";
+import type { Lang } from "@/lib/lang";
+
+// Textes de l'interface. Les questions, elles, sont dans data/questions.json.
+// En français : espace insécable ( ) avant « : » et « % », fine insécable ( ) avant « ; ? ! ».
+
+export type Strings = {
+  title: string;
+  tagline: string;
+  languageLabel: string;
+  moreInfo: string;
+  progressLabel: string;
+  answered: string;
+  accuracy: string;
+  bestStreak: string;
+  mastered: string;
+  masteredHint: string;
+  pct: (n: number) => string;
+  theme: string;
+  mixedLabel: string;
+  mixedDescription: string;
+  questionCount: (n: number) => string;
+  level: string;
+  levelHintLabel: string;
+  allLevels: string;
+  allLevelsHint: string;
+  levels: Record<Level, string>;
+  levelHints: Record<Level, string>;
+  types: Record<QuestionType, string>;
+  start: (n: number) => string;
+  noQuestions: string;
+  reviewMistakes: (n: number) => string;
+  reviewHintLabel: string;
+  reviewHint: string;
+  footer: (n: number) => string;
+  reset: string;
+  resetConfirm: string;
+  quit: string;
+  quitHint: string;
+  gameProgress: string;
+  reviewBadge: string;
+  scoreHint: string;
+  streak: (n: number) => string;
+  streakHint: string;
+  correct: string;
+  notQuite: string;
+  term: (term: string) => string;
+  nextQuestion: string;
+  seeResults: string;
+  gameComplete: string;
+  reviewComplete: string;
+  pctCorrect: (n: number) => string;
+  bestStreakIn: (n: number) => string;
+  newBest: string;
+  playAgain: string;
+  changeSelection: string;
+  toRemember: (n: number) => string;
+  yourAnswer: string;
+  correctAnswer: string;
+  verdict: (pct: number) => string;
+};
+
+const en: Strings = {
+  title: "Token Quest — learn how AI really works",
+  tagline: "Sharpen your understanding of AI, code and AI workflows — one precise question at a time.",
+  languageLabel: "Language",
+  moreInfo: "More info",
+  progressLabel: "Your progress",
+  answered: "Answered",
+  accuracy: "Accuracy",
+  bestStreak: "Best streak",
+  mastered: "Mastered",
+  masteredHint: "A question counts as mastered once you answer it correctly twice in a row.",
+  pct: (n) => `${n}%`,
+  theme: "Theme",
+  mixedLabel: "Mixed",
+  mixedDescription: "A bit of everything, weighted toward what you miss.",
+  questionCount: (n) => `${n} q`,
+  level: "Level",
+  levelHintLabel: "About levels",
+  allLevels: "All levels",
+  allLevelsHint: "Questions from every level",
+  levels: { basics: "Basics", practitioner: "Practitioner", expert: "Expert" },
+  levelHints: {
+    basics: "Core vocabulary: what things are and how they differ.",
+    practitioner: "Day-to-day decisions when you build with or use AI tools.",
+    expert: "Trade-offs, edge cases and failure modes.",
+  },
+  types: { definition: "Definition", distinction: "Distinction", scenario: "Scenario" },
+  start: (n) => `Start · ${n} questions`,
+  noQuestions: "No questions for this selection yet",
+  reviewMistakes: (n) => `Review mistakes · ${n}`,
+  reviewHintLabel: "About review",
+  reviewHint:
+    "Replays the questions you got wrong last time, across all themes and levels, until you get them right.",
+  footer: (n) =>
+    `${n} questions · Keys 1–4 to answer, Enter for next · Progress is saved in this browser only.`,
+  reset: "Reset progress",
+  resetConfirm: "Click again to erase all progress",
+  quit: "← Quit",
+  quitHint: "Back to the home screen. Answers given so far are already saved.",
+  gameProgress: "Game progress",
+  reviewBadge: "Review",
+  scoreHint: "Correct answers in this game",
+  streak: (n) => `Streak ${n}`,
+  streakHint: "Correct answers in a row",
+  correct: "Correct.",
+  notQuite: "Not quite.",
+  term: (term) => `Term: ${term}`,
+  nextQuestion: "Next question",
+  seeResults: "See results",
+  gameComplete: "Game complete",
+  reviewComplete: "Review complete",
+  pctCorrect: (n) => `${n}% correct`,
+  bestStreakIn: (n) => `Best streak ${n}`,
+  newBest: "New personal best for this selection",
+  playAgain: "Play again",
+  changeSelection: "Change theme or level",
+  toRemember: (n) => `What to remember · ${n}`,
+  yourAnswer: "Your answer: ",
+  correctAnswer: "Correct answer: ",
+  verdict: (pct) => {
+    if (pct === 100) return "Flawless run.";
+    if (pct >= 80) return "Sharp — expert territory.";
+    if (pct >= 60) return "Solid. A few gaps to close.";
+    if (pct >= 40) return "Getting there. Read the explanations below.";
+    return "Good start. The review below is where the learning happens.";
+  },
+};
+
+const fr: Strings = {
+  title: "Token Quest — comprendre vraiment l'IA",
+  tagline: "Affûte ta compréhension de l'IA, du code et des workflows IA, une question précise à la fois.",
+  languageLabel: "Langue",
+  moreInfo: "Plus d'infos",
+  progressLabel: "Ta progression",
+  answered: "Réponses",
+  accuracy: "Réussite",
+  bestStreak: "Meilleure série",
+  mastered: "Maîtrisées",
+  masteredHint: "Une question est maîtrisée dès que tu y réponds juste deux fois de suite.",
+  pct: (n) => `${n} %`,
+  theme: "Thème",
+  mixedLabel: "Mélange",
+  mixedDescription: "Un peu de tout, en insistant sur ce que tu rates.",
+  questionCount: (n) => `${n} q`,
+  level: "Niveau",
+  levelHintLabel: "À propos des niveaux",
+  allLevels: "Tous niveaux",
+  allLevelsHint: "Des questions de tous les niveaux",
+  levels: { basics: "Bases", practitioner: "Pratique", expert: "Expert" },
+  levelHints: {
+    basics: "Le vocabulaire de base : ce que sont les choses et ce qui les distingue.",
+    practitioner: "Les décisions du quotidien quand tu construis ou utilises des outils d'IA.",
+    expert: "Compromis, cas limites et modes de défaillance.",
+  },
+  types: { definition: "Définition", distinction: "Distinction", scenario: "Mise en situation" },
+  start: (n) => `Commencer · ${n} questions`,
+  noQuestions: "Pas encore de questions pour cette sélection",
+  reviewMistakes: (n) => `Revoir mes erreurs · ${n}`,
+  reviewHintLabel: "À propos de la révision",
+  reviewHint:
+    "Rejoue les questions ratées à la dernière tentative, tous thèmes et niveaux confondus, jusqu'à ce que tu les réussisses.",
+  footer: (n) =>
+    `${n} questions · Touches 1 à 4 pour répondre, Entrée pour continuer · Progression enregistrée dans ce navigateur uniquement.`,
+  reset: "Effacer la progression",
+  resetConfirm: "Clique encore pour tout effacer",
+  quit: "← Quitter",
+  quitHint: "Retour à l'accueil. Les réponses déjà données sont enregistrées.",
+  gameProgress: "Progression de la partie",
+  reviewBadge: "Révision",
+  scoreHint: "Bonnes réponses dans cette partie",
+  streak: (n) => `Série ${n}`,
+  streakHint: "Bonnes réponses d'affilée",
+  correct: "Exact.",
+  notQuite: "Pas tout à fait.",
+  term: (term) => `Terme : ${term}`,
+  nextQuestion: "Question suivante",
+  seeResults: "Voir les résultats",
+  gameComplete: "Partie terminée",
+  reviewComplete: "Révision terminée",
+  pctCorrect: (n) => `${n} % de bonnes réponses`,
+  bestStreakIn: (n) => `Meilleure série ${n}`,
+  newBest: "Nouveau record pour cette sélection",
+  playAgain: "Rejouer",
+  changeSelection: "Changer de thème ou de niveau",
+  toRemember: (n) => `À retenir · ${n}`,
+  yourAnswer: "Ta réponse : ",
+  correctAnswer: "Bonne réponse : ",
+  verdict: (pct) => {
+    if (pct === 100) return "Sans faute.";
+    if (pct >= 80) return "Affûté : niveau expert.";
+    if (pct >= 60) return "Solide. Quelques lacunes à combler.";
+    if (pct >= 40) return "Ça vient. Lis les explications ci-dessous.";
+    return "Bon début. C'est en relisant tes erreurs ci-dessous que tu progresses.";
+  },
+};
+
+export const STRINGS: Record<Lang, Strings> = { en, fr };

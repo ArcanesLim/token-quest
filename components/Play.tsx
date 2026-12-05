@@ -1,19 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LEVEL_LABELS, TYPE_LABELS, themeLabel } from "@/lib/content";
-import type { Card } from "@/lib/deck";
+import { themeText } from "@/lib/content";
+import { cardAnswer, cardChoices, cardText, type Card } from "@/lib/deck";
 import type { AnswerLog, Mode } from "@/lib/game";
+import type { Strings } from "@/lib/i18n";
+import type { Lang } from "@/lib/lang";
 import { recordAnswer } from "@/lib/progress";
 
 type Props = {
+  lang: Lang;
+  t: Strings;
   deck: Card[];
   mode: Mode;
   onQuit: () => void;
   onFinish: (log: AnswerLog[], bestStreak: number) => void;
 };
 
-export default function Play({ deck, mode, onQuit, onFinish }: Props) {
+export default function Play({ lang, t, deck, mode, onQuit, onFinish }: Props) {
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
   const [log, setLog] = useState<AnswerLog[]>([]);
@@ -22,13 +26,16 @@ export default function Play({ deck, mode, onQuit, onFinish }: Props) {
   const nextButton = useRef<HTMLButtonElement>(null);
 
   const card = deck[index];
+  const text = cardText(card, lang);
+  const choices = cardChoices(card, lang);
+  const answer = cardAnswer(card);
   const answered = chosen !== null;
   const score = log.filter((l) => l.ok).length;
   const isLast = index === deck.length - 1;
 
   function choose(i: number) {
     if (answered) return;
-    const ok = i === card.answer;
+    const ok = i === answer;
     const nextStreak = ok ? streak + 1 : 0;
     setChosen(i);
     setLog([...log, { card, chosen: i, ok }]);
@@ -52,7 +59,7 @@ export default function Play({ deck, mode, onQuit, onFinish }: Props) {
     function onKey(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       const n = Number(event.key);
-      if (!answered && Number.isInteger(n) && n >= 1 && n <= card.choices.length) {
+      if (!answered && Number.isInteger(n) && n >= 1 && n <= choices.length) {
         event.preventDefault();
         choose(n - 1);
       } else if (answered && (event.key === "Enter" || event.key === "ArrowRight")) {
@@ -68,7 +75,7 @@ export default function Play({ deck, mode, onQuit, onFinish }: Props) {
     if (answered) nextButton.current?.focus();
   }, [answered]);
 
-  const ok = answered && chosen === card.answer;
+  const ok = answered && chosen === answer;
 
   return (
     <div className="flex flex-col gap-6">
@@ -76,15 +83,15 @@ export default function Play({ deck, mode, onQuit, onFinish }: Props) {
         <button
           type="button"
           onClick={onQuit}
-          title="Back to the home screen. Answers given so far are already saved."
+          title={t.quitHint}
           className="text-sm text-slate-400 hover:text-slate-200 focus:outline-none focus-visible:underline"
         >
-          ← Quit
+          {t.quit}
         </button>
         <div
           className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800"
           role="progressbar"
-          aria-label="Game progress"
+          aria-label={t.gameProgress}
           aria-valuemin={0}
           aria-valuemax={deck.length}
           aria-valuenow={index + (answered ? 1 : 0)}
@@ -100,21 +107,21 @@ export default function Play({ deck, mode, onQuit, onFinish }: Props) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        {mode === "review" && <Pill className="border-rose-400/40 text-rose-200">Review</Pill>}
-        <Pill>{themeLabel(card.q.theme)}</Pill>
-        <Pill>{LEVEL_LABELS[card.q.level]}</Pill>
-        <Pill>{TYPE_LABELS[card.q.type]}</Pill>
+        {mode === "review" && <Pill className="border-rose-400/40 text-rose-200">{t.reviewBadge}</Pill>}
+        <Pill>{themeText(card.q.theme, lang).label}</Pill>
+        <Pill>{t.levels[card.q.level]}</Pill>
+        <Pill>{t.types[card.q.type]}</Pill>
         <span className="ml-auto flex gap-3 tabular-nums text-slate-400">
-          <span title="Correct answers in this game">✓ {score}</span>
-          <span title="Correct answers in a row">Streak {streak}</span>
+          <span title={t.scoreHint}>✓ {score}</span>
+          <span title={t.streakHint}>{t.streak(streak)}</span>
         </span>
       </div>
 
-      <h2 className="text-lg font-medium leading-relaxed sm:text-xl">{card.q.question}</h2>
+      <h2 className="text-lg font-medium leading-relaxed sm:text-xl">{text.question}</h2>
 
       <ol className="flex flex-col gap-3">
-        {card.choices.map((choice, i) => {
-          const isCorrect = i === card.answer;
+        {choices.map((choice, i) => {
+          const isCorrect = i === answer;
           const isChosen = i === chosen;
           let style = "border-slate-800 bg-slate-900/60 hover:border-slate-500 hover:bg-slate-900";
           let badge = "border-slate-700 text-slate-400";
@@ -157,19 +164,19 @@ export default function Play({ deck, mode, onQuit, onFinish }: Props) {
           >
             <p className="flex flex-col gap-1">
               <span className={`font-semibold ${ok ? "text-emerald-300" : "text-rose-300"}`}>
-                {ok ? "Correct." : "Not quite."}
+                {ok ? t.correct : t.notQuite}
               </span>
-              <span className="leading-relaxed text-slate-300">{card.q.explanation}</span>
+              <span className="leading-relaxed text-slate-300">{text.explanation}</span>
             </p>
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-slate-500">Term: {card.q.term}</span>
+              <span className="text-xs text-slate-500">{t.term(text.term)}</span>
               <button
                 ref={nextButton}
                 type="button"
                 onClick={next}
-                className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+                className="shrink-0 rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
               >
-                {isLast ? "See results" : "Next question"} <span aria-hidden>→</span>
+                {isLast ? t.seeResults : t.nextQuestion} <span aria-hidden>→</span>
               </button>
             </div>
           </div>

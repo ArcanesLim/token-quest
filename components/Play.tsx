@@ -7,6 +7,7 @@ import type { AnswerLog, Mode } from "@/lib/game";
 import type { Strings } from "@/lib/i18n";
 import type { Lang } from "@/lib/lang";
 import { recordAnswer } from "@/lib/progress";
+import Explanation from "@/components/Explanation";
 
 type Props = {
   lang: Lang;
@@ -24,6 +25,7 @@ export default function Play({ lang, t, deck, mode, onQuit, onFinish }: Props) {
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
   const nextButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
   const card = deck[index];
   const text = cardText(card, lang);
@@ -71,8 +73,15 @@ export default function Play({ lang, t, deck, mode, onQuit, onFinish }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // Après une réponse : amener le haut de l'explication à l'écran (sans sauter au bouton du bas),
+  // puis donner le focus au bouton « Question suivante » sans faire défiler la page.
   useEffect(() => {
-    if (answered) nextButton.current?.focus();
+    if (!answered) return;
+    const el = panel.current;
+    if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    nextButton.current?.focus({ preventScroll: true });
   }, [answered]);
 
   const ok = answered && chosen === answer;
@@ -158,17 +167,15 @@ export default function Play({ lang, t, deck, mode, onQuit, onFinish }: Props) {
       <div aria-live="polite">
         {answered && (
           <div
-            className={`flex flex-col gap-4 rounded-xl border p-4 sm:p-5 ${
+            ref={panel}
+            className={`flex scroll-mt-4 flex-col gap-4 rounded-xl border p-4 sm:p-5 ${
               ok ? "border-emerald-500/40 bg-emerald-500/5" : "border-rose-500/40 bg-rose-500/5"
             }`}
           >
-            <p className="flex flex-col gap-1">
-              <span className={`font-semibold ${ok ? "text-emerald-300" : "text-rose-300"}`}>
-                {ok ? t.correct : t.notQuite}
-              </span>
-              <span className="leading-relaxed text-slate-300">{text.explanation}</span>
-            </p>
-            <div className="flex items-center justify-between gap-3">
+            <p className={`font-semibold ${ok ? "text-emerald-300" : "text-rose-300"}`}>{ok ? t.correct : t.notQuite}</p>
+            <Explanation t={t} text={text} />
+            {/* Sur mobile, le bouton reste visible en bas de l'écran pendant la lecture de l'explication. */}
+            <div className="sticky bottom-0 -mx-4 -mb-4 flex items-center justify-between gap-3 rounded-b-xl border-t border-slate-800 bg-slate-950/95 px-4 py-3 backdrop-blur sm:static sm:m-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
               <span className="text-xs text-slate-500">{t.term(text.term)}</span>
               <button
                 ref={nextButton}

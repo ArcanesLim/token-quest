@@ -45,6 +45,11 @@ export type Strings = {
   correct: string;
   notQuite: string;
   term: (term: string) => string;
+  principleLabel: string;
+  exampleLabel: string;
+  pitfallLabel: string;
+  practiceLabel: string;
+  fullExplanation: string;
   nextQuestion: string;
   seeResults: string;
   gameComplete: string;
@@ -107,6 +112,11 @@ const en: Strings = {
   correct: "Correct.",
   notQuite: "Not quite.",
   term: (term) => `Term: ${term}`,
+  principleLabel: "The principle",
+  exampleLabel: "Example",
+  pitfallLabel: "The trap",
+  practiceLabel: "In your practice",
+  fullExplanation: "Show the full explanation",
   nextQuestion: "Next question",
   seeResults: "See results",
   gameComplete: "Game complete",
@@ -175,6 +185,11 @@ const fr: Strings = {
   correct: "Exact.",
   notQuite: "Pas tout à fait.",
   term: (term) => `Terme : ${term}`,
+  principleLabel: "Le principe",
+  exampleLabel: "Exemple",
+  pitfallLabel: "Le piège",
+  practiceLabel: "Dans ta pratique",
+  fullExplanation: "Revoir l'explication complète",
   nextQuestion: "Question suivante",
   seeResults: "Voir les résultats",
   gameComplete: "Partie terminée",

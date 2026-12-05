@@ -5,6 +5,7 @@ import { cardAnswer, cardChoices, cardText } from "@/lib/deck";
 import type { AnswerLog, Mode } from "@/lib/game";
 import type { Strings } from "@/lib/i18n";
 import type { Lang } from "@/lib/lang";
+import Explanation, { PracticeBox } from "@/components/Explanation";
 
 type Props = {
   lang: Lang;
@@ -123,7 +124,17 @@ export default function Results({
                     {choices[cardAnswer(card)]}
                   </span>
                 </p>
-                <p className="text-sm leading-relaxed text-slate-400">{text.explanation}</p>
+                <div className="text-sm">
+                  <PracticeBox t={t} text={text} />
+                </div>
+                <details className="group text-sm">
+                  <summary className="cursor-pointer select-none text-slate-400 hover:text-slate-200 focus:outline-none focus-visible:underline">
+                    {t.fullExplanation}
+                  </summary>
+                  <div className="mt-3">
+                    <Explanation t={t} text={text} withPractice={false} />
+                  </div>
+                </details>
               </article>
             );
           })}

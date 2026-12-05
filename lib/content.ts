@@ -6,13 +6,18 @@ export type Level = (typeof LEVELS)[number];
 
 export type QuestionType = "definition" | "distinction" | "scenario";
 
-// Textes d'une question dans une langue.
+// Textes d'une question dans une langue. L'explication affichée après la réponse
+// a quatre parties : le principe, un exemple concret, le piège (facultatif, "" si aucun)
+// et ce que le joueur peut en retirer dans sa pratique.
 export type QuestionText = {
   term: string;
   question: string;
   correct: string;
   distractors: string[];
-  explanation: string;
+  principle: string;
+  example: string;
+  pitfall: string;
+  practice: string;
 };
 
 export type Question = {

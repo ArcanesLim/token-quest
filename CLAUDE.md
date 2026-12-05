@@ -10,11 +10,12 @@ Roadmap (jamais dans Git) : `/Users/cedricroos/Dropbox/Societes/Arcanes lim srl 
 - Next.js 16 diffère des versions connues : lire `node_modules/next/dist/docs/` avant de coder (voir `AGENTS.md`, réécrit par `next dev` : le committer tel quel).
 - Export statique (`output: "export"`) : `yarn build` produit `out/`. Aucun serveur, aucune base de données, aucune variable d'environnement. `cacheComponents` et `partialPrefetching` sont incompatibles avec l'export statique.
 - Questions : `data/questions.json`, source unique du jeu, sans lien automatique avec l'abécédaire Dropbox (`/Users/cedricroos/Dropbox/Formation/Abecedaire-IA-Web/`). Bilingue : chaque thème et chaque question portent un bloc `en` et un bloc `fr` (format dans `README.md`).
+- Onglet « Comprendre » (« Learn ») : `data/guide.json` (dix fiches, format dans `README.md`), affiché par `components/Guide.tsx` ; chaque fiche lance une mini-partie « Teste-toi » sur ses questions liées (mode `guide` de `lib/game.ts`). Règle : aucun chiffre sans source, adresse et date ; contenu relu par ChatGPT (comparateur) avant publication, arbitrages consignés dans la roadmap.
 - Langue de l'interface : `lib/lang.ts` (langue du navigateur à la première visite, puis choix mémorisé, clé `token-quest:lang`) ; textes de l'interface dans `lib/i18n.ts` ; sélecteur `components/LanguageToggle.tsx`. Le titre de l'onglet est rendu par `components/TokenQuest.tsx` (pas dans les métadonnées de `app/layout.tsx`, que Next.js réapplique après coup).
 - Progression du joueur : `localStorage` du navigateur uniquement (clé `token-quest:v1`, `lib/progress.ts`).
 
 ## Contrôles automatiques
-- `yarn build` enchaîne `scripts/validate-questions.mjs` (contrôle de `data/questions.json`), `eslint`, puis `next build`. Un échec bloque le déploiement Vercel ; la version précédente reste en ligne.
+- `yarn build` enchaîne `scripts/validate-questions.mjs` (contrôle de `data/questions.json`), `scripts/validate-guide.mjs` (contrôle de `data/guide.json`), `eslint`, puis `next build`. Un échec bloque le déploiement Vercel ; la version précédente reste en ligne.
 - Le contrôle **bloque** si une question n'a pas ses deux langues, ou si la bonne réponse est la plus longue dans plus de 40 % des questions dans l'une des deux langues (au hasard : 25 %). Sans cette règle, choisir toujours la réponse la plus longue donnait 87 % de réussite (constat de la relecture du 05/12/2026). Il **bloque** aussi tout synonyme interdit par le lexique (`data/lexique.json`, champs `interdits` et `exceptions`), après avoir retiré le contenu entre parenthèses. Il avertit (sans bloquer) quand une bonne réponse est nettement plus longue que les mauvaises, et quand un texte français a une espace ordinaire avant « : ; ? ! % ».
 
 ## Déploiement

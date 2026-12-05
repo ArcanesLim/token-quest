@@ -58,6 +58,18 @@ for (const [i, q] of (data.questions ?? []).entries()) {
   }
 }
 
+// Biais de longueur sur toute la banque : si la bonne réponse est trop souvent la plus longue,
+// un joueur qui choisit toujours la réponse la plus longue marque des points sans rien savoir.
+// Au hasard, la bonne réponse serait la plus longue dans environ 25 % des questions.
+const complete = (data.questions ?? []).filter((q) => isText(q.correct) && Array.isArray(q.distractors) && q.distractors.every(isText));
+if (complete.length > 0) {
+  const longest = complete.filter((q) => q.correct.length > Math.max(...q.distractors.map((d) => d.length))).length;
+  const share = Math.round((longest / complete.length) * 100);
+  if (share > 40) {
+    errors.push(`biais de longueur : la bonne réponse est la plus longue dans ${share} % des questions (maximum 40 %). Allonger des mauvaises réponses ou raccourcir des bonnes.`);
+  }
+}
+
 for (const warning of warnings) console.warn(`! ${warning}`);
 if (errors.length > 0) {
   for (const error of errors) console.error(`✗ ${error}`);

@@ -14,7 +14,7 @@ Roadmap (jamais dans Git) : `/Users/cedricroos/Dropbox/Societes/Arcanes lim srl 
 
 ## Contrôles automatiques
 - `yarn build` enchaîne `scripts/validate-questions.mjs` (contrôle de `data/questions.json`), `eslint`, puis `next build`. Un échec bloque le déploiement Vercel ; la version précédente reste en ligne.
-- Le contrôle avertit (sans bloquer) quand une bonne réponse est nettement plus longue que les mauvaises : elle se devinerait.
+- Le contrôle avertit (sans bloquer) quand une bonne réponse est nettement plus longue que les mauvaises, et **bloque** si la bonne réponse est la plus longue dans plus de 40 % des questions (au hasard : 25 %). Sans cette règle, choisir toujours la réponse la plus longue donnait 87 % de réussite (constat de la relecture du 05/12/2026).
 
 ## Déploiement
 - Branche principale : `master`.

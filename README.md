@@ -37,7 +37,7 @@ Ajouter un objet dans la liste `questions` de `data/questions.json` :
 | `distractors` | Exactement 3 mauvaises réponses, plausibles et de longueur comparable |
 | `explanation` | Deux phrases environ, affichées après la réponse |
 
-Les réponses sont mélangées à chaque affichage. Un nouveau thème s'ajoute dans la liste `themes` (`id`, `label`, `description`), sans toucher au code.
+Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonne réponse ne doit pas être systématiquement la plus longue (le build bloque au-delà de 40 % des questions). Un nouveau thème s'ajoute dans la liste `themes` (`id`, `label`, `description`), sans toucher au code.
 
 ## Fonctionnement
 

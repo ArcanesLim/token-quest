@@ -131,8 +131,8 @@
           "estimate": false
         },
         {
-          "fr": "Environ 490 millions de dollars pour entraîner Grok 4 (xAI, 2025), selon une estimation d'Epoch AI.",
-          "en": "About $490 million to train Grok 4 (xAI, 2025), according to an Epoch AI estimate.",
+          "fr": "Environ 490 millions de dollars pour entraîner Grok 4 (xAI, 2025).",
+          "en": "About $490 million to train Grok 4 (xAI, 2025).",
           "source": "Epoch AI",
           "url": "https://epoch.ai/data-insights/grok-4-training-resources",
           "date": "2025-09-12",
@@ -916,8 +916,8 @@
           "estimate": false
         },
         {
-          "fr": "Environ 13 fois moins cher chaque année depuis 2023, pour un même niveau de performance, selon une estimation d'Epoch AI ; la baisse ralentit avec le temps.",
-          "en": "About 13 times cheaper every year since 2023 for the same level of performance, according to an Epoch AI estimate; the decline slows over time.",
+          "fr": "Environ 13 fois moins cher chaque année depuis 2023, pour un même niveau de performance ; la baisse ralentit avec le temps.",
+          "en": "About 13 times cheaper every year since 2023 for the same level of performance; the decline slows over time.",
           "source": "Epoch AI",
           "url": "https://epoch.ai/publications/the-plunging-price-of-thought",
           "date": "2026-09-22",

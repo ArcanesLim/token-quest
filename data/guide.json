@@ -139,8 +139,8 @@
           "estimate": true
         },
         {
-          "fr": "Multiplié par 3,5 chaque année depuis 2020 : le coût de calcul des entraînements de pointe, selon Epoch AI, soit un doublement tous les 7 mois environ.",
-          "en": "3.5 times higher every year since 2020: the computing cost of frontier training runs, according to Epoch AI, which means doubling about every 7 months.",
+          "fr": "Multiplié par 3,5 chaque année depuis 2020 : le coût de calcul des entraînements de pointe, soit un doublement tous les 7 mois environ.",
+          "en": "3.5 times higher every year since 2020: the computing cost of frontier training runs, which means doubling about every 7 months.",
           "source": "Epoch AI",
           "url": "https://epoch.ai/trends",
           "date": "2026-11-05",

@@ -78,7 +78,7 @@
         "summary": "Le programme qui écrit les réponses, et son parcours du web jusqu'à ton ChatGPT ou ton Claude.",
         "principle": "Un LLM (Large Language Model) n'est autre que ton IA (ChatGPT, Claude, Llama…) : un logiciel qui répond comme un humain. Tout commence par une énorme compression du web dans un fichier inerte, constitué exclusivement de nombres. Une opération incroyablement coûteuse, qui ne se refait que de temps à autre : le fichier de Llama 3.1, par exemple (Meta), pèse environ 810 gigaoctets, a demandé près de 31 millions d'heures de calcul sur des GPU, soit environ 60 millions de dollars au prix de location des calculateurs. Cette compression se fait en cinq étapes.\n1. Le crawl : on aspire le web (pages, livres, code).\n2. Le filtrage : on se débarrasse du code technique contenu dans les pages web (balises HTML, scripts, bandeaux de cookies, menus, publicités…), puis des doublons et d'une partie des données personnelles, pour n'avoir plus que du texte brut.\n3. La tokenisation : le code au plus près de la machine est le binaire : des 0 et des 1. Chaque lettre est une suite de 0 et de 1. Chaque mot devient un numéro (token), comme un identifiant de 0 à environ 128 000 pour Llama 3, de Meta (« table » deviendrait par exemple 9 421). Parfois, un mot long ou rare peut être représenté par plusieurs tokens. Une phrase devient ainsi une suite de nombres. Un LLM ne voit donc jamais une lettre, seulement des nombres.\n4. Le pré-entraînement : pour les plus grands LLM, des milliers de processeurs graphiques (les puces Nvidia, par exemple) font, pendant des mois, d'innombrables petits calculs simples en parallèle, afin de déterminer statistiquement le token suivant le plus probable. À chaque erreur, les réglages sont corrigés. Cet apprentissage, issu du machine learning, définit les poids, aussi appelés paramètres, dont le nombre représente en gros la puissance du modèle : par exemple 405 milliards de paramètres pour Llama 3.1.\n5. Le post-entraînement, dont la principale technique est le fine-tuning, est un entraînement complémentaire sur des exemples choisis, réalisés par des humains, parfois des experts payés à l'heure par des sociétés spécialisées, et par des programmes de notation, qui apprennent au modèle à répondre comme un humain. Ce fine-tuning ne représente en réalité qu'une fraction du coût total de la création du LLM.\n6. Ensuite vient l'inférence : le LLM terminé fait ses calculs pour te répondre. Il te répond dans l'application, l'interface, la fenêtre sur laquelle tu tapes ton prompt, tu crées tes dossiers, tu paramètres tes préférences. Il te répond sans plus rien apprendre.",
         "example": "Imagine un élève qui aurait lu une bibliothèque entière, puis rendu tous les livres. Il garde surtout des réflexes : après « Il était une », vient presque toujours « fois ». C'est pour ça qu'un LLM rédige comme un pro, et peut aussi se tromper avec aplomb sur un chiffre précis : il ne relit pas le livre, il se souvient d'une tendance. Ensuite, des professeurs particuliers (médecins, avocats, ingénieurs) lui apprennent à bien répondre : à la question posée, utilement et poliment. Leurs cours coûtent bien moins cher que ses années de lecture, mais changent sa façon de répondre.",
-        "pitfall": "Croire qu'il apprend pendant que tu lui parles. Ses poids sont figés à la fin de l'entraînement : ils ne bougent pas pendant la conversation, et il ignore ce qui s'est passé après ses dernières lectures. Pour qu'une information entre dans ses poids, il faut un nouvel entraînement, qui coûte des centaines de millions de dollars pour un LLM de pointe selon les estimations d'Epoch AI, toujours plus cher, même si les nouveaux LLM sont chaque année plus nombreux ; en attendant, tu peux la lui donner dans le prompt (tout le texte envoyé au LLM), comme l'explique « Étendre le LLM ».",
+        "pitfall": "Croire qu'il apprend pendant que tu lui parles. Ses poids sont figés à la fin de l'entraînement : ils ne bougent pas pendant la conversation, et il ignore ce qui s'est passé après ses dernières lectures. Pour qu'une information entre dans ses poids, il faut un nouvel entraînement, qui coûte des centaines de millions de dollars pour un LLM de pointe, toujours plus cher, même si les nouveaux LLM sont chaque année plus nombreux ; en attendant, tu peux la lui donner dans le prompt (tout le texte envoyé au LLM), comme l'explique « Étendre le LLM ».",
         "practice": "Avant de confier une tâche à un LLM, demande-toi si elle repose sur des réflexes (rédiger, reformuler, résumer : il est fort, mais relis) ou sur des faits précis et récents (prix, lois, chiffres : donne-lui tes sources, ou vérifie). Pour une information récente, passe par une application qui cherche sur le web, et ouvre les liens qu'elle cite."
       },
       "en": {
@@ -86,7 +86,7 @@
         "summary": "The program that writes the answers, and its journey from the web to your ChatGPT or your Claude.",
         "principle": "An LLM (Large Language Model) is nothing other than your AI (ChatGPT, Claude, Llama…): software that answers like a human. It all starts with a huge compression of the web into an inert file made up exclusively of numbers. An incredibly expensive operation, redone only every so often: Meta's Llama 3.1 file, for example, weighs about 810 gigabytes and took nearly 31 million hours of computing on GPUs, about $60 million at the rental price of the machines. This compression happens in five steps.\n1. The crawl: scraping the web (pages, books, code).\n2. Filtering: we get rid of the technical code inside web pages (HTML tags, scripts, cookie banners, menus, ads…), then duplicates and part of the personal data, so that only plain text is left.\n3. Tokenization: the code closest to the machine is binary: 0s and 1s. Each letter is a string of 0s and 1s. Each word becomes a number (a token), like an ID from 0 to about 128,000 for Meta's Llama 3 (“table” might become, say, 9,421). Sometimes a long or rare word may be represented by several tokens. A sentence thus becomes a sequence of numbers. So an LLM never sees a letter, only numbers.\n4. Pre-training: for the largest LLMs, thousands of graphics processors (Nvidia chips, for example) spend months doing countless small, simple calculations in parallel, to work out statistically the most likely next token. After every mistake, the settings are corrected. This learning, which comes from machine learning, sets the weights, also called parameters, whose count roughly represents the LLM's power: for example, 405 billion parameters for Llama 3.1.\n5. Post-training, whose main technique is fine-tuning, is extra training on chosen examples, made by humans, sometimes experts paid by the hour by specialist firms, and by scoring programs, which teach the LLM to answer like a human. This fine-tuning in fact accounts for only a fraction of the total cost of creating the LLM.\n6. Then comes inference: the finished LLM does its calculations to answer you. It answers you in the application, the interface, the window where you type your prompt, create your folders and set your preferences. It answers without learning anything more.",
         "example": "Picture a student who read an entire library, then gave every book back. What remains is mostly reflexes: after “Once upon a”, almost always comes “time”. That's why an LLM writes like a pro, yet can be confidently wrong about a precise figure: it doesn't reread the book, it remembers a pattern. Then private tutors (doctors, lawyers, engineers) teach it to answer well: the question asked, usefully and politely. Their lessons cost far less than all those years of reading, yet they change how it answers.",
-        "pitfall": "Thinking it learns while you talk to it. Its weights are frozen when training ends: they don't move during the conversation, and it knows nothing of what happened after its last reading. Getting information into its weights takes a new training run, which costs hundreds of millions of dollars for a frontier LLM by Epoch AI's estimates, more every year, even though more new LLMs come out each year; meanwhile, you can give it that information in the prompt (all the text sent to the LLM), as “Extending the LLM” explains.",
+        "pitfall": "Thinking it learns while you talk to it. Its weights are frozen when training ends: they don't move during the conversation, and it knows nothing of what happened after its last reading. Getting information into its weights takes a new training run, which costs hundreds of millions of dollars for a frontier LLM, more every year, even though more new LLMs come out each year; meanwhile, you can give it that information in the prompt (all the text sent to the LLM), as “Extending the LLM” explains.",
         "practice": "Before handing a task to an LLM, ask yourself whether it rests on reflexes (writing, rephrasing, summarizing: it's good at this, but reread) or on precise, recent facts (prices, laws, figures: give it your sources, or check). For anything recent, use an app that searches the web, and open the links it cites."
       },
       "figures": [
@@ -115,8 +115,8 @@
           "estimate": false
         },
         {
-          "fr": "30,84 millions d'heures de GPU H100 pour entraîner Llama 3.1 405B, selon Meta ; au prix de location d'environ 2 dollars l'heure retenu par Epoch AI, cela fait environ 60 millions de dollars de calcul (notre calcul), hors achat des machines et recherche.",
-          "en": "30.84 million H100 GPU hours to train Llama 3.1 405B, according to Meta; at the rental price of about $2 an hour used by Epoch AI, that is about $60 million of computing (our calculation), excluding the purchase of the machines and research.",
+          "fr": "30,84 millions d'heures de GPU H100 pour entraîner Llama 3.1 405B ; au prix de location d'environ 2 dollars l'heure retenu par Epoch AI, cela fait environ 60 millions de dollars de calcul (notre calcul), hors achat des machines et recherche.",
+          "en": "30.84 million H100 GPU hours to train Llama 3.1 405B; at the rental price of about $2 an hour used by Epoch AI, that is about $60 million of computing (our calculation), excluding the purchase of the machines and research.",
           "source": "Meta (fiche technique de Llama 3.1, reprise par NVIDIA)",
           "url": "https://docs.api.nvidia.com/nim/reference/meta-llama-3_1-405b",
           "date": "2024-07-23",
@@ -239,8 +239,8 @@
       },
       "figures": [
         {
-          "fr": "1,2 milliard d'utilisateurs par semaine pour ChatGPT, selon OpenAI.",
-          "en": "1.2 billion weekly users for ChatGPT, according to OpenAI.",
+          "fr": "1,2 milliard d'utilisateurs par semaine pour ChatGPT.",
+          "en": "1.2 billion weekly users for ChatGPT.",
           "source": "OpenAI",
           "url": "https://openai.com/index/devday-2026-recap/",
           "date": "2026-09-29",
@@ -263,8 +263,8 @@
           "estimate": false
         },
         {
-          "fr": "Près de 32 milliards de tokens par minute : ce que traitent les LLM de Google, selon Alphabet.",
-          "en": "Nearly 32 billion tokens a minute: what Google's LLMs process, according to Alphabet.",
+          "fr": "Près de 32 milliards de tokens par minute : ce que traitent les LLM de Google.",
+          "en": "Nearly 32 billion tokens a minute: what Google's LLMs process.",
           "source": "Alphabet",
           "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
           "date": "2026-10-28",
@@ -395,8 +395,8 @@
           "estimate": true
         },
         {
-          "fr": "Environ 5,6 millions de dollars : le coût de calcul estimé (heures de GPU) du dernier entraînement de DeepSeek-V3, selon DeepSeek, hors recherche et essais préalables.",
-          "en": "About $5.6 million: the estimated computing cost (GPU hours) of DeepSeek-V3's final training run, according to DeepSeek, excluding research and earlier experiments.",
+          "fr": "Environ 5,6 millions de dollars : le coût de calcul estimé (heures de GPU) du dernier entraînement de DeepSeek-V3, hors recherche et essais préalables.",
+          "en": "About $5.6 million: the estimated computing cost (GPU hours) of DeepSeek-V3's final training run, excluding research and earlier experiments.",
           "source": "DeepSeek",
           "url": "https://arxiv.org/abs/2412.19437",
           "date": "2024-12-27",
@@ -908,8 +908,8 @@
           "estimate": false
         },
         {
-          "fr": "Près de 4 fois moins cher : Claude Opus 4 coûtait 15 $ en entrée et 75 $ en sortie par million de tokens, Claude Opus 5.5 coûte 4 $ et 20 $. Mais les LLM Claude récents découpent un même texte en environ 30 % de tokens en plus, selon Anthropic.",
-          "en": "Almost 4 times cheaper: Claude Opus 4 cost $15 input and $75 output per million tokens; Claude Opus 5.5 costs $4 and $20. But recent Claude LLMs cut the same text into about 30% more tokens, according to Anthropic.",
+          "fr": "Près de 4 fois moins cher : Claude Opus 4 coûtait 15 $ en entrée et 75 $ en sortie par million de tokens, Claude Opus 5.5 coûte 4 $ et 20 $. Mais les LLM Claude récents découpent un même texte en environ 30 % de tokens en plus.",
+          "en": "Almost 4 times cheaper: Claude Opus 4 cost $15 input and $75 output per million tokens; Claude Opus 5.5 costs $4 and $20. But recent Claude LLMs cut the same text into about 30% more tokens.",
           "source": "Anthropic (Claude API Docs)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
           "date": "2026-12-05",
@@ -1126,7 +1126,7 @@
       "fr": {
         "title": "L'économie des grands LLM",
         "summary": "Qui paie les LLM, ce qu'ils coûtent, et pourquoi certains perdent encore de l'argent.",
-        "principle": "Une entreprise qui fabrique un LLM (grand modèle de langage, le programme qui écrit le texte), comme OpenAI ou Anthropic, gagne de l'argent de trois façons.\n1. Les abonnements grand public : un prix fixe par mois pour utiliser l'application.\n2. Les offres entreprises : des abonnements pour des équipes entières.\n3. L'API (la porte d'entrée d'un service pour les programmes) : les logiciels des entreprises paient chaque token (un morceau de mot) envoyé et reçu.\nL'ordre dépend du fournisseur : début 2026, OpenAI tirait la plus grosse part de ses revenus des abonnements grand public ; Anthropic, de l'usage facturé au token.\nEn face, trois grosses dépenses : le calcul pour entraîner chaque nouveau LLM, pendant des mois ; l'inférence (le travail des processeurs graphiques à chaque réponse) ; les salaires de chercheurs rares.\nChez OpenAI, les revenus grimpent vite mais ne couvrent pas encore les dépenses : selon Bloomberg, elle dépensait environ deux fois ce qu'elle gagnait au troisième trimestre 2026. Les fournisseurs signent des contrats de calcul géants pour les années à venir, en pariant que les revenus suivront. Et la concurrence tire les prix vers le bas : petits LLM entraînés à imiter les grands, LLM open-weight (dont les poids sont téléchargeables, souvent gratuitement).",
+        "principle": "Une entreprise qui fabrique un LLM (grand modèle de langage, le programme qui écrit le texte), comme OpenAI ou Anthropic, gagne de l'argent de trois façons.\n1. Les abonnements grand public : un prix fixe par mois pour utiliser l'application.\n2. Les offres entreprises : des abonnements pour des équipes entières.\n3. L'API (la porte d'entrée d'un service pour les programmes) : les logiciels des entreprises paient chaque token (un morceau de mot) envoyé et reçu.\nL'ordre dépend du fournisseur : début 2026, OpenAI tirait la plus grosse part de ses revenus des abonnements grand public ; Anthropic, de l'usage facturé au token.\nEn face, trois grosses dépenses : le calcul pour entraîner chaque nouveau LLM, pendant des mois ; l'inférence (le travail des processeurs graphiques à chaque réponse) ; les salaires de chercheurs rares.\nChez OpenAI, les revenus grimpent vite mais ne couvrent pas encore les dépenses : elle dépensait environ deux fois ce qu'elle gagnait au troisième trimestre 2026. Les fournisseurs signent des contrats de calcul géants pour les années à venir, en pariant que les revenus suivront. Et la concurrence tire les prix vers le bas : petits LLM entraînés à imiter les grands, LLM open-weight (dont les poids sont téléchargeables, souvent gratuitement).",
         "example": "Imagine une boulangerie qui doit construire chaque année un four géant, toujours plus cher, pour cuire un meilleur pain. Chaque baguette vendue coûte aussi un peu de farine et d'électricité : c'est l'inférence. Mais le prochain four coûte plus que ce que rapportent toutes les baguettes de l'année, et la boulangerie d'en face baisse ses prix chaque mois. Alors la boulangerie lève de l'argent auprès d'investisseurs, en pariant qu'avec le meilleur pain du quartier, les clients afflueront. C'est, en simplifiant, le pari des grands fournisseurs de LLM.",
         "pitfall": "Confondre revenu annualisé et chiffre d'affaires. Un revenu « annualisé » prend le rythme du moment et le prolonge sur un an : pour une entreprise qui grandit vite, il dépasse nettement ce qu'elle a vraiment facturé dans l'année.",
         "practice": "1. Devant un chiffre sur un fournisseur, vérifie de quoi il s'agit (revenu annualisé, chiffre d'affaires, projection) et qui le donne : l'entreprise, ou la presse d'après des sources anonymes.\n2. Avant d'adopter un outil, regarde comment son fournisseur gagne de l'argent et vérifie que tu peux récupérer tes données si tu pars : un service qui perd encore de l'argent peut changer ses prix ou ses limites.\n3. Sur ton volume réel, compare le prix d'un abonnement et celui de l'API."
@@ -1134,7 +1134,7 @@
       "en": {
         "title": "The economics of big LLMs",
         "summary": "Who pays for LLMs, what they cost, and why some still lose money.",
-        "principle": "A company that builds an LLM (large language model, the program that writes the text), such as OpenAI or Anthropic, makes money in three ways.\n1. Consumer subscriptions: a fixed monthly price to use the application.\n2. Business plans: subscriptions for whole teams.\n3. The API (a service's entrance for programs): companies' software pays for every token (a chunk of a word) sent and received.\nThe order depends on the provider: in early 2026, OpenAI earned its biggest share from consumer subscriptions; Anthropic, from usage billed per token.\nAgainst that come three big costs: the computing to train each new LLM, over months; inference (the work graphics processors do for every answer); and the salaries of scarce researchers.\nAt OpenAI, revenue is climbing fast but doesn't yet cover spending: according to Bloomberg, it spent about twice what it earned in the third quarter of 2026. Providers sign huge computing contracts for years ahead, betting that revenue will follow. And competition pushes prices down: small LLMs trained to imitate big ones, and open-weight LLMs (whose weights can be downloaded, often for free).",
+        "principle": "A company that builds an LLM (large language model, the program that writes the text), such as OpenAI or Anthropic, makes money in three ways.\n1. Consumer subscriptions: a fixed monthly price to use the application.\n2. Business plans: subscriptions for whole teams.\n3. The API (a service's entrance for programs): companies' software pays for every token (a chunk of a word) sent and received.\nThe order depends on the provider: in early 2026, OpenAI earned its biggest share from consumer subscriptions; Anthropic, from usage billed per token.\nAgainst that come three big costs: the computing to train each new LLM, over months; inference (the work graphics processors do for every answer); and the salaries of scarce researchers.\nAt OpenAI, revenue is climbing fast but doesn't yet cover spending: it spent about twice what it earned in the third quarter of 2026. Providers sign huge computing contracts for years ahead, betting that revenue will follow. And competition pushes prices down: small LLMs trained to imitate big ones, and open-weight LLMs (whose weights can be downloaded, often for free).",
         "example": "Picture a bakery that has to build a giant oven every year, each one more expensive, to bake better bread. Every baguette sold also costs a little flour and electricity: that's inference. But next year's oven costs more than all the year's baguettes bring in, and the bakery across the street cuts its prices every month. So the bakery raises money from investors, betting that with the best bread in town, customers will flock in. That, simplified, is the bet the big LLM providers are making.",
         "pitfall": "Confusing annualized revenue with actual revenue. “Annualized” revenue takes the current pace and stretches it over a year: for a fast-growing company, it's well above what it actually billed during the year.",
         "practice": "1. When you see a figure about a provider, check what it is (annualized revenue, actual revenue, projection) and who gives it: the company, or the press citing anonymous sources.\n2. Before adopting a tool, look at how its provider makes money and check that you can get your data back if you leave: a service that still loses money may change its prices or limits.\n3. On your real volume, compare the price of a subscription with that of the API."
@@ -1149,8 +1149,8 @@
           "estimate": false
         },
         {
-          "fr": "13,1 milliards de dollars de chiffre d'affaires pour OpenAI en 2025, et 8 milliards de dollars de trésorerie consommée (dépensés en plus de ce qu'elle a encaissé), selon CNBC.",
-          "en": "$13.1 billion in revenue for OpenAI in 2025, and $8 billion of cash burned (spent beyond what it took in), according to CNBC.",
+          "fr": "13,1 milliards de dollars de chiffre d'affaires pour OpenAI en 2025, et 8 milliards de dollars de trésorerie consommée (dépensés en plus de ce qu'elle a encaissé).",
+          "en": "$13.1 billion in revenue for OpenAI in 2025, and $8 billion of cash burned (spent beyond what it took in).",
           "source": "CNBC",
           "url": "https://www.cnbc.com/2026/02/20/openai-resets-spend-expectations-targets-around-600-billion-by-2030.html",
           "date": "2026-02-20",
@@ -1173,8 +1173,8 @@
           "estimate": false
         },
         {
-          "fr": "Environ 10 milliards de dollars de revenus pour OpenAI au troisième trimestre 2026, mais environ deux fois plus de dépenses, selon Bloomberg.",
-          "en": "About $10 billion in revenue for OpenAI in the third quarter of 2026, but roughly twice that in spending, according to Bloomberg.",
+          "fr": "Environ 10 milliards de dollars de revenus pour OpenAI au troisième trimestre 2026, mais environ deux fois plus de dépenses.",
+          "en": "About $10 billion in revenue for OpenAI in the third quarter of 2026, but roughly twice that in spending.",
           "source": "TechCrunch / Bloomberg",
           "url": "https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time/",
           "date": "2026-11-11",
@@ -1296,24 +1296,24 @@
           "estimate": false
         },
         {
-          "fr": "Près de la moitié des commandes restantes d'Oracle (contrats signés pas encore exécutés) viennent de contrats avec OpenAI ; en juillet 2026, S&P a abaissé la note d'Oracle à BBB-, un cran au-dessus de la catégorie spéculative, selon Reuters.",
-          "en": "Nearly half of Oracle's remaining orders (signed contracts not yet carried out) come from contracts with OpenAI; in July 2026, S&P cut Oracle's rating to BBB-, one notch above speculative grade, according to Reuters.",
+          "fr": "Près de la moitié des commandes restantes d'Oracle (contrats signés pas encore exécutés) viennent de contrats avec OpenAI ; en juillet 2026, S&P a abaissé la note d'Oracle à BBB-, un cran au-dessus de la catégorie spéculative.",
+          "en": "Nearly half of Oracle's remaining orders (signed contracts not yet carried out) come from contracts with OpenAI; in July 2026, S&P cut Oracle's rating to BBB-, one notch above speculative grade.",
           "source": "Reuters (repris par Euronext)",
           "url": "https://live.euronext.com/en/financial-news/analysis-oracle-corp-goes-high-stakes-ratings-gamble-ai-strategy",
           "date": "2026-08-04",
           "estimate": false
         },
         {
-          "fr": "Environ 85 cents par dollar : le prix auquel HSBC a revendu environ 300 millions de dollars de sa part d'un prêt de 18 milliards, qui finance un campus de data centers lié à Oracle, selon Bloomberg.",
-          "en": "About 85 cents on the dollar: the price at which HSBC sold about $300 million of its share of an $18 billion loan funding a data center campus linked to Oracle, according to Bloomberg.",
+          "fr": "Environ 85 cents par dollar : le prix auquel HSBC a revendu environ 300 millions de dollars de sa part d'un prêt de 18 milliards, qui finance un campus de data centers lié à Oracle.",
+          "en": "About 85 cents on the dollar: the price at which HSBC sold about $300 million of its share of an $18 billion loan funding a data center campus linked to Oracle.",
           "source": "Bloomberg (The Star)",
           "url": "https://www.thestar.com.my/business/business-news/2026/11/17/hsbc-sold-us300mil-troubled-data-centre-loan-at-discount",
           "date": "2026-11-17",
           "estimate": false
         },
         {
-          "fr": "Environ 500 millions de dollars de crédits liés à une douzaine de data centers : ING les a mis aux enchères sans trouver assez d'acheteurs, selon Bloomberg.",
-          "en": "About $500 million of loans tied to a dozen data centers: ING put them up for auction without finding enough buyers, according to Bloomberg.",
+          "fr": "Environ 500 millions de dollars de crédits liés à une douzaine de data centers : ING les a mis aux enchères sans trouver assez d'acheteurs.",
+          "en": "About $500 million of loans tied to a dozen data centers: ING put them up for auction without finding enough buyers.",
           "source": "Bloomberg Law",
           "url": "https://news.bloomberglaw.com/insurance/ings-500-million-data-center-loan-auction-stalls-on-low-bids",
           "date": "2026-11-20",

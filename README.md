@@ -57,7 +57,7 @@ Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonn
 
 ## Modifier l'onglet « Comprendre »
 
-`data/guide.json` contient les dix fiches de l'onglet « Comprendre » (« Learn »), dans l'ordre d'affichage. Chaque fiche :
+`data/guide.json` contient les onze fiches de l'onglet « Comprendre » (« Learn »), dans l'ordre d'affichage. Chaque fiche :
 
 | Champ | Contenu |
 |---|---|

@@ -686,10 +686,6 @@
           {
             "label": "Agent",
             "detail": "agit, lit le résultat, recommence"
-          },
-          {
-            "label": "Le LLM",
-            "detail": "poids jamais modifiés"
           }
         ],
         "en": [
@@ -712,10 +708,6 @@
           {
             "label": "Agent",
             "detail": "acts, reads the result, repeats"
-          },
-          {
-            "label": "The LLM",
-            "detail": "weights never changed"
           }
         ]
       },

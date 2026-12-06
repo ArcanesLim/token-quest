@@ -71,7 +71,6 @@ export type Strings = {
     subtitle: string;
     paragraphs: string[];
     donate: string;
-    donateNote: string;
   };
   learnTitle: string;
   allSections: string;
@@ -169,7 +168,6 @@ const en: Strings = {
       "Except that, according to Robert Cialdini (Influence), when someone gives you something for free, you feel shamelessly indebted. So, by the sheer force of psychology, you should give 15.",
     ],
     donate: "Give to KickCancer",
-    donateNote: "You pick the amount: 5 euros, 15 euros, or whatever your conscience whispers.",
   },
   learnTitle: "Understand AI",
   allSections: "All sections",
@@ -267,7 +265,6 @@ const fr: Strings = {
       "Sauf que, d'après Robert Cialdini (Influence), quand on te donne quelque chose gratuitement, tu te sens éhontément redevable. Donc, par la seule force de la psychologie, tu devrais en donner 15.",
     ],
     donate: "Donner à KickCancer",
-    donateNote: "Tu choisis le montant : 5 €, 15 €, ou ce que ta conscience te souffle.",
   },
   learnTitle: "Comprendre l'IA",
   allSections: "Toutes les sections",

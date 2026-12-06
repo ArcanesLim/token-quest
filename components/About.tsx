@@ -16,7 +16,7 @@ export default function About({ t }: { t: Strings }) {
           <p key={i}>{paragraph}</p>
         ))}
       </div>
-      <div className="flex flex-col items-start gap-3">
+      <div className="flex flex-col items-start">
         <a
           href={DON}
           target="_blank"
@@ -25,7 +25,6 @@ export default function About({ t }: { t: Strings }) {
         >
           {about.donate} ⟶
         </a>
-        <p className="text-sm text-ink-soft">{about.donateNote}</p>
       </div>
     </div>
   );

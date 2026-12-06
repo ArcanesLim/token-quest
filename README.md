@@ -77,3 +77,11 @@ Règle : aucun chiffre sans source, adresse et date ; une estimation dit qui est
 - `lib/deck.ts` tire 10 questions au hasard, en favorisant celles ratées et jamais vues (répétition espacée simplifiée).
 - `lib/progress.ts` garde la progression dans le navigateur (`localStorage`) : rien n'est envoyé à un serveur. Elle est commune aux deux langues.
 - `lib/lang.ts` et `lib/i18n.ts` gèrent la langue (celle du navigateur à la première visite, puis le choix du sélecteur) et les textes de l'interface.
+
+## Design
+
+Piste « affiche » : fond blanc, texte noir, titres en capitales condensées (Archivo Narrow), texte courant en Geist, un aplat de couleur franche par thème. Pas de mode sombre.
+
+- **Couleurs et polices** : `app/globals.css` (couleurs de thème `--color-t-*`, encre, papier, vert et rouge de jugement) et `app/layout.tsx` (polices).
+- **Couleur d'un thème** : `lib/themeStyle.ts`, la même partout (accueil, partie, fiches). Pour changer une couleur, modifier `app/globals.css` ; elle doit garder un contraste d'au moins 4,5 pour 1 avec le texte noir.
+- **Jugement d'une réponse** : toujours un ✓ ou un ✗ et un mot, jamais la couleur seule.

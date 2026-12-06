@@ -681,7 +681,7 @@
           },
           {
             "label": "Skills",
-            "detail": "consignes chargées au besoin"
+            "detail": "consignes complexes pré-définies chargées au besoin"
           },
           {
             "label": "Agent",
@@ -703,7 +703,7 @@
           },
           {
             "label": "Skills",
-            "detail": "instructions loaded when needed"
+            "detail": "complex predefined instructions loaded as needed"
           },
           {
             "label": "Agent",

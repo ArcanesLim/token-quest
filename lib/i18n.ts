@@ -164,7 +164,7 @@ const en: Strings = {
     paragraphs: [
       "Token Quest costs nothing: no ads, no account, no tracking. I made it one rainy Sunday, literally, because it's what I would have liked to find a year or two ago to see things more clearly.",
       "It is also, let's be honest, a little personal promotion. If you think \"it's fun, interesting and on top of that, the guy seems to know what he's talking about\", mission accomplished. If you think \"this guy made a red button called Bullshit Button\", also mission accomplished.",
-      "Did you like it? You can make a donation to KickCancer, which funds research into childhood cancers. 5 euros is plenty. I'm not passing the hat.",
+      "Going to show off at the next walking dinner? Then you can make a donation to KickCancer, which funds research into cancers in children. 5 euros is plenty. I'm not passing the hat.",
       "Except that, according to Robert Cialdini (Influence), when someone gives you something for free, you feel shamelessly indebted. So, by the sheer force of psychology, you should give 15.",
     ],
     donate: "Give to KickCancer",
@@ -261,7 +261,7 @@ const fr: Strings = {
     paragraphs: [
       "Token Quest ne coûte rien : pas de pub, pas de compte, pas de suivi. Je l'ai fait un dimanche de pluie, au sens propre, car c'est ce que j'aurais voulu trouver il y a un an ou deux pour y voir plus clair.",
       "C'est aussi, avouons-le, une petite promo personnelle. Si tu te dis « c'est ludique, intéressant et en plus, le type a l'air de savoir de quoi il parle », la mission est remplie. Si tu te dis « ce type a pondu un bouton rouge qui s'appelle Bullshit Button », elle l'est aussi.",
-      "Tu as aimé ? Tu peux faire un don à KickCancer, qui finance la recherche contre les cancers de l'enfant. 5 € suffisent. Je ne fais pas la manche.",
+      "Tu vas frimer au prochain walking dinner ? Alors, tu peux faire un don à KickCancer, qui finance la recherche contre les cancers chez les enfants. 5 € suffisent. Je ne fais pas la manche.",
       "Sauf que, d'après Robert Cialdini (Influence), quand on te donne quelque chose gratuitement, tu te sens éhontément redevable. Donc, par la seule force de la psychologie, tu devrais en donner 15.",
     ],
     donate: "Donner à KickCancer",

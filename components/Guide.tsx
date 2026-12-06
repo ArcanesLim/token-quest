@@ -96,7 +96,7 @@ function SectionList({ lang, t, onOpen }: { lang: Lang; t: Strings; onOpen: (id:
     <div className="flex flex-col gap-10">
       <header className="flex flex-col gap-4">
         <h1 className="font-display text-6xl uppercase leading-[0.9] tracking-tight sm:text-8xl">{t.learnTitle}</h1>
-        <p className="max-w-xl text-lg leading-snug text-ink-soft">{t.learnIntro}</p>
+        <p className="max-w-xl text-lg leading-snug text-ink-soft">{t.tagline}</p>
       </header>
       <ol className="grid sm:grid-cols-2">
         {SECTIONS.map((s, i) => (

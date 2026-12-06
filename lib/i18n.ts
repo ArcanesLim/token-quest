@@ -67,7 +67,6 @@ export type Strings = {
   tabPlay: string;
   tabLearn: string;
   learnTitle: string;
-  learnIntro: string;
   allSections: string;
   sectionOf: (n: number, total: number) => string;
   schemaLabel: string;
@@ -155,7 +154,6 @@ const en: Strings = {
   tabPlay: "Play",
   tabLearn: "Learn",
   learnTitle: "Understand AI",
-  learnIntro: "The big principles behind AI, explained simply, with sourced figures. Each section ends with a short quiz.",
   allSections: "All sections",
   sectionOf: (n, total) => `Section ${n} of ${total}`,
   schemaLabel: "Diagram",
@@ -243,7 +241,6 @@ const fr: Strings = {
   tabPlay: "Jouer",
   tabLearn: "Comprendre",
   learnTitle: "Comprendre l'IA",
-  learnIntro: "Les grands principes de l'IA, expliqués simplement, avec des chiffres sourcés. Chaque section se termine par une mini-partie.",
   allSections: "Toutes les sections",
   sectionOf: (n, total) => `Section ${n} sur ${total}`,
   schemaLabel: "Schéma",

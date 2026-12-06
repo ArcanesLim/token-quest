@@ -180,64 +180,80 @@
       "schema": {
         "fr": [
           {
-            "label": "Ta demande",
-            "detail": "ce que tu tapes"
+            "label": "L'interface",
+            "detail": "tu tapes ton prompt"
           },
           {
-            "label": "Le harness",
-            "detail": "consignes, mémoire, outils, réglages"
+            "label": "Le system prompt",
+            "detail": "les consignes de l'application"
           },
           {
-            "label": "Le prompt",
-            "detail": "tout assemblé en un texte"
+            "label": "La mémoire",
+            "detail": "tes notes et l'historique"
+          },
+          {
+            "label": "L'assemblage",
+            "detail": "un seul texte envoyé au LLM"
           },
           {
             "label": "Le LLM",
-            "detail": "prédit la suite, token après token"
+            "detail": "lit tout, prédit la réponse"
+          },
+          {
+            "label": "Les outils",
+            "detail": "recherche web, fichiers"
           },
           {
             "label": "La réponse",
-            "detail": "affichée par l'application"
+            "detail": "affichée dans l'interface"
           }
         ],
         "en": [
           {
-            "label": "Your request",
-            "detail": "what you type"
+            "label": "The interface",
+            "detail": "you type your prompt"
           },
           {
-            "label": "The harness",
-            "detail": "instructions, memory, tools, settings"
+            "label": "The system prompt",
+            "detail": "the app's instructions"
           },
           {
-            "label": "The prompt",
-            "detail": "everything joined into one text"
+            "label": "The memory",
+            "detail": "your notes and the history"
+          },
+          {
+            "label": "The assembly",
+            "detail": "one text sent to the LLM"
           },
           {
             "label": "The LLM",
-            "detail": "predicts what comes next"
+            "detail": "reads it all, predicts the answer"
+          },
+          {
+            "label": "The tools",
+            "detail": "web search, files"
           },
           {
             "label": "The answer",
-            "detail": "shown by the app"
+            "detail": "shown in the interface"
           }
         ]
       },
       "fr": {
         "title": "Qu'est-ce que l'application IA ?",
-        "summary": "ChatGPT n'est pas le LLM : c'est le logiciel autour, et il change tout.",
-        "principle": "L'application, c'est le logiciel où tu tapes ta demande et où s'affiche la réponse : ChatGPT, l'application Claude, Gemini, Microsoft Copilot. Le LLM (grand modèle de langage, le programme qui écrit le texte), lui, travaille en coulisse, sur les ordinateurs de son fournisseur (l'entreprise qui le fabrique et le fait tourner : OpenAI, Anthropic, Google).\nSeul, un LLM se résume à ses poids, un énorme fichier de nombres, qu'un logiciel fait tourner. Il sait faire une chose : lire un prompt (tout le texte envoyé au LLM) et prédire le token (un morceau de mot) suivant. Il n'a ni mémoire, ni accès au web.\nL'application l'entoure d'un harness (le logiciel autour du LLM) :\n1. un system prompt (les consignes permanentes fixées par l'application) : ton, règles, date du jour ;\n2. une mémoire : des notes sur toi, recopiées au début des conversations ;\n3. des outils : le LLM demande une recherche web, le harness la lance et lui rend le résultat ;\n4. des réglages, comme la température (la part de hasard dans le choix de chaque token).\nÀ chaque message, le harness assemble tout cela, plus l'historique de la session (une conversation suivie), en un seul prompt. Le LLM relit tout ce que l'application lui envoie, à chaque fois. Sa limite : la context window (la quantité de texte que le LLM peut lire d'un coup). Une session trop longue déborde, et ses débuts sont coupés ou résumés.\nVoilà pourquoi un même LLM, dans deux harness différents, se comporte différemment.",
-        "example": "Pense à une télévision et à ses chaînes. La télévision, c'est l'application : l'écran, la télécommande, les menus. La chaîne, c'est le LLM : c'est elle qui produit ce que tu regardes. Sur la même télévision, tu peux changer de chaîne : dans ChatGPT ou dans Microsoft Copilot, tu peux choisir quel LLM te répond. Et une même chaîne passe sur plusieurs télévisions : l'assistant d'une boutique en ligne peut être le même LLM que dans ChatGPT. La boutique a seulement écrit son propre system prompt (« Tu vouvoies le client, tu ne promets jamais de date de livraison ») et ajouté un outil qui consulte son stock.",
-        "pitfall": "Croire que ChatGPT et le LLM sont la même chose : « Claude », par exemple, désigne à la fois le LLM et l'application d'Anthropic, et l'IA, c'est tout le domaine, pas un programme précis. Ou croire que le LLM se souvient de toi : c'est l'application qui garde des notes et les recopie dans le prompt ; le LLM repart de zéro à chaque message.",
-        "practice": "1. Dans ton application, cherche quel LLM te répond : son nom apparaît souvent dans un menu en haut de la conversation.\n2. Quand une réponse te surprend, demande-toi ce que contenait le prompt : ta question, mais aussi la mémoire et les consignes de l'application.\n3. Quand une conversation s'éternise, ouvre-en une nouvelle avec un court résumé de l'essentiel.\n4. Une consigne du system prompt peut être mal suivie : pour un engagement (prix, délai), garde un contrôle par le logiciel ou par un humain."
+        "summary": "La fenêtre où tu parles à ton IA, et tout ce qu'elle fait en coulisse pour que le LLM te réponde.",
+        "principle": "Le LLM tourne sur les serveurs de son fournisseur (OpenAI, Anthropic, Google…) et ne sait faire qu'une chose : lire un texte et prédire le token suivant. Il n'a ni mémoire, ni accès au web, ni consignes. C'est l'application qui permet de converser avec le LLM, via ton prompt. C'est la fenêtre que tu ouvres pour parler à ton IA et qui contient par ailleurs tes dossiers, tes préférences, l'historique de tes anciennes sessions : ChatGPT, l'application Claude desktop, Gemini, Microsoft Copilot... À ton texte, une partie invisible est rajoutée par l'interface pour booster ton prompt avant de le soumettre à ton LLM :\n1. Le system prompt : l'application ajoute ses consignes permanentes (ton, règles, date du jour), que tu ne vois jamais.\n2. La mémoire : elle ajoute des notes sur toi et tout l'historique de la conversation.\n3. L'assemblage : elle colle le tout en un seul texte, le prompt, et l'envoie au LLM.\n4. Les outils : si le LLM réclame une recherche web ou la lecture d'un fichier, l'application la lance et lui rend le résultat.\n5. La réponse : l'interface affiche ce que le LLM a écrit.",
+        "example": "Tu demandes à l'application Claude : « Je fais un barbecue demain, il va pleuvoir ? ». Le LLM ne reçoit pas seulement ta question : il reçoit aussi plusieurs milliers de mots de system prompt, la date du jour, ta mémoire (« habite à Lyon ») et l'historique de la conversation. Il réclame alors une recherche web sur la météo de Lyon ; l'application la lance et lui rend le résultat ; le LLM rédige sa réponse, et l'interface l'affiche. Pose la même question au même LLM sans application, par son API (la porte d'entrée d'un service pour les programmes) : il ignore la date, ta ville et la météo.",
+        "pitfall": "Croire que le LLM se souvient de toi ou qu'il va sur le web : c'est l'application qui garde tes notes et lance les recherches. Le LLM, lui, repart de zéro à chaque message. Autre confusion : « ChatGPT » est l'application d'OpenAI, et les LLM qu'elle utilise s'appellent GPT ; « Claude », en revanche, désigne à la fois l'application et le LLM d'Anthropic.",
+        "practice": "1. Regarde quel LLM te répond : son nom est affiché dans un menu, en haut de la conversation ou près de la zone de saisie.\n2. Va voir ce que ton application a retenu de toi (dans les réglages, rubrique mémoire ou personnalisation) : corrige ou efface ce qui est faux, c'est recopié dans chacune de tes conversations.\n3. Pour un sujet suivi, crée un projet (un dossier) avec ses documents et ses instructions : l'application les recopie dans chaque conversation de ce projet.\n4. Quand une conversation s'éternise, ouvre-en une nouvelle avec un court résumé de l'essentiel.\n5. Pour une question d'actualité, vérifie que la recherche web est activée : sans elle, le LLM répond avec ce qu'il a appris, parfois il y a plus d'un an."
       },
       "en": {
         "title": "What is the AI app?",
-        "summary": "ChatGPT is not the LLM: it is the software around it, and that changes everything.",
-        "principle": "The application is the software where you type your request and where the answer appears: ChatGPT, the Claude app, Gemini, Microsoft Copilot. The LLM (large language model, the program that writes the text) works behind the scenes, on the computers of its provider (the company that builds and runs it: OpenAI, Anthropic, Google).\nOn its own, an LLM boils down to its weights, a huge file of numbers that software runs. It does one thing: read a prompt (all the text sent to the LLM) and predict the next token (a chunk of a word). It has no memory and no web access.\nThe application wraps it in a harness (the software around the LLM):\n1. a system prompt (the standing instructions set by the app): tone, rules, today's date;\n2. a memory: notes about you, copied into each conversation;\n3. tools: the LLM asks for a web search, the harness runs it and hands back the result;\n4. settings, such as temperature (how much chance goes into picking each token).\nWith every message, the harness bundles all this, plus the history of the session (one ongoing conversation), into a single prompt. The LLM rereads everything the app sends it, every time. Its limit is the context window (how much text the LLM can read at once). An overlong session spills over, and its beginning gets cut or summarized.\nThat's why the same LLM, in two different harnesses, behaves differently.",
-        "example": "Think of a television and its channels. The television is the application: the screen, the remote, the menus. The channel is the LLM: it produces what you watch. On the same television you can switch channels: in ChatGPT or Microsoft Copilot, you can choose which LLM answers you. And one channel shows on many televisions: an online shop's assistant may be the very LLM that answers in ChatGPT. The shop has simply written its own system prompt (“Stay formal with customers, never promise a delivery date”) and added a tool that checks its stock.",
-        "pitfall": "Thinking ChatGPT and the LLM are the same thing: “Claude”, for instance, is both Anthropic's LLM and its application, and AI is the whole field, not one particular program. Or thinking the LLM remembers you: the application keeps notes and copies them into the prompt; the LLM itself starts from scratch with every message.",
-        "practice": "1. In your application, find out which LLM is answering you: its name often appears in a menu at the top of the conversation.\n2. When an answer surprises you, ask what the prompt contained: your question, but also the application's memory and instructions.\n3. When a conversation drags on, start a new one with a short summary of the essentials.\n4. An instruction in the system prompt can be poorly followed: for any commitment (price, deadline), have the software or a human check it."
+        "summary": "The window where you talk to your AI, and everything it does behind the scenes so the LLM can answer you.",
+        "principle": "The LLM runs on its provider's servers (OpenAI, Anthropic, Google…) and does only one thing: read a text and predict the next token. It has no memory, no web access and no instructions. The app is what lets you converse with the LLM, through your prompt. It is the window you open to talk to your AI, and it also holds your folders, your preferences and the history of your past sessions: ChatGPT, the Claude desktop app, Gemini, Microsoft Copilot... To your text, an invisible part is added by the interface to boost your prompt before submitting it to your LLM:\n1. The system prompt: the app adds its standing instructions (tone, rules, today's date), which you never see.\n2. The memory: it adds notes about you and the whole conversation history.\n3. The assembly: it puts everything into a single text, the prompt, and sends it to the LLM.\n4. The tools: if the LLM asks for a web search or to read a file, the app runs it and hands back the result.\n5. The answer: the interface shows what the LLM wrote.",
+        "example": "You ask the Claude app: “I'm having a barbecue tomorrow, will it rain?”. The LLM doesn't receive just your question: it also receives several thousand words of system prompt, today's date, your memory (“lives in Lyon”) and the conversation history. It then asks for a web search on the Lyon weather; the app runs it and hands back the result; the LLM writes its answer, and the interface shows it. Ask the same LLM the same question without an app, through its API (a service's front door for programs): it doesn't know the date, your city or the weather.",
+        "pitfall": "Thinking the LLM remembers you or browses the web: the app keeps your notes and runs the searches. The LLM itself starts from scratch with every message. Another mix-up: “ChatGPT” is OpenAI's app, and the LLMs it uses are called GPT; “Claude”, on the other hand, is both Anthropic's app and its LLM.",
+        "practice": "1. Check which LLM is answering you: its name is shown in a menu, at the top of the conversation or next to the input box.\n2. Look at what your app has remembered about you (in the settings, under memory or personalization): fix or delete anything wrong, since it gets copied into every conversation.\n3. For an ongoing topic, create a project (a folder) with its documents and instructions: the app copies them into every conversation in that project.\n4. When a conversation drags on, start a new one with a short summary of the essentials.\n5. For a question about current events, check that web search is on: without it, the LLM answers with what it learned, sometimes more than a year ago."
       },
       "figures": [
         {
@@ -280,7 +296,8 @@
           "date": "2026-11-09",
           "estimate": false
         }
-      ]
+      ],
+      "ordered": true
     },
     {
       "id": "ferme-open-weight",

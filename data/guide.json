@@ -673,7 +673,7 @@
           },
           {
             "label": "RAG",
-            "detail": "les passages utiles, retrouvés"
+            "detail": "les documents utiles, retrouvés"
           },
           {
             "label": "Connecteurs MCP",
@@ -695,7 +695,7 @@
           },
           {
             "label": "RAG",
-            "detail": "useful passages, retrieved"
+            "detail": "the useful documents, retrieved"
           },
           {
             "label": "MCP connectors",

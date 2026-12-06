@@ -330,7 +330,9 @@
       "d'un modèle à l'autre",
       "modèles? open weight",
       "ces modèles gratuits",
-      "grands modèles payants"
+      "grands modèles payants",
+      "le moteur d'outils",
+      "un modèle de langage"
     ],
     "en": [
       "embedding models?",
@@ -342,7 +344,9 @@
       "one model to another",
       "open weight models",
       "these free models",
-      "big paid models"
+      "big paid models",
+      "the engine behind",
+      "a language model"
     ]
   }
 }

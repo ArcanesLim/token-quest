@@ -85,3 +85,7 @@ Piste « affiche » : fond blanc, texte noir, titres en capitales condensées (A
 - **Couleurs et polices** : `app/globals.css` (couleurs de thème `--color-t-*`, encre, papier, vert et rouge de jugement) et `app/layout.tsx` (polices).
 - **Couleur d'un thème** : `lib/themeStyle.ts`, la même partout (accueil, partie, fiches). Pour changer une couleur, modifier `app/globals.css` ; elle doit garder un contraste d'au moins 4,5 pour 1 avec le texte noir.
 - **Jugement d'une réponse** : toujours un ✓ ou un ✗ et un mot, jamais la couleur seule.
+
+## Mesure des visites
+
+Les visites sont comptées par **Vercel Web Analytics** (composant `<Analytics />` dans `app/layout.tsx`), sans cookie. Rien n'est envoyé tant que Vercel Analytics n'est pas activé dans le projet (Vercel, projet, onglet « Analytics », bouton « Enable »). Plan gratuit : 50 000 événements par mois, usage non commercial. Les durées de jeu et de lecture ne sont pas mesurées : elles demandent des événements personnalisés, absents du plan gratuit. Décision de Cedric du 06/12/2026 ; elle remplace le choix initial « pas de mesure d'audience ».

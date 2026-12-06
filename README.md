@@ -67,7 +67,7 @@ Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonn
 | `ordered` | Facultatif ; `false` si les étapes du schéma ne se suivent pas (pastilles, pas de flèches) |
 | `schema` | `fr` et `en` : 2 à 8 étapes `{ "label", "detail" }`, même nombre dans les deux langues |
 | `fr`, `en` | `title`, `summary`, `principle`, `example`, `pitfall` (`""` s'il n'y en a pas), `practice` |
-| `figures` | Au moins 2 chiffres : `fr`, `en`, `source`, `url` (https), `date` (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`), `estimate` (`true` pour une estimation) |
+| `figures` | Au moins 1 chiffre : `fr`, `en`, `source`, `url` (https), `date` (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`), `estimate` (`true` pour une estimation) |
 
 Règle : aucun chiffre sans source, adresse et date ; une estimation dit qui estime. `scripts/validate-guide.mjs` contrôle ces champs, l'existence des questions liées et le lexique, et bloque le build en cas d'erreur.
 

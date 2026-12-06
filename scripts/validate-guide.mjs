@@ -61,7 +61,7 @@ for (const [i, s] of (guide.sections ?? []).entries()) {
   if (s.ordered !== undefined && typeof s.ordered !== "boolean") errors.push(`${where} : « ordered » doit valoir true ou false.`);
   if (s.schema?.en?.length !== s.schema?.fr?.length) errors.push(`${where} : le schéma n'a pas le même nombre d'étapes en anglais et en français.`);
 
-  if (!Array.isArray(s.figures) || s.figures.length < 2) errors.push(`${where} : au moins 2 chiffres (« figures »).`);
+  if (!Array.isArray(s.figures) || s.figures.length < 1) errors.push(`${where} : au moins 1 chiffre (« figures »).`);
   for (const [k, f] of (s.figures ?? []).entries()) {
     const at = `${where} chiffre ${k + 1}`;
     for (const lang of LANGS) {

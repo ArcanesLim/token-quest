@@ -14,7 +14,7 @@ export default function BullshitButton({ context, lang }: { context: string; lan
   const aide = lang === "fr" ? "Pas clair, erroné, aidez à améliorer le tutto. 🙂" : "Unclear, wrong, help improve the tutto. 🙂";
   const href = `mailto:${ADRESSE}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   return (
-    <div className="mt-6 flex justify-center">
+    <div className="mt-16 flex justify-center">
       <span className="group relative inline-block">
       <span
         id="bullshit-aide"

@@ -7,6 +7,7 @@ import type { Strings } from "@/lib/i18n";
 import type { Lang } from "@/lib/lang";
 import { isMastered, resetProgress, type Progress } from "@/lib/progress";
 import Hint from "@/components/Hint";
+import { themeStyle } from "@/lib/themeStyle";
 
 type Props = {
   lang: Lang;
@@ -35,17 +36,15 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
   ];
 
   return (
-    <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-3">
-        <div className="flex items-center gap-3">
-          <Logo />
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Token Quest</h1>
-        </div>
-        <p className="max-w-xl text-slate-400">{t.tagline}</p>
+    <div className="flex flex-col gap-10">
+      <header className="flex flex-col gap-4">
+        <Logo />
+        <h1 className="font-display text-6xl uppercase leading-[0.9] tracking-tight sm:text-8xl">Token Quest</h1>
+        <p className="max-w-xl text-lg leading-snug text-ink-soft">{t.tagline}</p>
       </header>
 
       {answered > 0 && (
-        <section aria-label={t.progressLabel} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <section aria-label={t.progressLabel} className="grid grid-cols-2 gap-x-6 gap-y-5 border-t-2 border-ink pt-4 sm:grid-cols-4">
           <Stat label={t.answered} value={answered} />
           <Stat label={t.accuracy} value={t.pct(Math.round((correct / answered) * 100))} />
           <Stat label={t.bestStreak} value={progress.bestStreak} />
@@ -59,8 +58,8 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
       )}
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">{t.theme}</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <h2 className="text-xs font-semibold uppercase tracking-widest text-ink-soft">{t.theme}</h2>
+        <div className="grid sm:grid-cols-2">
           {themeCards.map((theme) => {
             const pool = QUESTIONS.filter((q) => theme.id === "all" || q.theme === theme.id);
             const done = pool.filter((q) => isMastered(progress.questions[q.id])).length;
@@ -71,22 +70,23 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
                 type="button"
                 aria-pressed={active}
                 onClick={() => onSelect({ ...selection, theme: theme.id })}
-                className={`flex flex-col gap-2 rounded-xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
-                  active
-                    ? "border-indigo-400 bg-indigo-500/10"
-                    : "border-slate-800 bg-slate-900/60 hover:border-slate-600"
+                className={`relative flex min-h-44 flex-col justify-between gap-6 p-5 text-left transition focus:outline-none focus-visible:z-10 focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-paper focus-visible:outline-4 focus-visible:outline-ink ${themeStyle(theme.id)} ${
+                  active ? "ring-8 ring-inset ring-paper outline-4 outline-ink z-10" : "hover:brightness-95"
                 }`}
               >
-                <span className="flex items-baseline justify-between gap-2">
-                  <span className="font-medium">{theme.label}</span>
-                  <span className="shrink-0 text-xs text-slate-500">{t.questionCount(pool.length)}</span>
+                <span className="flex flex-col gap-2">
+                  <span className="flex items-baseline justify-between gap-2 text-sm">
+                    <span>{t.questionCount(pool.length)}</span>
+                    {active && <span aria-hidden className="text-xl leading-none">✓</span>}
+                  </span>
+                  <span className="font-display text-3xl uppercase leading-none">{theme.label}</span>
+                  <span className="text-sm leading-snug opacity-90">{theme.description}</span>
                 </span>
-                <span className="text-sm leading-snug text-slate-400">{theme.description}</span>
-                <span className="mt-1 h-1 w-full overflow-hidden rounded-full bg-slate-800" aria-hidden>
-                  <span
-                    className="block h-full rounded-full bg-emerald-500"
-                    style={{ width: `${pool.length ? (done / pool.length) * 100 : 0}%` }}
-                  />
+                <span className="flex flex-col gap-3">
+                  <span className="h-1 w-full bg-current/25" aria-hidden>
+                    <span className="block h-full bg-current" style={{ width: `${pool.length ? (done / pool.length) * 100 : 0}%` }} />
+                  </span>
+                  <span aria-hidden className="text-3xl leading-none">⟶</span>
                 </span>
               </button>
             );
@@ -95,12 +95,12 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="flex items-center text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <h2 className="flex items-center text-xs font-semibold uppercase tracking-widest text-ink-soft">
           {t.level}
           <Hint
             align="left"
             label={t.levelHintLabel}
-            text={LEVELS.map((l) => `${t.levels[l]}${lang === "fr" ? " :" : ":"} ${t.levelHints[l]}`).join(" ")}
+            text={LEVELS.map((l) => `${t.levels[l]}${lang === "fr" ? " :" : ":"} ${t.levelHints[l]}`).join(" ")}
           />
         </h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label={t.level}>
@@ -113,10 +113,8 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
                 aria-pressed={active}
                 title={level === "all" ? t.allLevelsHint : t.levelHints[level]}
                 onClick={() => onSelect({ ...selection, level })}
-                className={`rounded-full border px-4 py-1.5 text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
-                  active
-                    ? "border-indigo-400 bg-indigo-500/15 text-indigo-100"
-                    : "border-slate-700 text-slate-300 hover:border-slate-500"
+                className={`min-h-11 border-2 border-ink px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 ${
+                  active ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-ink/10"
                 }`}
               >
                 {level === "all" ? t.allLevels : t.levels[level]}
@@ -127,12 +125,12 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
       </section>
 
       {/* Sur mobile, les boutons restent collés en bas de l'écran pour éviter de faire défiler les thèmes. */}
-      <section className="sticky bottom-0 -mx-4 flex flex-col gap-3 border-t border-slate-800 bg-slate-950/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+      <section className="sticky bottom-0 -mx-4 flex flex-col gap-3 border-t-2 border-ink bg-paper px-4 py-3 sm:static sm:mx-0 sm:flex-row sm:items-center sm:border-0 sm:p-0">
         <button
           type="button"
           onClick={onStart}
           disabled={gameSize === 0}
-          className="rounded-xl bg-indigo-500 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:shadow-none"
+          className="min-h-14 bg-ink px-8 py-3 font-display text-2xl uppercase tracking-wide text-paper transition hover:bg-ink/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-ink-soft"
         >
           {gameSize === 0 ? t.noQuestions : t.start(gameSize)}
         </button>
@@ -141,7 +139,7 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
             <button
               type="button"
               onClick={onReview}
-              className="flex-1 rounded-xl border border-rose-400/40 px-5 py-3 font-medium text-rose-200 transition hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+              className="min-h-14 flex-1 border-2 border-ink px-6 py-3 font-medium text-ink transition hover:bg-ink/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
             >
               {t.reviewMistakes(reviewCount)}
             </button>
@@ -150,7 +148,7 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
         )}
       </section>
 
-      <footer className="mt-auto flex flex-col gap-2 border-t border-slate-800 pt-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-auto flex flex-col gap-2 border-t-2 border-ink pt-4 text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between">
         <span>{t.footer(QUESTIONS.length)}</span>
         {answered > 0 && (
           <button
@@ -164,7 +162,7 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
               }
             }}
             onBlur={() => setConfirmReset(false)}
-            className="self-start text-slate-500 underline-offset-2 hover:text-rose-300 hover:underline focus:outline-none focus-visible:text-rose-300 sm:self-auto"
+            className="min-h-11 self-start px-1 text-ink-soft underline underline-offset-2 hover:text-ink focus:outline-none focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-ink sm:self-auto"
           >
             {confirmReset ? t.resetConfirm : t.reset}
           </button>
@@ -186,28 +184,22 @@ function Stat({
   hintLabel?: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
-      <div className="flex items-center text-xs text-slate-500">
+    <div>
+      <div className="font-display text-5xl leading-none tabular-nums">{value}</div>
+      <div className="mt-1 flex items-center text-xs text-ink-soft">
         {label}
         {hint && <Hint text={hint} label={hintLabel ?? label} align="right" />}
       </div>
-      <div className="mt-1 text-xl font-semibold tabular-nums">{value}</div>
     </div>
   );
 }
 
 function Logo() {
   return (
-    <svg viewBox="0 0 64 64" className="h-9 w-9" aria-hidden>
-      <rect width="64" height="64" rx="14" fill="#4f46e5" />
-      <path
-        d="M32 12 49 22v20L32 52 15 42V22z"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="5"
-        strokeLinejoin="round"
-      />
-      <circle cx="32" cy="32" r="6" fill="#fbbf24" />
+    <svg viewBox="0 0 64 64" className="h-12 w-12" aria-hidden>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#0b0b0b" strokeWidth="3" />
+      <path d="M32 14 47 23v18L32 50 17 41V23z" fill="none" stroke="#0b0b0b" strokeWidth="4" strokeLinejoin="round" />
+      <circle cx="32" cy="32" r="5" fill="#0b0b0b" />
     </svg>
   );
 }

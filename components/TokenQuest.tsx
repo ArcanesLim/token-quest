@@ -85,7 +85,7 @@ export default function TokenQuest() {
         {screen.name === "play" ? (
           <span />
         ) : (
-          <nav aria-label={t.tabsLabel} className="inline-flex rounded-full border border-slate-700 p-0.5 text-sm">
+          <nav aria-label={t.tabsLabel} className="inline-flex border-2 border-ink text-sm">
             {(["play", "learn"] as const).map((id) => (
               <button
                 key={id}
@@ -95,8 +95,8 @@ export default function TokenQuest() {
                   setScreen({ name: id === "play" ? "home" : "learn" });
                   window.scrollTo({ top: 0 });
                 }}
-                className={`rounded-full px-4 py-1.5 font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
-                  tab === id ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-slate-200"
+                className={`min-h-10 px-5 py-1.5 font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
+                  tab === id ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-ink/10"
                 }`}
               >
                 {id === "play" ? t.tabPlay : t.tabLearn}

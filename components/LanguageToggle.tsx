@@ -5,7 +5,7 @@ import { LANGS, setLang, type Lang } from "@/lib/lang";
 // Sélecteur FR | EN, visible sur tous les écrans. Le choix est mémorisé dans le navigateur.
 export default function LanguageToggle({ lang, label }: { lang: Lang; label: string }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded-full border border-slate-700 p-0.5 text-xs">
+    <div role="group" aria-label={label} className="inline-flex border-2 border-ink text-xs">
       {LANGS.map((code) => {
         const active = code === lang;
         return (
@@ -17,8 +17,8 @@ export default function LanguageToggle({ lang, label }: { lang: Lang; label: str
             aria-label={code === "fr" ? "Français" : "English"}
             title={code === "fr" ? "Français" : "English"}
             onClick={() => setLang(code)}
-            className={`rounded-full px-2.5 py-1 font-semibold uppercase tracking-wide transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
-              active ? "bg-indigo-500 text-white" : "text-slate-400 hover:text-slate-200"
+            className={`min-h-9 px-3 py-1 font-semibold uppercase tracking-wide transition focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
+              active ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-ink/10"
             }`}
           >
             {code}

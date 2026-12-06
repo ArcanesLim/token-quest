@@ -2,10 +2,26 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-archivo-narrow);
 }
 
-body {
-  background-image: radial-gradient(ellipse at top, rgb(99 102 241 / 0.14), transparent 60%);
-  background-repeat: no-repeat;
+/* Piste « affiche » : fond blanc, encre noire, un aplat de couleur franche par thème. */
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #0b0b0b;
+  --color-ink-soft: #565656;
+  --color-line: #0b0b0b;
+
+  /* Une couleur par thème, la même partout. Le texte reste noir sur chacune (contraste vérifié à l'étape 5). */
+  --color-t-all: #0b0b0b;
+  --color-t-llm: #a970ff;
+  --color-t-prompting: #ff5126;
+  --color-t-agents: #00c853;
+  --color-t-coding: #ffdd33;
+  --color-t-web: #5ed0d0;
+  --color-t-security: #ff8fc8;
+
+  /* Jugement d'une réponse : toujours accompagné d'un signe et d'un mot. */
+  --color-right: #00c853;
+  --color-wrong: #e5301a;
 }

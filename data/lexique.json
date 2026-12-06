@@ -1,5 +1,5 @@
 {
-  "_regle": "Lexique unique de Token Quest (décision de Cedric, 05/12/2026). Le jargon technique devenu générique garde sa forme d'origine : ni traduit ni remplacé par un synonyme. Il est expliqué une fois entre parenthèses à sa première apparition, puis toujours écrit tel quel. Le contrôle du build retire le contenu entre parenthèses, puis bloque tout synonyme interdit ci-dessous. La clé « tolerances » dispense une fiche de « Comprendre » d'un contrôle précis (décision de Cedric : la fiche 2 emploie « modèle » dans son texte).",
+  "_regle": "Lexique unique de Token Quest (décision de Cedric, 05/12/2026). Le jargon technique devenu générique garde sa forme d'origine : ni traduit ni remplacé par un synonyme. Il est expliqué une fois entre parenthèses à sa première apparition, puis toujours écrit tel quel. Le contrôle du build retire le contenu entre parenthèses, puis bloque tout synonyme interdit ci-dessous. La clé « tolerances » dispense une fiche de « Comprendre » d'un contrôle précis (décision de Cedric : les fiches 2 et 3 emploient « modèle » dans leur texte, la fiche 3 aussi « fenêtre de contexte »).",
   "termes": [
     {
       "terme": "LLM",
@@ -353,6 +353,15 @@
     "naissance-llm": {
       "fr": [
         "\\bmodèles?\\b"
+      ],
+      "en": [
+        "\\bmodels?\\b"
+      ]
+    },
+    "llm-application": {
+      "fr": [
+        "\\bmodèles?\\b",
+        "\\bfenêtres? de contexte\\b"
       ],
       "en": [
         "\\bmodels?\\b"

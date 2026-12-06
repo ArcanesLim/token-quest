@@ -748,6 +748,97 @@
       ]
     },
     {
+      "id": "agent-ordinateur",
+      "updated": "2026-12-06",
+      "questions": [
+        "agents-006",
+        "agents-007",
+        "security-008",
+        "security-016",
+        "security-019"
+      ],
+      "schema": {
+        "fr": [
+          {
+            "label": "Il regarde",
+            "detail": "écran, fichiers"
+          },
+          {
+            "label": "Il décide",
+            "detail": "la prochaine action"
+          },
+          {
+            "label": "Il demande ton accord",
+            "detail": "selon le niveau de contrôle"
+          },
+          {
+            "label": "Il agit",
+            "detail": "clic, frappe, commande"
+          },
+          {
+            "label": "Il relit",
+            "detail": "et recommence"
+          }
+        ],
+        "en": [
+          {
+            "label": "It looks",
+            "detail": "screen, files"
+          },
+          {
+            "label": "It decides",
+            "detail": "the next action"
+          },
+          {
+            "label": "It asks your approval",
+            "detail": "depending on the control level"
+          },
+          {
+            "label": "It acts",
+            "detail": "click, typing, command"
+          },
+          {
+            "label": "It reads",
+            "detail": "and starts again"
+          }
+        ]
+      },
+      "fr": {
+        "title": "Un agent sur ton ordinateur",
+        "summary": "Quand ton LLM ne se contente plus de répondre, qu'il regarde ton écran, clique et lance des commandes à ta place.",
+        "principle": "Jusqu'ici, ton IA répond dans une fenêtre. Un agent sur ton ordinateur va plus loin : il agit à ta place, de deux façons.\n1. Par l'écran : il reçoit des captures d'écran, repère les boutons, déplace la souris, clique et tape au clavier, comme toi.\n2. Par les commandes : il lit et modifie des fichiers et lance des programmes dans un terminal (la fenêtre où l'on tape des commandes). C'est le cas de Claude Code, pour programmer.\nDans les deux cas, c'est la boucle de l'agent : il regarde, décide, agit, relit le résultat, recommence. Le LLM reste sur les serveurs du fournisseur ; un petit programme installé sur ton ordinateur exécute ses demandes. Tout ce que l'agent voit à l'écran ou dans tes fichiers peut donc partir chez le fournisseur.\nTout dépend du contrôle que tu lui laisses :\n- Lecture seule : il regarde, il ne touche à rien.\n- Avec ton accord : il te demande avant chaque action.\n- Autonome : il agit seul.\nTrois risques : une action irréversible (supprimer, envoyer un e-mail, payer) ; des secrets exposés (mots de passe, clés) ; une consigne cachée dans une page web ou un document qui détourne l'agent, ce qu'on appelle une prompt injection.",
+        "example": "Tu demandes à un agent de ranger les factures de ton dossier Téléchargements. Il te répond : « Je déplace 12 fichiers vers Factures/2026 et je supprime 3 doublons. » Tu acceptes le déplacement et tu refuses la suppression : tu as gardé la main sur l'action qu'on ne peut pas annuler.",
+        "pitfall": "Cliquer sur « toujours autoriser » pour aller plus vite. L'agent n'a alors plus besoin de ton accord, y compris le jour où une page piégée lui donne une consigne cachée.",
+        "practice": "1. Commence par un dossier de test, avec des copies de tes fichiers, pas avec tes originaux.\n2. Garde la confirmation pour tout ce qui supprime, envoie ou paie.\n3. Ne lui donne jamais accès à tes mots de passe ni à tes clés : s'il n'y a pas accès, il ne peut pas les exposer."
+      },
+      "en": {
+        "title": "An agent on your computer",
+        "summary": "When your LLM no longer just answers, but looks at your screen, clicks and runs commands for you.",
+        "principle": "Until now, your AI answers in a window. An agent on your computer goes further: it acts for you, in two ways.\n1. Through the screen: it receives screenshots, spots the buttons, moves the mouse, clicks and types, like you.\n2. Through commands: it reads and edits files and runs programs in a terminal (the window where you type commands). This is the case of Claude Code, for programming.\nIn both cases, this is the agent loop: it looks, decides, acts, reads the result, and starts again. The LLM stays on the provider's servers; a small program installed on your computer carries out its requests. Everything the agent sees on the screen or in your files can therefore go to the provider.\nIt all depends on how much control you leave it:\n- Read-only: it looks, it touches nothing.\n- With your approval: it asks you before every action.\n- Autonomous: it acts on its own.\nThree risks: an irreversible action (deleting, sending an email, paying); exposed secrets (passwords, keys); and an instruction hidden in a web page or a document that hijacks the agent, which is called a prompt injection.",
+        "example": "You ask an agent to sort the invoices in your Downloads folder. It replies: “I'm moving 12 files to Invoices/2026 and deleting 3 duplicates.” You accept the move and refuse the deletion: you kept control over the action that can't be undone.",
+        "pitfall": "Clicking “always allow” to go faster. The agent then no longer needs your approval, including the day a booby-trapped page gives it a hidden instruction.",
+        "practice": "1. Start with a test folder, with copies of your files, not your originals.\n2. Keep the confirmation for anything that deletes, sends or pays.\n3. Never give it access to your passwords or your keys: if it has no access, it can't expose them."
+      },
+      "figures": [
+        {
+          "fr": "22 octobre 2024 : Anthropic lance « computer use », la capacité de Claude à voir l'écran et à utiliser la souris et le clavier, en test public ; elle la décrit alors comme imparfaite et sujette aux erreurs.",
+          "en": "October 22, 2024: Anthropic launches “computer use”, Claude's ability to see the screen and use the mouse and keyboard, in public beta; it then describes it as imperfect and error-prone.",
+          "source": "Anthropic",
+          "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
+          "date": "2024-10-22",
+          "estimate": false
+        },
+        {
+          "fr": "42,9 % de réussite pour les attaques par prompt injection contre Claude 3.7 Sonnet utilisé en agent d'ordinateur, dans un test de chercheurs (RedTeamCUA) ; étude de 2025, sur une version plus ancienne.",
+          "en": "42.9% success for prompt injection attacks against Claude 3.7 Sonnet used as a computer agent, in a researchers' test (RedTeamCUA); a 2025 study, on an older version.",
+          "source": "arXiv (RedTeamCUA)",
+          "url": "https://arxiv.org/html/2505.21936v5",
+          "date": "2025-05",
+          "estimate": false
+        }
+      ]
+    },
+    {
       "id": "couts",
       "updated": "2026-12-05",
       "questions": [

@@ -327,7 +327,10 @@
       "apprennent au modèle",
       "le bon modèle",
       "un modèle rapide",
-      "d'un modèle à l'autre"
+      "d'un modèle à l'autre",
+      "modèles? open weight",
+      "ces modèles gratuits",
+      "grands modèles payants"
     ],
     "en": [
       "embedding models?",
@@ -336,7 +339,10 @@
       "Model Context Protocol",
       "the right model",
       "a fast model",
-      "one model to another"
+      "one model to another",
+      "open weight models",
+      "these free models",
+      "big paid models"
     ]
   }
 }

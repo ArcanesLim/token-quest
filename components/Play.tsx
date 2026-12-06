@@ -80,7 +80,7 @@ export default function Play({ lang, t, deck, mode, onQuit, onFinish }: Props) {
     if (!answered) return;
     const el = panel.current;
     if (el && el.getBoundingClientRect().top > window.innerHeight * 0.6) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     }
     nextButton.current?.focus({ preventScroll: true });
   }, [answered]);

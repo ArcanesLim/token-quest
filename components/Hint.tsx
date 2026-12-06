@@ -24,7 +24,7 @@ export default function Hint({
         type="button"
         aria-label={label}
         aria-describedby={id}
-        className="ml-1.5 inline-flex h-4 w-4 items-center justify-center rounded-full border border-ink text-[10px] font-semibold text-ink hover:bg-ink hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+        className="relative ml-1.5 inline-flex h-5 w-5 items-center justify-center rounded-full border border-ink before:absolute before:-inset-3 before:content-[''] text-[10px] font-semibold text-ink hover:bg-ink hover:text-paper focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
       >
         i
       </button>

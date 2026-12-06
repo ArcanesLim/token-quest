@@ -130,7 +130,7 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
           type="button"
           onClick={onStart}
           disabled={gameSize === 0}
-          className="min-h-14 bg-ink px-8 py-3 font-display text-2xl uppercase tracking-wide text-paper transition hover:bg-ink/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-ink-soft"
+          className="min-h-14 bg-ink px-6 py-3 font-display text-xl uppercase tracking-wide text-paper sm:px-8 sm:text-2xl transition hover:bg-ink/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-ink-soft"
         >
           {gameSize === 0 ? t.noQuestions : t.start(gameSize)}
         </button>

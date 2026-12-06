@@ -95,7 +95,7 @@ export default function TokenQuest() {
                   setScreen({ name: id === "play" ? "home" : "learn" });
                   window.scrollTo({ top: 0 });
                 }}
-                className={`min-h-10 px-5 py-1.5 font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
+                className={`min-h-11 px-5 py-1.5 font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
                   tab === id ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-ink/10"
                 }`}
               >

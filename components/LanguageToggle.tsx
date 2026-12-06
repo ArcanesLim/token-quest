@@ -17,7 +17,7 @@ export default function LanguageToggle({ lang, label }: { lang: Lang; label: str
             aria-label={code === "fr" ? "Français" : "English"}
             title={code === "fr" ? "Français" : "English"}
             onClick={() => setLang(code)}
-            className={`min-h-9 px-3 py-1 font-semibold uppercase tracking-wide transition focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
+            className={`min-h-11 px-3 py-1 font-semibold uppercase tracking-wide transition focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
               active ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-ink/10"
             }`}
           >

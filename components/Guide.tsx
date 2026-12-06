@@ -5,9 +5,14 @@ import type React from "react";
 import { SECTIONS, type Figure, type Section, type Step } from "@/lib/guide";
 import type { Strings } from "@/lib/i18n";
 import type { Lang } from "@/lib/lang";
+import { themeStyle } from "@/lib/themeStyle";
 
 // Onglet « Comprendre » : la liste des sections, puis une section ouverte avec son schéma,
 // le principe, un exemple, le piège, les chiffres sourcés, « Dans ta pratique » et « Teste-toi ».
+
+// Chaque section prend, à tour de rôle, la couleur d'un thème (jamais le noir, réservé au mélange).
+const SECTION_COLORS = ["llm", "prompting", "agents", "coding", "web", "security"];
+const sectionColor = (index: number) => themeStyle(SECTION_COLORS[index % SECTION_COLORS.length]);
 
 type Props = {
   lang: Lang;
@@ -29,25 +34,23 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
   }
 
   return (
-    <article className="flex flex-col gap-6">
+    <article className="flex flex-col gap-10">
       <button
         type="button"
         onClick={() => go(null)}
-        className="self-start text-sm text-slate-400 transition hover:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+        className="min-h-11 self-start text-sm font-medium underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
       >
         ← {t.allSections}
       </button>
-      <header className="flex flex-col gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
-          {t.sectionOf(index + 1, SECTIONS.length)}
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{text.title}</h1>
-        <p className="text-slate-400">{text.summary}</p>
+      <header className={`-mx-4 flex flex-col gap-4 px-4 py-8 sm:mx-0 sm:px-8 sm:py-10 ${sectionColor(index)}`}>
+        <p className="text-sm font-medium">{t.sectionOf(index + 1, SECTIONS.length)}</p>
+        <h1 className="font-display text-5xl uppercase leading-[0.95] sm:text-7xl">{text.title}</h1>
+        <p className="max-w-xl text-lg leading-snug">{text.summary}</p>
       </header>
 
       <Schema steps={section.schema[lang]} ordered={section.ordered !== false} label={t.schemaLabel} />
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-8">
         <Part title={t.principleLabel}>{text.principle}</Part>
         {text.example.trim() !== "" && <Part title={t.exampleLabel}>{text.example}</Part>}
         {text.pitfall.trim() !== "" && <Part title={t.pitfallLabel}>{text.pitfall}</Part>}
@@ -56,30 +59,30 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
       <Figures lang={lang} t={t} figures={section.figures} updated={section.updated} />
 
       {text.practice.trim() !== "" && (
-        <div className="rounded-lg border border-indigo-400/40 bg-indigo-500/10 px-4 py-3">
-          <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-indigo-200">{t.practiceLabel}</h2>
-          <p className="whitespace-pre-line leading-relaxed text-slate-100">{text.practice}</p>
+        <div className="bg-ink px-5 py-6 text-paper sm:px-8">
+          <h2 className="mb-3 font-display text-3xl uppercase leading-none">{t.practiceLabel}</h2>
+          <p className="whitespace-pre-line text-lg leading-relaxed">{text.practice}</p>
         </div>
       )}
 
       <button
         type="button"
         onClick={() => onTest(section)}
-        className="rounded-xl bg-indigo-500 px-5 py-3 font-semibold text-white transition hover:bg-indigo-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300"
+        className="min-h-14 self-start bg-ink px-8 py-3 font-display text-2xl uppercase tracking-wide text-paper transition hover:bg-ink/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
       >
-        {t.testYourself(section.questions.length)}
+        {t.testYourself(section.questions.length)} ⟶
       </button>
 
-      <nav className="flex justify-between gap-3 text-sm">
+      <nav className="flex justify-between gap-4 border-t-2 border-ink pt-4 text-sm font-medium">
         {index > 0 ? (
-          <button type="button" onClick={() => go(SECTIONS[index - 1].id)} className="text-left text-slate-400 hover:text-slate-200">
+          <button type="button" onClick={() => go(SECTIONS[index - 1].id)} className="min-h-11 text-left underline underline-offset-4">
             ← {SECTIONS[index - 1][lang].title}
           </button>
         ) : (
           <span />
         )}
         {index < SECTIONS.length - 1 && (
-          <button type="button" onClick={() => go(SECTIONS[index + 1].id)} className="text-right text-slate-400 hover:text-slate-200">
+          <button type="button" onClick={() => go(SECTIONS[index + 1].id)} className="min-h-11 text-right underline underline-offset-4">
             {SECTIONS[index + 1][lang].title} →
           </button>
         )}
@@ -90,29 +93,28 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
 
 function SectionList({ lang, t, onOpen }: { lang: Lang; t: Strings; onOpen: (id: string) => void }) {
   return (
-    <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t.learnTitle}</h1>
-        <p className="max-w-xl text-slate-400">{t.learnIntro}</p>
+    <div className="flex flex-col gap-10">
+      <header className="flex flex-col gap-4">
+        <h1 className="font-display text-6xl uppercase leading-[0.9] tracking-tight sm:text-8xl">{t.learnTitle}</h1>
+        <p className="max-w-xl text-lg leading-snug text-ink-soft">{t.learnIntro}</p>
       </header>
-      <ol className="flex flex-col gap-3">
+      <ol className="grid sm:grid-cols-2">
         {SECTIONS.map((s, i) => (
-          <li key={s.id}>
+          <li key={s.id} className="flex">
             <button
               type="button"
               onClick={() => {
                 onOpen(s.id);
                 window.scrollTo({ top: 0 });
               }}
-              className="flex w-full gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-left transition hover:border-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+              className={`flex w-full min-h-52 flex-col justify-between gap-6 p-5 text-left transition hover:brightness-95 focus:outline-none focus-visible:z-10 focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-paper focus-visible:outline-4 focus-visible:outline-ink ${sectionColor(i)}`}
             >
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-sm font-semibold text-indigo-200">
-                {i + 1}
+              <span className="flex flex-col gap-2">
+                <span className="font-display text-5xl leading-none">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-3xl uppercase leading-none">{s[lang].title}</span>
+                <span className="text-sm leading-snug opacity-90">{s[lang].summary}</span>
               </span>
-              <span className="flex flex-col gap-1">
-                <span className="font-semibold text-slate-100">{s[lang].title}</span>
-                <span className="text-sm text-slate-400">{s[lang].summary}</span>
-              </span>
+              <span aria-hidden className="text-3xl leading-none">⟶</span>
             </button>
           </li>
         ))}
@@ -127,11 +129,11 @@ function SectionList({ lang, t, onOpen }: { lang: Lang; t: Strings; onOpen: (id:
 function Schema({ steps, ordered, label }: { steps: Step[]; ordered: boolean; label: string }) {
   if (!ordered) {
     return (
-      <figure aria-label={label} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <figure aria-label={label} className="border-2 border-ink p-4">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {steps.map((step, i) => (
             <li key={i}>
-              <StepBox step={step} marker={<span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-indigo-400" />} />
+              <StepBox step={step} marker={<span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-ink" />} />
             </li>
           ))}
         </ul>
@@ -139,20 +141,21 @@ function Schema({ steps, ordered, label }: { steps: Step[]; ordered: boolean; la
     );
   }
   return (
-    <figure aria-label={label} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+    <figure aria-label={label} className="border-2 border-ink p-4">
       <ol className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-y-3">
         {steps.map((step, i) => (
           <li key={i} className="flex flex-col items-center gap-1 sm:flex-row">
             {i > 0 && (
-              <span aria-hidden="true" className="text-lg leading-none text-indigo-300 sm:-rotate-90">
-                ↓
+              <span aria-hidden="true" className="text-2xl leading-none sm:-rotate-0">
+                <span className="sm:hidden">↓</span>
+                <span className="hidden sm:inline">⟶</span>
               </span>
             )}
             <div className="w-full sm:w-40">
               <StepBox
                 step={step}
                 marker={
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500 text-xs text-white">{i + 1}</span>
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-ink font-display text-sm text-paper">{i + 1}</span>
                 }
               />
             </div>
@@ -165,12 +168,12 @@ function Schema({ steps, ordered, label }: { steps: Step[]; ordered: boolean; la
 
 function StepBox({ step, marker }: { step: Step; marker: React.ReactNode }) {
   return (
-    <div className="flex h-full flex-col gap-1 rounded-lg border border-indigo-400/40 bg-indigo-500/10 px-3 py-2">
-      <span className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+    <div className="flex h-full flex-col gap-1 border border-ink px-3 py-2">
+      <span className="flex items-center gap-2 text-sm font-semibold">
         {marker}
         {step.label}
       </span>
-      <span className="text-xs leading-snug text-slate-400">{step.detail}</span>
+      <span className="text-xs leading-snug text-ink-soft">{step.detail}</span>
     </div>
   );
 }
@@ -178,19 +181,17 @@ function StepBox({ step, marker }: { step: Step; marker: React.ReactNode }) {
 function Figures({ lang, t, figures, updated }: { lang: Lang; t: Strings; figures: Figure[]; updated: string }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">{t.figuresLabel}</h2>
-      <ul className="flex flex-col gap-3">
+      <h2 className="font-display text-3xl uppercase leading-none">{t.figuresLabel}</h2>
+      <ul className="flex flex-col">
         {figures.map((f, i) => (
-          <li key={i} className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-3">
-            <p className="leading-relaxed text-slate-200">
-              {f.estimate && (
-                <span className="mr-2 rounded bg-amber-500/15 px-1.5 py-0.5 text-xs font-semibold text-amber-200">{t.estimateBadge}</span>
-              )}
+          <li key={i} className="border-t-2 border-ink py-4">
+            <p className="text-lg leading-relaxed">
+              {f.estimate && <span className="mr-2 bg-t-coding px-1.5 py-0.5 text-xs font-semibold">{t.estimateBadge}</span>}
               {f[lang]}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-sm text-ink-soft">
               {t.sourceLabel}{" "}
-              <a href={f.url} target="_blank" rel="noopener noreferrer" className="text-slate-400 underline hover:text-slate-200">
+              <a href={f.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
                 {f.source}
               </a>
               , {formatDate(f.date, lang)}
@@ -198,16 +199,16 @@ function Figures({ lang, t, figures, updated }: { lang: Lang; t: Strings; figure
           </li>
         ))}
       </ul>
-      <p className="text-xs text-slate-500">{t.updatedOn(formatDate(updated, lang))}</p>
+      <p className="border-t-2 border-ink pt-3 text-sm text-ink-soft">{t.updatedOn(formatDate(updated, lang))}</p>
     </section>
   );
 }
 
 function Part({ title, children }: { title: string; children: string }) {
   return (
-    <div>
-      <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">{title}</h2>
-      <p className="whitespace-pre-line leading-relaxed text-slate-300">{children}</p>
+    <div className="border-t-2 border-ink pt-3">
+      <h2 className="mb-2 font-display text-3xl uppercase leading-none">{title}</h2>
+      <p className="whitespace-pre-line text-lg leading-relaxed">{children}</p>
     </div>
   );
 }

@@ -98,12 +98,12 @@
       "schema": {
         "fr": [
           {
-            "label": "Le crawl",
-            "detail": "on aspire le web"
+            "label": "La collecte",
+            "detail": "des robots aspirent le web"
           },
           {
             "label": "Le filtrage",
-            "detail": "balises, scripts et doublons retirés des pages web, pour ne garder que les textes"
+            "detail": "menus, cookies, doublons retirés"
           },
           {
             "label": "La tokenisation",
@@ -128,12 +128,12 @@
         ],
         "en": [
           {
-            "label": "The crawl",
-            "detail": "scraping the web"
+            "label": "Collection",
+            "detail": "robots pull in the web"
           },
           {
             "label": "Filtering",
-            "detail": "tags, scripts and duplicates stripped from web pages, keeping only the text"
+            "detail": "menus, cookies, duplicates removed"
           },
           {
             "label": "Tokenization",
@@ -145,7 +145,7 @@
           },
           {
             "label": "The weights",
-            "detail": "a file of numbers, not a single word"
+            "detail": "a file of numbers, no words left"
           },
           {
             "label": "Post-training",
@@ -153,98 +153,50 @@
           },
           {
             "label": "Inference",
-            "detail": "it answers in your application"
+            "detail": "it answers in your app"
           }
         ]
       },
       "fr": {
-        "title": "Qu'est-ce qu'un LLM et comment naît-il ?",
+        "title": "Comment se crée et de quoi se compose un LLM ?",
         "summary": "Le programme qui écrit les réponses, et son parcours du web jusqu'à ton ChatGPT ou ton Claude.",
-        "principle": "Un LLM (Large Language Model) est une IA conversationnelle générative, une IA qui converse. C'est ChatGPT, Claude, Gemini, Llama… Tout commence par une énorme compression du web dans un fichier inerte, constitué exclusivement de nombres. Une opération incroyablement coûteuse, qui ne se refait que de temps à autre : le fichier de Llama 3.1, par exemple (Meta), pèse environ 810 gigaoctets et a été réalisé le 23 juillet 2024, a demandé près de 31 millions d'heures de calcul sur des GPU, soit environ 60 millions de dollars au prix de location des calculateurs. Cette compression se fait en cinq étapes.\n1. Le crawl : on aspire le web (pages, livres, code).\n2. Le filtrage : on se débarrasse du code technique contenu dans les pages web (balises HTML, scripts, bandeaux de cookies, menus, publicités…), puis des doublons et d'une partie des données personnelles, pour n'avoir plus que du texte brut.\n3. La tokenisation : le code au plus près de la machine est le binaire : des 0 et des 1. Chaque lettre est une suite de 0 et de 1. Chaque mot devient un numéro (token), comme un identifiant de 0 à environ 128 000 pour Llama 3, de Meta (« table » deviendrait par exemple 9 421). Parfois, un mot long ou rare peut être représenté par plusieurs tokens. Une phrase devient ainsi une suite de nombres. Un LLM ne voit donc jamais une lettre, seulement des nombres.\n4. Le pré-entraînement : pour les plus grands LLM, des milliers de processeurs graphiques (les puces Nvidia, par exemple) font, pendant des mois, d'innombrables petits calculs simples en parallèle, afin de déterminer statistiquement le token suivant le plus probable. À chaque erreur, les réglages sont corrigés. Cet apprentissage, issu du machine learning, définit les poids, aussi appelés paramètres, dont le nombre représente en gros la puissance du modèle : par exemple 405 milliards de paramètres pour Llama 3.1.\n5. Le post-entraînement, dont la principale technique est le fine-tuning, est un entraînement complémentaire sur des exemples choisis, réalisés par des humains, parfois des experts payés à l'heure par des sociétés spécialisées, et par des programmes de notation, qui apprennent au modèle à répondre comme un humain. Ce fine-tuning ne représente en réalité qu'une fraction du coût total de la création du LLM.\n6. Ensuite vient l'inférence : le LLM terminé fait ses calculs pour te répondre. Il te répond dans l'application, l'interface, la fenêtre sur laquelle tu tapes ton prompt, tu crées tes dossiers, tu paramètres tes préférences. Il te répond sans plus rien apprendre.",
-        "example": "Imagine un élève qui, après avoir retiré les couvertures, les tables des matières et les numéros de page, aurait lu une bibliothèque entière. Il garde des réflexes : après « Il était une », vient presque toujours « fois ». C'est pour ça qu'un LLM rédige si naturellement, mais peut aussi se tromper avec aplomb. Ensuite, des professeurs particuliers (médecins, avocats, ingénieurs) lui apprennent à mieux répondre.",
-        "pitfall": "Croire qu'il apprend pendant que tu lui parles. Ses poids sont figés à la fin de l'entraînement : ils ne bougent pas pendant la conversation, et il ignore ce qui s'est passé après ses dernières lectures. Pour qu'une information entre dans ses poids, il faut un nouvel entraînement.",
-        "practice": "Sache que chaque LLM a suivi son propre entraînement : il répond avec ses propres orientations, techniques, culturelles ou même politiques (oui, oui), et ses qualités propres.\n1. Choisis le bon modèle (opus 5.1, sonnet,...) dans ton LLM : un modèle rapide pour les petites questions du quotidien qui consomme peu de token, un LLM qui réfléchit plus longtemps pour les sujets complexes qui vaut la peine de consommer plus de token.\n2. Pour une question importante ou si tu cherches l'optimisation, utilise un comparateur : pose la même question à plusieurs LLM et compare leurs réponses.\n3. Vérifie toujours les sources juridiques citées, en particulier les sources de jurisprudence : elles sont régulièrement inventées, c'est ce qu'on appelle une hallucination.\n4. Garde ton libre arbitre : challenge les LLM dès que leur réponse te fait douter au regard de tes propres compétences.\n5. Résiste à la complaisance de certains LLM, qui ont tendance à te donner raison : demande-lui ce qui cloche dans ton idée, pour ne pas être victime de la flagornerie ou du biais de confirmation."
+        "principle": "Un LLM (Large Language Model) est une IA conversationnelle générative, une IA qui converse. C'est ChatGPT, Claude, Gemini, Llama… Tout commence par une énorme compression du web dans un fichier inerte, constitué exclusivement de nombres. Une opération incroyablement coûteuse, qui ne se refait que de temps à autre : le fichier de Llama 3.1, par exemple (Meta), pèse environ 810 gigaoctets et a été réalisé le 23 juillet 2024, a demandé près de 31 millions d'heures de calcul sur des GPU, soit environ 60 millions de dollars au prix de location des calculateurs. Les étapes :\n1. La collecte · On rassemble les textes. Des robots parcourent le web et récupèrent des pages. C'est ce qu'on appelle le crawl. Selon le modèle, les équipes y ajoutent d'autres sources, comme des livres, des articles ou du code informatique.\n2. Le filtrage · On fait le tri. Une page web contient beaucoup plus que le texte que tu lis. On retire notamment les menus, les bandeaux de cookies et les balises qui servent à afficher la page. On élimine aussi les doublons et on essaie de retirer certaines données personnelles. Le code informatique peut être conservé quand il fait partie des données que l'on veut utiliser pour l'entraînement.\n3. La tokenisation · Le texte devient une suite de nombres. Le code au plus près de la machine est le binaire : des 0 et des 1. Chaque lettre est une suite de 0 et de 1. Chaque mot devient un numéro (token), comme un identifiant de 0 à environ 128 000 pour Llama 3, de Meta (« table » deviendrait par exemple 9 421). On découpe donc les textes en petits morceaux (tokens). Un token peut être un mot entier, un morceau de mot ou un signe de ponctuation. Chaque morceau reçoit un numéro dans le vocabulaire du modèle. Une phrase devient ainsi une suite de numéros que le modèle peut traiter. Un LLM ne voit donc jamais une lettre, seulement des nombres.\n4. Le pré-entraînement · Le modèle apprend à prédire la suite. On lui présente un début de texte et on lui demande de prédire le token suivant. Pour les plus grands LLM, des milliers de processeurs graphiques (les puces Nvidia, par exemple) font, pendant des mois, d'innombrables petits calculs simples en parallèle, afin de déterminer statistiquement le token suivant le plus probable. À chaque erreur, les réglages sont corrigés. Cet apprentissage, issu du machine learning, définit les poids, aussi appelés paramètres, dont le nombre représente en gros la puissance du modèle : par exemple 405 milliards de paramètres pour Llama 3.1. On compare sa prédiction à la suite réelle du texte, puis on ajuste ses réglages pour qu'il prédise un peu mieux la prochaine fois. Répété à très grande échelle, cet exercice lui permet d'apprendre des régularités de la langue, du code et des textes sur lesquels il s'entraîne.\n5. Les poids · On enregistre les réglages appris. Ces réglages, appelés poids, sont des nombres. Les plus grands modèles en comptent des centaines de milliards. Pense à autant de curseurs ajustés pendant l'entraînement. C'est leur combinaison qui détermine comment le modèle réagit au texte qu'il reçoit.\n6. Le post-entraînement (fine tuning) · On apprend au modèle à mieux répondre. Prédire la suite d'un texte et répondre utilement à une question sont deux exercices différents. On entraîne donc le modèle sur des exemples choisis pour qu'il suive des consignes, explique une idée ou respecte un format. Des humains, parfois des spécialistes, et des programmes peuvent aider à produire des exemples ou à évaluer les réponses. Ce fine-tuning ne représente en réalité qu'une fraction du coût total de la création du LLM.\n7. L'inférence · Le modèle répond à ta demande. Tu tapes ton prompt dans l'application. Celle-ci transmet ta demande au modèle, avec le contexte dont il dispose. Le modèle produit sa réponse token après token. C'est ce calcul qui s'appelle l'inférence.",
+        "example": "Complète la phrase « Il était une… ». Tu as probablement pensé à « fois ». Le modèle apprend ce genre de régularité à force de voir des phrases. Mais après « Je l'ai vu une… », « fois » et « dernière » sont deux suites plausibles. Le contexte aide le modèle à choisir.\nC'est aussi pour cela qu'une réponse peut sembler naturelle et contenir une erreur. Si tu lui demandes de citer un jugement, le modèle peut produire une référence qui ressemble à une vraie décision de justice, jusque dans le numéro de dossier. Pour savoir si elle existe, il faut la retrouver dans une source fiable.",
+        "pitfall": "Croire que le modèle se réentraîne pendant que tu lui parles. Si tu corriges une date, il peut utiliser ta correction dans la suite de l'échange parce qu'elle figure dans la conversation. Ses poids restent les mêmes. Une application peut aussi lui fournir une information récente en lui donnant accès au web ou à un document. Là encore, il s'en sert pour répondre sans modifier ses poids.",
+        "practice": "1. Choisis le LLM selon le type de tâche (texte, code, image,...) ou le bon modèle dans ton LLM (opus 5.1, sonnet,...). Un modèle rapide suffit souvent pour reformuler un e-mail. Pour analyser un dossier complexe, un modèle qui prend plus de temps peut être utile.\n2. Compare les réponses quand l'enjeu le justifie. Chaque LLM a ses données d'entraînement et ses réglages. Pose la même question à deux LLM, puis regarde où leurs réponses divergent et sur quoi elles s'appuient. Ils peuvent aussi se tromper tous les deux.\n3. Ouvre les sources citées. Pour une décision de justice, vérifie qu'elle existe et lis le passage censé étayer la réponse. Une référence inventée est un exemple de ce qu'on appelle une hallucination.\n4. Creuse quand une réponse te paraît douteuse. Demande au modèle sur quelles hypothèses il s'appuie et ce qui pourrait changer sa conclusion.\n5. Demande-lui de chercher ce qui cloche. Essaie « Quel est le point le plus fragile de mon raisonnement ? » ou « Quelle objection sérieuse pourrait-on me faire ? »"
       },
       "en": {
-        "title": "What is an LLM, and how is it born?",
+        "title": "How is an LLM created, and what is it made of?",
         "summary": "The program that writes the answers, and its journey from the web to your ChatGPT or your Claude.",
-        "principle": "An LLM (Large Language Model) is a generative conversational AI, an AI that converses. It is ChatGPT, Claude, Gemini, Llama… It all starts with a huge compression of the web into an inert file made up exclusively of numbers. An incredibly expensive operation, redone only every so often: Meta's Llama 3.1 file, for example, weighs about 810 gigabytes, was released on July 23, 2024 and took nearly 31 million hours of computing on GPUs, about $60 million at the rental price of the machines. This compression happens in five steps.\n1. The crawl: scraping the web (pages, books, code).\n2. Filtering: we get rid of the technical code inside web pages (HTML tags, scripts, cookie banners, menus, ads…), then duplicates and part of the personal data, so that only plain text is left.\n3. Tokenization: the code closest to the machine is binary: 0s and 1s. Each letter is a string of 0s and 1s. Each word becomes a number (a token), like an ID from 0 to about 128,000 for Meta's Llama 3 (“table” might become, say, 9,421). Sometimes a long or rare word may be represented by several tokens. A sentence thus becomes a sequence of numbers. So an LLM never sees a letter, only numbers.\n4. Pre-training: for the largest LLMs, thousands of graphics processors (Nvidia chips, for example) spend months doing countless small, simple calculations in parallel, to work out statistically the most likely next token. After every mistake, the settings are corrected. This learning, which comes from machine learning, sets the weights, also called parameters, whose count roughly represents the LLM's power: for example, 405 billion parameters for Llama 3.1.\n5. Post-training, whose main technique is fine-tuning, is extra training on chosen examples, made by humans, sometimes experts paid by the hour by specialist firms, and by scoring programs, which teach the LLM to answer like a human. This fine-tuning in fact accounts for only a fraction of the total cost of creating the LLM.\n6. Then comes inference: the finished LLM does its calculations to answer you. It answers you in the application, the interface, the window where you type your prompt, create your folders and set your preferences. It answers without learning anything more.",
-        "example": "Imagine a student who, after tearing off the covers, the tables of contents and the page numbers, had read an entire library. They keep reflexes: after “Once upon a” almost always comes “time”. That's why an LLM writes so naturally, but can also be wrong with total confidence. Then private tutors (doctors, lawyers, engineers) teach it to answer better.",
-        "pitfall": "Thinking it learns while you talk to it. Its weights are frozen when training ends: they don't move during the conversation, and it knows nothing of what happened after its last reading. Getting information into its weights takes a new training run.",
-        "practice": "Know that each LLM went through its own training: it answers with its own leanings, technical, cultural or even political (yes, really), and its own strengths.\n1. Pick the right model (Opus 5.1, Sonnet...) in your LLM: a fast model for small everyday questions that uses few tokens, an LLM that thinks longer for complex subjects where it is worth using more tokens.\n2. For an important question, or if you are looking to optimize, use a comparison tool: ask several LLMs the same thing and compare their answers.\n3. Always check the legal sources it cites, especially case law: they are regularly made up, which is called a hallucination.\n4. Keep your own judgment: challenge LLMs as soon as their answer makes you doubt, in light of your own expertise.\n5. Resist the complacency of some LLMs, which tend to agree with you: ask them what is wrong with your idea, so you don't fall for flattery or confirmation bias."
+        "principle": "An LLM (Large Language Model) is a generative conversational AI, an AI that converses. It is ChatGPT, Claude, Gemini, Llama… It all starts with a huge compression of the web into an inert file made up exclusively of numbers. An incredibly expensive operation, redone only every so often: Meta's Llama 3.1 file, for example, weighs about 810 gigabytes, was released on July 23, 2024 and took nearly 31 million hours of computing on GPUs, about $60 million at the rental price of the machines. The steps:\n1. Collection · The texts are gathered. Robots crawl the web and fetch pages. This is called the crawl. Depending on the model, teams add other sources, such as books, articles or computer code.\n2. Filtering · The data is sorted. A web page contains far more than the text you read. Menus, cookie banners and the tags used to display the page are removed. Duplicates are eliminated too, and an attempt is made to remove some personal data. Computer code can be kept when it is part of the data meant for training.\n3. Tokenization · The text becomes a sequence of numbers. The code closest to the machine is binary: 0s and 1s. Each letter is a string of 0s and 1s. Each word becomes a number (token), like an ID from 0 to about 128,000 for Meta's Llama 3 (“table” would become, say, 9,421). So texts are cut into small pieces (tokens). A token can be a whole word, a piece of a word or a punctuation mark. Each piece gets a number in the model's vocabulary. A sentence thus becomes a sequence of numbers the model can process. An LLM therefore never sees a letter, only numbers.\n4. Pre-training · The model learns to predict what comes next. It is shown the start of a text and asked to predict the next token. For the largest LLMs, thousands of graphics processors (Nvidia chips, for example) perform, for months, countless small simple calculations in parallel, to determine statistically the most likely next token. With every error, the settings are corrected. This learning, which comes from machine learning, defines the weights, also called parameters, whose number roughly represents the power of the model: for example 405 billion parameters for Llama 3.1. Its prediction is compared with the real continuation of the text, then its settings are adjusted so that it predicts slightly better next time. Repeated at huge scale, this exercise lets it learn regularities in the language, the code and the texts it trains on.\n5. The weights · The learned settings are saved. These settings, called weights, are numbers. The largest models have hundreds of billions of them. Think of that many knobs adjusted during training. Their combination determines how the model reacts to the text it receives.\n6. Post-training (fine tuning) · The model is taught to answer better. Predicting the continuation of a text and answering a question usefully are two different exercises. So the model is trained on chosen examples so that it follows instructions, explains an idea or respects a format. Humans, sometimes specialists, and programs can help produce examples or evaluate answers. This fine-tuning actually represents only a fraction of the total cost of creating the LLM.\n7. Inference · The model answers your request. You type your prompt in the application. It passes your request to the model, with the context it has. The model produces its answer token after token. This calculation is called inference.",
+        "example": "Complete the sentence “Once upon a…”. You probably thought of “time”. The model learns this kind of regularity from seeing sentences. But after “I saw him one…”, “time” and “day” are two plausible continuations. Context helps the model choose.\nThis is also why an answer can seem natural and contain an error. If you ask it to cite a court ruling, the model can produce a reference that looks like a real decision, down to the case number. To know whether it exists, you have to find it in a reliable source.",
+        "pitfall": "Thinking the model retrains itself while you talk to it. If you correct a date, it can use your correction in the rest of the exchange because it is in the conversation. Its weights stay the same. An application can also give it recent information by giving it access to the web or to a document. Again, it uses it to answer without changing its weights.",
+        "practice": "1. Choose the LLM according to the type of task (text, code, image,...) or the right model within your LLM (opus 5.1, sonnet,...). A fast model is often enough to reword an email. To analyze a complex case file, a model that takes more time can be useful.\n2. Compare answers when the stakes justify it. Each LLM has its own training data and settings. Ask the same question to two LLMs, then look at where their answers differ and what they rely on. They can also both be wrong.\n3. Open the cited sources. For a court ruling, check that it exists and read the passage supposed to support the answer. An invented reference is an example of what is called a hallucination.\n4. Dig in when an answer looks doubtful. Ask the model what assumptions it relies on and what could change its conclusion.\n5. Ask it to look for what is wrong. Try “What is the weakest point in my reasoning?” or “What serious objection could be raised against me?”"
       },
       "figures": [
         {
-          "fr": "Plus de 15 000 milliards de tokens : ce qu'a lu Llama 3, de Meta, pendant son entraînement.",
-          "en": "Over 15 trillion tokens: what Meta's Llama 3 read during training.",
+          "fr": "Plus de 15 000 milliards de tokens ont servi à entraîner Llama 3. Son vocabulaire compte environ 128 000 tokens distincts. Le premier chiffre mesure la quantité de texte traitée. Le second indique combien de morceaux différents le modèle peut reconnaître.",
+          "en": "More than 15 trillion tokens were used to train Llama 3. Its vocabulary has about 128,000 distinct tokens. The first number measures how much text was processed. The second shows how many different pieces the model can recognize.",
           "source": "Meta",
           "url": "https://ai.meta.com/blog/meta-llama-3/",
           "date": "2024-04-18",
           "estimate": false
         },
         {
-          "fr": "Environ 128 000 tokens différents : le vocabulaire de Llama 3, de Meta. Chacun y a son numéro.",
-          "en": "About 128,000 different tokens: the vocabulary of Meta's Llama 3. Each one has its own number.",
-          "source": "Meta",
-          "url": "https://ai.meta.com/blog/meta-llama-3/",
-          "date": "2024-04-18",
-          "estimate": false
-        },
-        {
-          "fr": "Environ 810 gigaoctets : le fichier des poids de Llama 3.1 405B, écrit sur 16 bits par poids.",
-          "en": "About 810 gigabytes: the weights file of Llama 3.1 405B, written at 16 bits per weight.",
+          "fr": "405 milliards de paramètres pour la plus grande version de Llama 3.1. À 16 bits par paramètre, ses poids occupent environ 810 Go.",
+          "en": "405 billion parameters for the largest version of Llama 3.1. At 16 bits per parameter, its weights take up about 810 GB.",
           "source": "Hugging Face",
           "url": "https://huggingface.co/blog/llama31",
           "date": "2024-07-23",
           "estimate": false
         },
         {
-          "fr": "30,84 millions d'heures de GPU H100 pour entraîner Llama 3.1 405B ; au prix de location d'environ 2 dollars l'heure retenu par Epoch AI, cela fait environ 60 millions de dollars de calcul (notre calcul), hors achat des machines et recherche.",
-          "en": "30.84 million H100 GPU hours to train Llama 3.1 405B; at the rental price of about $2 an hour used by Epoch AI, that is about $60 million of computing (our calculation), excluding the purchase of the machines and research.",
-          "source": "Meta (fiche technique de Llama 3.1, reprise par NVIDIA)",
+          "fr": "30,84 millions d'heures de GPU pour entraîner cette version, réparties sur plus de 16 000 puces Nvidia H100. Une heure de calcul sur 1 000 puces compte pour 1 000 heures de GPU. À 2 dollars l'heure, le calcul donne environ 62 millions de dollars. C'est une estimation du coût de calcul à ce tarif.",
+          "en": "30.84 million GPU hours to train this version, spread over more than 16,000 Nvidia H100 chips. One hour of computing on 1,000 chips counts as 1,000 GPU hours. At $2 an hour, the computing comes to about $62 million. This is an estimate of the computing cost at that rate.",
+          "source": "Fiche technique reprise par NVIDIA · Meta",
           "url": "https://docs.api.nvidia.com/nim/reference/meta-llama-3_1-405b",
           "date": "2024-07-23",
           "estimate": true
-        },
-        {
-          "fr": "Plus de 16 000 processeurs graphiques H100 de Nvidia pour entraîner Llama 3.1.",
-          "en": "More than 16,000 Nvidia H100 graphics processors to train Llama 3.1.",
-          "source": "Meta",
-          "url": "https://ai.meta.com/blog/meta-llama-3-1/",
-          "date": "2024-07-23",
-          "estimate": false
-        },
-        {
-          "fr": "Environ 490 millions de dollars pour entraîner Grok 4 (xAI, 2025).",
-          "en": "About $490 million to train Grok 4 (xAI, 2025).",
-          "source": "Epoch AI",
-          "url": "https://epoch.ai/data-insights/grok-4-training-resources",
-          "date": "2025-09-12",
-          "estimate": true
-        },
-        {
-          "fr": "Multiplié par 3,5 chaque année depuis 2020 : le coût de calcul des entraînements de pointe, soit un doublement tous les 7 mois environ.",
-          "en": "3.5 times higher every year since 2020: the computing cost of frontier training runs, which means doubling about every 7 months.",
-          "source": "Epoch AI",
-          "url": "https://epoch.ai/trends",
-          "date": "2026-11-05",
-          "estimate": false
-        },
-        {
-          "fr": "Jusqu'à 400 dollars de l'heure proposés pour certaines missions d'avocats spécialisés qui règlent des LLM en 2026 ; 170 dollars pour des physiciens.",
-          "en": "Up to $400 an hour offered on some assignments for specialist lawyers tuning LLMs in 2026; $170 for physicists.",
-          "source": "Bloomberg via PYMNTS",
-          "url": "https://www.pymnts.com/news/artificial-intelligence/2026/ai-labs-pay-lawyers-400-an-hour-to-train-models/",
-          "date": "2026-10-20",
-          "estimate": false
-        },
-        {
-          "fr": "50 systèmes d'IA notables sortis par des entreprises américaines en 2025, contre 40 en 2024 ; 30 sortis par des entreprises chinoises en 2025, contre 15 en 2024.",
-          "en": "50 notable AI systems released by US companies in 2025, up from 40 in 2024; 30 released by Chinese companies in 2025, up from 15 in 2024.",
-          "source": "Stanford HAI via The Next Web",
-          "url": "https://thenextweb.com/news/stanford-ai-index-2026-china-us-performance-gap",
-          "date": "2026-04-19",
-          "estimate": false
         }
       ]
     },

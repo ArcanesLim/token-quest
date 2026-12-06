@@ -11,7 +11,8 @@ const interdits = Object.fromEntries(
 );
 const exceptions = Object.fromEntries(LANGS.map((lang) => [lang, new RegExp(lexique.exceptions[lang].join("|"), "gi")]));
 
-export function ecartsLexique(texte, lang) {
+export function ecartsLexique(texte, lang, section) {
+  const tolerees = lexique.tolerances?.[section]?.[lang] ?? [];
   const t = String(texte).replace(/\([^)]*\)/g, " ").replace(exceptions[lang], " ");
-  return interdits[lang].filter((f) => f.re.test(t)).map((f) => `« ${t.match(f.re)[0]} » → ${f.utiliser}`);
+  return interdits[lang].filter((f) => !tolerees.includes(f.re.source) && f.re.test(t)).map((f) => `« ${t.match(f.re)[0]} » → ${f.utiliser}`);
 }

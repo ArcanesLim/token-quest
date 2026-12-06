@@ -22,7 +22,7 @@ const questionIds = new Set(read("../data/questions.json").questions.map((q) => 
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
 
 function checkText(where, lang, text) {
-  for (const ecart of ecartsLexique(text, lang)) errors.push(`${where} (${lang}) : lexique, ${ecart}.`);
+  for (const ecart of ecartsLexique(text, lang, where.split(" ")[0])) errors.push(`${where} (${lang}) : lexique, ${ecart}.`);
   if (lang === "fr" && / [:;?!%»]|« /.test(text)) {
     warnings.push(`${where} (fr) : espace ordinaire avant une ponctuation : « ${text.slice(0, 50)}… »`);
   }

@@ -22,6 +22,7 @@ import {
   recordGame,
   subscribeProgress,
 } from "@/lib/progress";
+import About from "@/components/About";
 import Guide from "@/components/Guide";
 import Home from "@/components/Home";
 import LanguageToggle from "@/components/LanguageToggle";
@@ -29,7 +30,7 @@ import Play from "@/components/Play";
 import Results from "@/components/Results";
 
 type Screen =
-  | { name: "home" | "learn" }
+  | { name: "home" | "learn" | "about" }
   | { name: "play"; mode: Mode; deck: Card[]; run: number }
   | { name: "results"; mode: Mode; log: AnswerLog[]; bestStreak: number; newBest: boolean };
 
@@ -77,39 +78,40 @@ export default function TokenQuest() {
   }
 
   const contextLabel =
-    screen.name === "learn" ? (guideOpen ? `Comprendre / ${guideOpen}` : "Comprendre") : screen.name === "results" ? "Résultats" : "Accueil";
+    screen.name === "learn" ? (guideOpen ? `Comprendre / ${guideOpen}` : "Comprendre") : screen.name === "results" ? "Résultats" : screen.name === "about" ? "À propos" : "Accueil";
 
-  const tab = screen.name === "learn" || ("mode" in screen && screen.mode === "guide") ? "learn" : "play";
+  const tab = screen.name === "about" ? "about" : screen.name === "learn" || ("mode" in screen && screen.mode === "guide") ? "learn" : "play";
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-4 sm:px-6 sm:py-8">
       {/* React place ce titre dans le <head> et le met à jour à chaque changement de langue. */}
       <title>{t.title}</title>
-      <div className="mb-6 flex items-center justify-between gap-3">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         {screen.name === "play" ? (
           <span />
         ) : (
           <nav aria-label={t.tabsLabel} className="inline-flex border-2 border-ink text-sm">
-            {(["play", "learn"] as const).map((id) => (
+            {(["play", "learn", "about"] as const).map((id) => (
               <button
                 key={id}
                 type="button"
                 aria-current={tab === id ? "page" : undefined}
                 onClick={() => {
-                  setScreen({ name: id === "play" ? "home" : "learn" });
+                  setScreen({ name: id === "play" ? "home" : id });
                   window.scrollTo({ top: 0 });
                 }}
-                className={`min-h-11 px-5 py-1.5 font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
+                className={`min-h-11 px-3 py-1.5 font-semibold sm:px-5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink ${
                   tab === id ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-ink/10"
                 }`}
               >
-                {id === "play" ? t.tabPlay : t.tabLearn}
+                {id === "play" ? t.tabPlay : id === "learn" ? t.tabLearn : t.tabAbout}
               </button>
             ))}
           </nav>
         )}
         <LanguageToggle lang={lang} label={t.languageLabel} />
       </div>
+      {screen.name === "about" && <About t={t} />}
       {screen.name === "learn" && (
         <Guide lang={lang} t={t} openId={guideOpen} onOpen={setGuideOpen} onTest={(section) => start("guide", section)} />
       )}

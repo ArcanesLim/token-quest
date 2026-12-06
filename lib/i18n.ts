@@ -66,6 +66,14 @@ export type Strings = {
   tabsLabel: string;
   tabPlay: string;
   tabLearn: string;
+  tabAbout: string;
+  about: {
+    title: string;
+    subtitle: string;
+    paragraphs: string[];
+    donate: string;
+    donateNote: string;
+  };
   learnTitle: string;
   allSections: string;
   sectionOf: (n: number, total: number) => string;
@@ -153,6 +161,19 @@ const en: Strings = {
   tabsLabel: "Sections of the game",
   tabPlay: "Play",
   tabLearn: "Learn",
+  tabAbout: "About",
+  about: {
+    title: "It's free.",
+    subtitle: "Well, free. Almost.",
+    paragraphs: [
+      "Token Quest costs nothing: no ads, no account, no tracking. I built it to learn AI without getting bored, and for the pleasure of seeing whether it would work.",
+      "It is also, let's be honest, a little personal promotion. If you think \"this guy seems to know what he's talking about\", mission accomplished. If you think \"this guy made a red button called Bullshit Button\", also mission accomplished.",
+      "Did you like it? You can make a donation to KickCancer, which funds research into childhood cancers. 5 euros is plenty. I'm not passing the hat.",
+      "Except that, according to Robert Cialdini (Influence), when someone gives you something for free, you feel shamelessly indebted. So, by the sheer force of psychology, you should give 15.",
+    ],
+    donate: "Give to KickCancer",
+    donateNote: "You pick the amount: 5 euros, 15 euros, or whatever your conscience whispers.",
+  },
   learnTitle: "Understand AI",
   allSections: "All sections",
   sectionOf: (n, total) => `Section ${n} of ${total}`,
@@ -240,6 +261,19 @@ const fr: Strings = {
   tabsLabel: "Rubriques du jeu",
   tabPlay: "Jouer",
   tabLearn: "Comprendre",
+  tabAbout: "À propos",
+  about: {
+    title: "C'est gratuit.",
+    subtitle: "Enfin, gratuit. Presque.",
+    paragraphs: [
+      "Token Quest ne coûte rien : pas de pub, pas de compte, pas de suivi. Je l'ai fait pour apprendre l'IA sans m'ennuyer, et pour le plaisir de voir si ça marchait.",
+      "C'est aussi, avouons-le, une petite promo personnelle. Si tu te dis « ce type a l'air de savoir de quoi il parle », la mission est remplie. Si tu te dis « ce type a pondu un bouton rouge qui s'appelle Bullshit Button », elle l'est aussi.",
+      "Tu as aimé ? Tu peux faire un don à KickCancer, qui finance la recherche contre les cancers de l'enfant. 5 € suffisent. Je ne fais pas la manche.",
+      "Sauf que, d'après Robert Cialdini (Influence), quand on te donne quelque chose gratuitement, tu te sens éhontément redevable. Donc, par la seule force de la psychologie, tu devrais en donner 15.",
+    ],
+    donate: "Donner à KickCancer",
+    donateNote: "Tu choisis le montant : 5 €, 15 €, ou ce que ta conscience te souffle.",
+  },
   learnTitle: "Comprendre l'IA",
   allSections: "Toutes les sections",
   sectionOf: (n, total) => `Section ${n} sur ${total}`,

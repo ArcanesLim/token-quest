@@ -82,7 +82,7 @@ export type Strings = {
 
 const en: Strings = {
   title: "Token Quest — learn how AI really works",
-  tagline: "Sharpen your understanding of AI, code and AI workflows — one precise question at a time.",
+  tagline: "Everything you never wanted to know about AI, but will be asked about.",
   languageLabel: "Language",
   moreInfo: "More info",
   progressLabel: "Your progress",
@@ -170,7 +170,7 @@ const en: Strings = {
 
 const fr: Strings = {
   title: "Token Quest — comprendre vraiment l'IA",
-  tagline: "Affûte ta compréhension de l'IA, du code et des workflows IA, une question précise à la fois.",
+  tagline: "Tout ce que tu n'as jamais voulu savoir sur l'IA, mais qu'on va te demander.",
   languageLabel: "Langue",
   moreInfo: "Plus d'infos",
   progressLabel: "Ta progression",

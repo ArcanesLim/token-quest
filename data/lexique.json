@@ -326,7 +326,8 @@
       "puissance du modèle",
       "apprennent au modèle",
       "le bon modèle",
-      "un modèle rapide"
+      "un modèle rapide",
+      "d'un modèle à l'autre"
     ],
     "en": [
       "embedding models?",
@@ -334,7 +335,8 @@
       "model parallelism",
       "Model Context Protocol",
       "the right model",
-      "a fast model"
+      "a fast model",
+      "one model to another"
     ]
   }
 }

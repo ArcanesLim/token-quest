@@ -55,10 +55,12 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
 
       <Figures lang={lang} t={t} figures={section.figures} updated={section.updated} />
 
-      <div className="rounded-lg border border-indigo-400/40 bg-indigo-500/10 px-4 py-3">
-        <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-indigo-200">{t.practiceLabel}</h2>
-        <p className="whitespace-pre-line leading-relaxed text-slate-100">{text.practice}</p>
-      </div>
+      {text.practice.trim() !== "" && (
+        <div className="rounded-lg border border-indigo-400/40 bg-indigo-500/10 px-4 py-3">
+          <h2 className="mb-1 text-xs font-semibold uppercase tracking-wider text-indigo-200">{t.practiceLabel}</h2>
+          <p className="whitespace-pre-line leading-relaxed text-slate-100">{text.practice}</p>
+        </div>
+      )}
 
       <button
         type="button"

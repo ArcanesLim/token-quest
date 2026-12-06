@@ -7,6 +7,7 @@ import type { AnswerLog, Mode } from "@/lib/game";
 import type { Strings } from "@/lib/i18n";
 import type { Lang } from "@/lib/lang";
 import { recordAnswer } from "@/lib/progress";
+import BullshitButton from "@/components/BullshitButton";
 import Explanation from "@/components/Explanation";
 import { themeStyle } from "@/lib/themeStyle";
 
@@ -187,6 +188,7 @@ export default function Play({ lang, t, deck, mode, onQuit, onFinish }: Props) {
           </div>
         )}
       </div>
+      <BullshitButton lang={lang} context={`Question ${card.q.id}`} />
     </div>
   );
 }

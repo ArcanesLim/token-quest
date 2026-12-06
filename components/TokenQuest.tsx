@@ -1,5 +1,6 @@
 "use client";
 
+import BullshitButton from "@/components/BullshitButton";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { QUESTIONS } from "@/lib/content";
 import type { Section } from "@/lib/guide";
@@ -75,6 +76,9 @@ export default function TokenQuest() {
     window.scrollTo({ top: 0 });
   }
 
+  const contextLabel =
+    screen.name === "learn" ? (guideOpen ? `Comprendre / ${guideOpen}` : "Comprendre") : screen.name === "results" ? "Résultats" : "Accueil";
+
   const tab = screen.name === "learn" || ("mode" in screen && screen.mode === "guide") ? "learn" : "play";
 
   return (
@@ -148,6 +152,7 @@ export default function TokenQuest() {
           onHome={() => setScreen({ name: screen.mode === "guide" ? "learn" : "home" })}
         />
       )}
+      {screen.name !== "play" && <BullshitButton lang={lang} context={contextLabel} />}
     </main>
   );
 }

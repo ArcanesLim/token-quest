@@ -148,9 +148,8 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
         )}
       </section>
 
-      <footer className="mt-auto flex flex-col gap-2 border-t-2 border-ink pt-4 text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between">
-        <span>{t.footer(QUESTIONS.length)}</span>
-        {answered > 0 && (
+      {answered > 0 && (
+        <footer className="mt-auto flex items-center justify-end border-t-2 border-ink pt-4 text-xs text-ink-soft">
           <button
             type="button"
             onClick={() => {
@@ -162,12 +161,12 @@ export default function Home({ lang, t, progress, selection, onSelect, onStart, 
               }
             }}
             onBlur={() => setConfirmReset(false)}
-            className="min-h-11 self-start px-1 text-ink-soft underline underline-offset-2 hover:text-ink focus:outline-none focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-ink sm:self-auto"
+            className="min-h-11 px-1 text-ink-soft underline underline-offset-2 hover:text-ink focus:outline-none focus-visible:text-ink focus-visible:ring-2 focus-visible:ring-ink"
           >
             {confirmReset ? t.resetConfirm : t.reset}
           </button>
-        )}
-      </footer>
+        </footer>
+      )}
     </div>
   );
 }

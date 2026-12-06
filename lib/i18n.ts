@@ -32,7 +32,6 @@ export type Strings = {
   reviewMistakes: (n: number) => string;
   reviewHintLabel: string;
   reviewHint: string;
-  footer: (n: number) => string;
   reset: string;
   resetConfirm: string;
   quit: string;
@@ -120,8 +119,6 @@ const en: Strings = {
   reviewHintLabel: "About review",
   reviewHint:
     "Replays the questions you got wrong last time, across all themes and levels, until you get them right.",
-  footer: (n) =>
-    `${n} questions · Keys 1–4 to answer, Enter for next · Progress is saved in this browser only.`,
   reset: "Reset progress",
   resetConfirm: "Click again to erase all progress",
   quit: "← Quit",
@@ -220,8 +217,6 @@ const fr: Strings = {
   reviewHintLabel: "À propos de la révision",
   reviewHint:
     "Rejoue les questions ratées à la dernière tentative, tous thèmes et niveaux confondus, jusqu'à ce que tu les réussisses.",
-  footer: (n) =>
-    `${n} questions · Touches 1 à 4 pour répondre, Entrée pour continuer · Progression enregistrée dans ce navigateur uniquement.`,
   reset: "Effacer la progression",
   resetConfirm: "Clique encore pour tout effacer",
   quit: "← Quitter",

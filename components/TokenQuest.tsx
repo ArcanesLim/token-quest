@@ -153,6 +153,7 @@ export default function TokenQuest() {
         />
       )}
       {screen.name !== "play" && <BullshitButton lang={lang} context={contextLabel} />}
+      <p className="mt-6 text-center text-xs text-ink-soft">Copyright © 2026 Cédric Roos</p>
     </main>
   );
 }

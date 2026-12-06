@@ -49,7 +49,7 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
 
       <div className="flex flex-col gap-4">
         <Part title={t.principleLabel}>{text.principle}</Part>
-        <Part title={t.exampleLabel}>{text.example}</Part>
+        {text.example.trim() !== "" && <Part title={t.exampleLabel}>{text.example}</Part>}
         {text.pitfall.trim() !== "" && <Part title={t.pitfallLabel}>{text.pitfall}</Part>}
       </div>
 

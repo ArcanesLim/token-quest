@@ -49,9 +49,9 @@ Ajouter un objet dans la liste `questions` de `data/questions.json`, avec ses de
 | `correct` | La bonne réponse |
 | `distractors` | Exactement 3 mauvaises réponses, plausibles et de longueur comparable |
 | `principle` | « Le principe » : ce qui se passe et pourquoi la bonne réponse est juste, en langage simple, chaque terme technique expliqué là où il apparaît (60 à 110 mots) |
-| `example` | « Exemple » : une situation générique d'entreprise avec des chiffres ou des phrases réelles ; retours à la ligne permis (50 à 100 mots) |
+| `example` | « Exemple » : une situation générique d'entreprise avec des chiffres ou des phrases réelles ; retours à la ligne permis (50 à 100 mots) ; `""` pour ne pas l'afficher |
 | `pitfall` | « Le piège » : l'erreur classique, en une ou deux phrases ; `""` s'il n'y en a pas |
-| `practice` | « Dans ta pratique » : 1 à 3 actions applicables, mises en évidence et reprises dans l'écran de résultats (30 à 70 mots) |
+| `practice` | « Dans ta pratique » : 1 à 3 actions applicables, mises en évidence (30 à 70 mots) ; `""` pour ne pas l'afficher |
 
 Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonne réponse ne doit pas être systématiquement la plus longue (le build bloque au-delà de 40 % des questions, dans chaque langue). Vocabulaire : lexique unique `data/lexique.json`, dans les deux langues. Le jargon technique garde sa forme (LLM, token, prompt, repository, merge, staging…), jamais traduit ni remplacé par un synonyme ; il est expliqué une fois entre parenthèses à sa première mention dans une carte de niveau Bases. Un synonyme interdit (« le modèle », « jeton », « dépôt »…) bloque le build ; le contenu entre parenthèses et les exceptions du lexique ne sont pas contrôlés. En français : tutoiement, espace insécable avant « : ; ? ! % » (le contrôle avertit sinon). Un nouveau thème s'ajoute dans la liste `themes` (`id`, puis `en` et `fr` avec `label` et `description`), sans toucher au code.
 

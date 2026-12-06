@@ -48,9 +48,9 @@ for (const [i, s] of (guide.sections ?? []).entries()) {
       continue;
     }
     for (const field of TEXTS) {
-      const facultatif = field === "pitfall" || field === "practice";
+      const facultatif = ["pitfall", "practice", "example"].includes(field);
       if (facultatif ? typeof t[field] !== "string" : !isText(t[field])) {
-        errors.push(`${where} (${lang}) : champ « ${field} » manquant${facultatif ? ` (mettre "" s'il n'y a pas de ${field === "pitfall" ? "piège" : "pratique"})` : " ou vide"}.`);
+        errors.push(`${where} (${lang}) : champ « ${field} » manquant${facultatif ? ` (mettre "" s'il n'y a pas de ${{ pitfall: "piège", practice: "pratique", example: "exemple" }[field]})` : " ou vide"}.`);
       } else checkText(`${where} ${field}`, lang, t[field]);
     }
     const steps = s.schema?.[lang];

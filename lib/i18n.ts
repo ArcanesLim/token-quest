@@ -160,7 +160,7 @@ const en: Strings = {
   tabAbout: "About",
   about: {
     title: "It's free.",
-    subtitle: "Well, free. Almost.",
+    subtitle: "Well, free... Almost.",
     paragraphs: [
       "Token Quest costs nothing: no ads, no account, no tracking. I built it to learn AI without getting bored, and for the pleasure of seeing whether it would work.",
       "It is also, let's be honest, a little personal promotion. If you think \"this guy seems to know what he's talking about\", mission accomplished. If you think \"this guy made a red button called Bullshit Button\", also mission accomplished.",
@@ -257,7 +257,7 @@ const fr: Strings = {
   tabAbout: "À propos",
   about: {
     title: "C'est gratuit.",
-    subtitle: "Enfin, gratuit. Presque.",
+    subtitle: "Enfin, gratuit... Presque.",
     paragraphs: [
       "Token Quest ne coûte rien : pas de pub, pas de compte, pas de suivi. Je l'ai fait pour apprendre l'IA sans m'ennuyer, et pour le plaisir de voir si ça marchait.",
       "C'est aussi, avouons-le, une petite promo personnelle. Si tu te dis « ce type a l'air de savoir de quoi il parle », la mission est remplie. Si tu te dis « ce type a pondu un bouton rouge qui s'appelle Bullshit Button », elle l'est aussi.",

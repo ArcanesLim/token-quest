@@ -738,14 +738,6 @@
       },
       "figures": [
         {
-          "fr": "83 459 serveurs MCP au registre officiel, selon notre comptage du 5 décembre 2026 ; n'importe qui peut s'y inscrire, sans contrôle de qualité.",
-          "en": "83,459 MCP servers in the official registry, by our count on 5 December 2026; anyone can list one, with no quality check.",
-          "source": "MCP Registry",
-          "url": "https://registry.modelcontextprotocol.io/v0/servers?version=latest",
-          "date": "2026-12-05",
-          "estimate": false
-        },
-        {
           "fr": "Plus de 70 plateformes d'agents ont intégré les skills au format Agent Skills, lancé par Anthropic en octobre 2025, dont ChatGPT, Cursor, GitHub Copilot et VS Code.",
           "en": "Over 70 agent platforms have adopted skills in the Agent Skills format, launched by Anthropic in October 2025, including ChatGPT, Cursor, GitHub Copilot and VS Code.",
           "source": "Anthropic",

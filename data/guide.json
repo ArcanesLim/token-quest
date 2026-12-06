@@ -685,7 +685,7 @@
           },
           {
             "label": "Agent",
-            "detail": "agit, lit le résultat, recommence"
+            "detail": "agit, lit le résultat, arbitre"
           }
         ],
         "en": [
@@ -707,7 +707,7 @@
           },
           {
             "label": "Agent",
-            "detail": "acts, reads the result, repeats"
+            "detail": "acts, reads the result, decides"
           }
         ]
       },

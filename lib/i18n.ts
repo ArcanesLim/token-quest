@@ -164,7 +164,7 @@ const en: Strings = {
     paragraphs: [
       "Token Quest costs nothing: no ads, no account, no tracking. It runs on my stack and costs me nothing either. I designed it entirely on a rainy Sunday, literally, it may lower the tension level of those left behind by AI (rest assured, we all are at some level, given how fast things are moving).",
       "It is also, let's be honest, a little personal promotion. If you think \"it's fun, interesting and on top of that, the guy seems to know what he's talking about\", mission accomplished. If you think \"this guy made a red button called Bullshit Button\", also mission accomplished.",
-      "Do you now think you can show off at your next walking dinner? Then you can make a donation to KickCancer, which funds research into cancers in children. 5 euros is plenty. I'm not passing the hat.",
+      "Do you now think you can show off at your next walking dinner? You'll stop thinking that \"token\" is a movie with Liam Neeson. Then you can make a donation to KickCancer, which funds research into cancers in children. 5 euros is plenty. I'm not passing the hat.",
       "Except that, according to Robert Cialdini (Influence), when someone gives you something for free, you feel shamelessly indebted. So, by the sheer force of psychology, you should give 15.",
     ],
     donate: "Give to KickCancer",
@@ -261,7 +261,7 @@ const fr: Strings = {
     paragraphs: [
       "Token Quest ne coûte rien : pas de pub, pas de compte, pas de suivi. Il tourne sur ma stack et ne me coûte rien non plus. Je l'ai conçu intégralement un dimanche de pluie, au sens propre, il va peut-être faire baisser le niveau de tension des largués de l'IA (je vous rassure, on l'est tous à un certain niveau, au train où évoluent les choses).",
       "C'est aussi, avouons-le, une petite promo personnelle. Si tu te dis « c'est ludique, intéressant et en plus, le type a l'air de savoir de quoi il parle », la mission est remplie. Si tu te dis « ce type a pondu un bouton rouge qui s'appelle Bullshit Button », elle l'est aussi.",
-      "Tu penses maintenant pouvoir frimer à ton prochain walking dinner ? Alors, tu peux faire un don à KickCancer, qui finance la recherche contre les cancers chez les enfants. 5 € suffisent. Je ne fais pas la manche.",
+      "Tu penses maintenant pouvoir frimer à ton prochain walking dinner ? Tu cesseras de croire que « token » est un film avec Liam Neeson. Alors, tu peux faire un don à KickCancer, qui finance la recherche contre les cancers chez les enfants. 5 € suffisent. Je ne fais pas la manche.",
       "Sauf que, d'après Robert Cialdini (Influence), quand on te donne quelque chose gratuitement, tu te sens éhontément redevable. Donc, par la seule force de la psychologie, tu devrais en donner 15.",
     ],
     donate: "Donner à KickCancer",

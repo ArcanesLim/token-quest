@@ -175,28 +175,76 @@
       },
       "figures": [
         {
-          "fr": "Plus de 15 000 milliards de tokens ont servi à entraîner Llama 3. Son vocabulaire compte environ 128 000 tokens distincts. Le premier chiffre mesure la quantité de texte traitée. Le second indique combien de morceaux différents le modèle peut reconnaître.",
-          "en": "More than 15 trillion tokens were used to train Llama 3. Its vocabulary has about 128,000 distinct tokens. The first number measures how much text was processed. The second shows how many different pieces the model can recognize.",
+          "fr": "Plus de 15 000 milliards de tokens : ce qu'a lu Llama 3, de Meta, pendant son entraînement.",
+          "en": "Over 15 trillion tokens: what Meta's Llama 3 read during training.",
           "source": "Meta",
           "url": "https://ai.meta.com/blog/meta-llama-3/",
           "date": "2024-04-18",
           "estimate": false
         },
         {
-          "fr": "405 milliards de paramètres pour la plus grande version de Llama 3.1. À 16 bits par paramètre, ses poids occupent environ 810 Go.",
-          "en": "405 billion parameters for the largest version of Llama 3.1. At 16 bits per parameter, its weights take up about 810 GB.",
+          "fr": "Environ 128 000 tokens différents : le vocabulaire de Llama 3, de Meta. Chacun y a son numéro.",
+          "en": "About 128,000 different tokens: the vocabulary of Meta's Llama 3. Each one has its own number.",
+          "source": "Meta",
+          "url": "https://ai.meta.com/blog/meta-llama-3/",
+          "date": "2024-04-18",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 810 gigaoctets : le fichier des poids de Llama 3.1 405B, écrit sur 16 bits par poids.",
+          "en": "About 810 gigabytes: the weights file of Llama 3.1 405B, written at 16 bits per weight.",
           "source": "Hugging Face",
           "url": "https://huggingface.co/blog/llama31",
           "date": "2024-07-23",
           "estimate": false
         },
         {
-          "fr": "30,84 millions d'heures de GPU pour entraîner cette version, réparties sur plus de 16 000 puces Nvidia H100. Une heure de calcul sur 1 000 puces compte pour 1 000 heures de GPU. À 2 dollars l'heure, le calcul donne environ 62 millions de dollars. C'est une estimation du coût de calcul à ce tarif.",
-          "en": "30.84 million GPU hours to train this version, spread over more than 16,000 Nvidia H100 chips. One hour of computing on 1,000 chips counts as 1,000 GPU hours. At $2 an hour, the computing comes to about $62 million. This is an estimate of the computing cost at that rate.",
-          "source": "Fiche technique reprise par NVIDIA · Meta",
+          "fr": "30,84 millions d'heures de GPU H100 pour entraîner Llama 3.1 405B ; au prix de location d'environ 2 dollars l'heure retenu par Epoch AI, cela fait environ 60 millions de dollars de calcul (notre calcul), hors achat des machines et recherche.",
+          "en": "30.84 million H100 GPU hours to train Llama 3.1 405B; at the rental price of about $2 an hour used by Epoch AI, that is about $60 million of computing (our calculation), excluding the purchase of the machines and research.",
+          "source": "Meta (fiche technique de Llama 3.1, reprise par NVIDIA)",
           "url": "https://docs.api.nvidia.com/nim/reference/meta-llama-3_1-405b",
           "date": "2024-07-23",
           "estimate": true
+        },
+        {
+          "fr": "Plus de 16 000 processeurs graphiques H100 de Nvidia pour entraîner Llama 3.1.",
+          "en": "More than 16,000 Nvidia H100 graphics processors to train Llama 3.1.",
+          "source": "Meta",
+          "url": "https://ai.meta.com/blog/meta-llama-3-1/",
+          "date": "2024-07-23",
+          "estimate": false
+        },
+        {
+          "fr": "Environ 490 millions de dollars pour entraîner Grok 4 (xAI, 2025).",
+          "en": "About $490 million to train Grok 4 (xAI, 2025).",
+          "source": "Epoch AI",
+          "url": "https://epoch.ai/data-insights/grok-4-training-resources",
+          "date": "2025-09-12",
+          "estimate": true
+        },
+        {
+          "fr": "Multiplié par 3,5 chaque année depuis 2020 : le coût de calcul des entraînements de pointe, soit un doublement tous les 7 mois environ.",
+          "en": "3.5 times higher every year since 2020: the computing cost of frontier training runs, which means doubling about every 7 months.",
+          "source": "Epoch AI",
+          "url": "https://epoch.ai/trends",
+          "date": "2026-11-05",
+          "estimate": false
+        },
+        {
+          "fr": "Jusqu'à 400 dollars de l'heure proposés pour certaines missions d'avocats spécialisés qui règlent des LLM en 2026 ; 170 dollars pour des physiciens.",
+          "en": "Up to $400 an hour offered on some assignments for specialist lawyers tuning LLMs in 2026; $170 for physicists.",
+          "source": "Bloomberg via PYMNTS",
+          "url": "https://www.pymnts.com/news/artificial-intelligence/2026/ai-labs-pay-lawyers-400-an-hour-to-train-models/",
+          "date": "2026-10-20",
+          "estimate": false
+        },
+        {
+          "fr": "50 systèmes d'IA notables sortis par des entreprises américaines en 2025, contre 40 en 2024 ; 30 sortis par des entreprises chinoises en 2025, contre 15 en 2024.",
+          "en": "50 notable AI systems released by US companies in 2025, up from 40 in 2024; 30 released by Chinese companies in 2025, up from 15 in 2024.",
+          "source": "Stanford HAI via The Next Web",
+          "url": "https://thenextweb.com/news/stanford-ai-index-2026-china-us-performance-gap",
+          "date": "2026-04-19",
+          "estimate": false
         }
       ]
     },

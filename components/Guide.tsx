@@ -74,7 +74,7 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
         {t.testYourself(section.questions.length)} ⟶
       </button>
 
-      <nav className="flex justify-between gap-4 border-t-2 border-ink pt-4">
+      <nav className="flex justify-between gap-4 border-t-2 border-ink pt-8">
         {index > 0 ? (
           <button
             type="button"

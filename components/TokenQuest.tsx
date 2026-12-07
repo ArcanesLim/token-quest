@@ -46,7 +46,7 @@ export default function TokenQuest() {
   const [guideOpen, setGuideOpen] = useState<string | null>(null);
   const [guideTest, setGuideTest] = useState<Section | null>(null);
 
-  // L'app s'ouvre sur « Comprendre », en français. Lien direct : ?page=jouer, ?page=apropos et ?lang=en (ou nl) changent cela.
+  // L'app s'ouvre sur « Comprendre ». Lien direct : ?page=jouer, ?page=apropos et ?lang=fr (ou en, nl) changent cela.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("lang");

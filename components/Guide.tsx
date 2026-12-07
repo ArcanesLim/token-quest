@@ -5,7 +5,7 @@ import type React from "react";
 import { SECTIONS, type Figure, type Section, type Step } from "@/lib/guide";
 import type { Strings } from "@/lib/i18n";
 import type { Lang } from "@/lib/lang";
-import { themeStyle, themeDecoration } from "@/lib/themeStyle";
+import { themeStyle, themeText } from "@/lib/themeStyle";
 
 // Onglet « Comprendre » : la liste des sections, puis une section ouverte avec son schéma,
 // le principe, un exemple, le piège, les chiffres sourcés, « Dans ta pratique » et « Teste-toi ».
@@ -13,7 +13,7 @@ import { themeStyle, themeDecoration } from "@/lib/themeStyle";
 // Chaque section prend, à tour de rôle, la couleur d'un thème (jamais le noir, réservé au mélange).
 const SECTION_COLORS = ["llm", "prompting", "agents", "coding", "web", "security"];
 const sectionColor = (index: number) => themeStyle(SECTION_COLORS[index % SECTION_COLORS.length]);
-const sectionDecoration = (index: number) => themeDecoration(SECTION_COLORS[index % SECTION_COLORS.length]);
+const sectionText = (index: number) => themeText(SECTION_COLORS[index % SECTION_COLORS.length]);
 
 type Props = {
   lang: Lang;
@@ -74,17 +74,29 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
         {t.testYourself(section.questions.length)} ⟶
       </button>
 
-      <nav className="flex justify-between gap-4 border-t-2 border-ink pt-4 text-sm font-medium">
+      <nav className="flex justify-between gap-4 border-t-2 border-ink pt-4">
         {index > 0 ? (
-          <button type="button" onClick={() => go(SECTIONS[index - 1].id)} className={`min-h-11 text-left underline decoration-4 underline-offset-4 ${sectionDecoration(index)}`}>
-            ← {SECTIONS[index - 1][lang].title}
+          <button
+            type="button"
+            onClick={() => go(SECTIONS[index - 1].id)}
+            aria-label={SECTIONS[index - 1][lang].title}
+            title={SECTIONS[index - 1][lang].title}
+            className={`min-h-11 min-w-11 text-left text-5xl leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink ${sectionText(index)}`}
+          >
+            ⟵
           </button>
         ) : (
           <span />
         )}
         {index < SECTIONS.length - 1 && (
-          <button type="button" onClick={() => go(SECTIONS[index + 1].id)} className={`min-h-11 text-right underline decoration-4 underline-offset-4 ${sectionDecoration(index)}`}>
-            {SECTIONS[index + 1][lang].title} →
+          <button
+            type="button"
+            onClick={() => go(SECTIONS[index + 1].id)}
+            aria-label={SECTIONS[index + 1][lang].title}
+            title={SECTIONS[index + 1][lang].title}
+            className={`min-h-11 min-w-11 text-right text-5xl leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink ${sectionText(index)}`}
+          >
+            ⟶
           </button>
         )}
       </nav>

@@ -843,8 +843,6 @@
       "updated": "2026-12-05",
       "questions": [
         "llm-012",
-        "prompting-003",
-        "prompting-019",
         "agents-022",
         "agents-019",
         "web-003"

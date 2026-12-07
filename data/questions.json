@@ -987,40 +987,6 @@
       }
     },
     {
-      "id": "prompting-003",
-      "theme": "prompting",
-      "level": "expert",
-      "type": "scenario",
-      "en": {
-        "term": "Prompt caching",
-        "question": "Every request starts with the same 30-page policy document, followed by a short user question. What cuts cost and latency most without changing the answers?",
-        "correct": "Prompt caching: keep the document as an identical prefix the provider can reuse",
-        "distractors": [
-          "Put the user question first and the document after it, so the LLM reads less of it",
-          "Fine-tune the LLM on the document overnight and drop it from the prompt",
-          "Send the document as a PDF attachment, which is counted as fewer tokens"
-        ],
-        "principle": "Before writing its answer, the LLM has to read the whole prompt, and that reading is paid for. Prompt caching lets the provider keep, usually for a few minutes, the result of reading the beginning of a prompt, called the prefix. If the next request starts with exactly the same text, that part is reused as is: it is billed at a fraction of the normal price and processed much faster. The answers do not change, since the LLM receives the same text. Fine-tuning, by contrast, is a costly retraining of the LLM, and it would not retain the 30 pages word for word.",
-        "example": "A large property management company offers an assistant that answers tenants' questions from a 30-page rulebook, roughly 15,000 tokens. Without caching, each of the month's 20,000 questions makes the LLM reread all 30 pages at full price. With caching, the rulebook comes first and never changes; only the question, a few dozen tokens, comes at the end. During office hours a question arrives about every minute, so the rulebook is almost always read from the cache: the bill for input tokens drops sharply and answers start sooner.",
-        "pitfall": "Putting the variable question before the document misses the cache on every call: the cache only recognizes an identical start of prompt, character for character. Another trap: a cache is usually cleared after a few minutes without use, so it pays off mainly when calls are frequent.",
-        "practice": "When a contractor shows you a high API bill, ask whether prompt caching is on and what share of input tokens is read from the cache (providers usually report it in their dashboard and in each response). Require a fixed order in the prompt: stable instructions and documents first, variable data last."
-      },
-      "fr": {
-        "term": "Cache de prompt (prompt caching)",
-        "question": "Chaque requête commence par le même document de règles de 30 pages, suivi d'une courte question de l'utilisateur. Qu'est-ce qui réduit le plus le coût et la latence sans changer les réponses ?",
-        "correct": "Le cache de prompt : garder le document en préfixe identique, réutilisable par le fournisseur",
-        "distractors": [
-          "Mettre la question d'abord et le document ensuite, pour que le LLM en lise moins",
-          "Faire un fine-tuning du LLM sur le document pendant la nuit et le retirer du prompt",
-          "Envoyer le document en pièce jointe PDF, comptée comme moins de tokens"
-        ],
-        "principle": "Avant d'écrire sa réponse, le LLM doit lire tout le prompt, et ce travail de lecture se paie. Le cache de prompt permet au fournisseur de garder, en général quelques minutes, le résultat de la lecture du début d'un prompt, ce qu'on appelle le préfixe. Si la requête suivante commence par exactement le même texte, cette partie est reprise telle quelle : elle est facturée une fraction du prix normal et traitée beaucoup plus vite. Les réponses ne changent pas, puisque le LLM reçoit le même texte. Le fine-tuning, lui, est un réentraînement coûteux du LLM, qui ne retiendrait pas les 30 pages mot pour mot.",
-        "example": "Un réseau d'agences immobilières propose un assistant qui répond aux questions des locataires à partir d'un règlement de 30 pages, environ 15 000 tokens. Sans cache, chacune des 20 000 questions du mois fait relire les 30 pages au plein tarif. Avec le cache, le règlement est placé en premier et ne change jamais ; seule la question, quelques dizaines de tokens, arrive à la fin. Aux heures de bureau, une question arrive environ toutes les minutes : le règlement est presque toujours repris du cache, la facture des tokens d'entrée baisse fortement et les réponses commencent plus vite.",
-        "pitfall": "Mettre la question variable avant le document fait rater le cache à chaque appel : le cache ne reconnaît qu'un début de prompt identique, au caractère près. Autre piège : un cache s'efface en général après quelques minutes sans utilisation, il rapporte donc surtout quand les appels sont fréquents.",
-        "practice": "Quand un prestataire te présente une facture d'API élevée, demande si le cache de prompt est activé et quelle part des tokens d'entrée est lue depuis le cache (les fournisseurs l'indiquent en général dans leur tableau de bord et dans chaque réponse). Exige un ordre fixe dans le prompt : consignes et documents stables d'abord, données variables à la fin."
-      }
-    },
-    {
       "id": "prompting-004",
       "theme": "prompting",
       "level": "basics",
@@ -1528,40 +1494,6 @@
         "example": "Tu demandes : « Prépare le devis pour le site de M. Durand. » Sans consigne, le LLM invente un site de 5 pages à 3 000 €. Avec la consigne « S'il manque une information clé, pose jusqu'à trois questions avant de commencer », il répond : « Combien de pages ? Faut-il une boutique en ligne ? Quel budget ou quel taux journalier dois-je utiliser ? » Trente secondes de réponse de ta part t'évitent un devis à refaire.",
         "pitfall": "Autoriser les questions sans limite : le LLM peut alors en poser dix pour une tâche simple. Fixe un nombre maximum de questions, ou demande-lui de lister ses hypothèses et d'avancer quand même.",
         "practice": "Ajoute à tes prompts de travail : « S'il manque une information essentielle, pose-moi au maximum trois questions avant de commencer. Sinon, liste en tête les hypothèses que tu as faites. » Pour un agent qui travaille sans toi, préfère la seconde option : il avance, et tu relis ses hypothèses."
-      }
-    },
-    {
-      "id": "prompting-019",
-      "theme": "prompting",
-      "level": "expert",
-      "type": "scenario",
-      "en": {
-        "term": "Cache misses",
-        "question": "Prompt caching shows almost no cache hits, although every request reuses the same long instructions. What is a typical culprit?",
-        "correct": "Something variable, like the current timestamp, sits near the start of the prompt",
-        "distractors": [
-          "The instructions are too long, since prompt caching only works on fairly short prompts",
-          "The temperature is above 0, which disables caching for the request",
-          "Cache hits only happen when two users send exactly the same question"
-        ],
-        "principle": "Prompt caching only recognizes prompt beginnings that are strictly identical: the provider compares your prompt, from the first character up to the first difference, with what it has kept in memory. Everything before the difference can be reused; everything after it must be reread and paid at full price. A timestamp, meaning the current date and time, placed at the top of the instructions changes with every request: the difference occurs right at the start, and nothing is ever reused. The same happens with a user name on the first line or with tools listed in a changing order.",
-        "example": "A customer service tool starts every request with \"Today is 12 March, the time is 14:03:27\", followed by 20 pages of instructions, then the customer's question. The share of input tokens read from the cache is close to zero, because the first line changes every second. Once the date moves to just before the question, at the end of the prompt, the 20 pages form an identical prefix: the vast majority of input tokens are now read from the cache, and the bill falls sharply.",
-        "pitfall": "Believing caching only works on short prompts: it is the opposite, it pays off mostly on long prefixes, and some providers cache nothing below a minimum length. Temperature, for its part, has no effect on caching.",
-        "practice": "Ask your contractor for the exact order of the blocks in the prompt and check that everything that changes (date, customer name, question) sits at the end. Have them track the share of input tokens read from the cache: a sudden drop means something variable has crept to the top."
-      },
-      "fr": {
-        "term": "Défauts de cache (cache misses)",
-        "question": "Le cache de prompt ne trouve presque jamais de correspondance, alors que chaque requête réutilise les mêmes longues consignes. Quel est souvent le coupable ?",
-        "correct": "Un élément variable, comme l'horodatage du moment, se trouve près du début du prompt",
-        "distractors": [
-          "Les consignes sont trop longues, car le cache de prompt ne fonctionne que sur des prompts assez courts",
-          "La température est supérieure à 0, ce qui désactive le cache pour la requête",
-          "Le cache ne sert que quand deux utilisateurs envoient exactement la même question"
-        ],
-        "principle": "Le cache de prompt ne reconnaît que des débuts de prompt strictement identiques : le fournisseur compare ton prompt, du premier caractère jusqu'au premier écart, avec ce qu'il a gardé en mémoire. Tout ce qui précède l'écart peut être repris ; tout ce qui suit doit être relu et payé au plein tarif. Un horodatage, c'est-à-dire la date et l'heure du moment, placé en tête des consignes change à chaque requête : l'écart survient dès le début, et rien n'est jamais repris. Même effet avec un nom d'utilisateur en première ligne ou des outils listés dans un ordre qui varie.",
-        "example": "Un service client démarre chaque requête par « Nous sommes le 12 mars, il est 14 h 03 min 27 s », suivi de 20 pages de consignes, puis de la question du client. La part des tokens d'entrée lus depuis le cache est proche de zéro, car la première ligne change chaque seconde. En déplaçant la date juste avant la question, à la fin du prompt, les 20 pages forment un préfixe identique : la grande majorité des tokens d'entrée sont désormais lus depuis le cache, et la facture baisse nettement.",
-        "pitfall": "Croire que le cache ne marche que sur des prompts courts : c'est l'inverse, il rapporte surtout sur de longs préfixes, et certains fournisseurs ne mettent rien en cache en dessous d'une longueur minimale. La température, elle, n'a aucun effet sur le cache.",
-        "practice": "Demande à ton prestataire l'ordre exact des blocs du prompt et vérifie que tout ce qui change (date, nom du client, question) se trouve à la fin. Fais-lui suivre la part des tokens d'entrée lus depuis le cache : une chute soudaine signale qu'un élément variable s'est glissé en tête."
       }
     },
     {

@@ -40,13 +40,13 @@ export default function TokenQuest() {
   const lang = useSyncExternalStore(subscribeLang, getLang, getServerLang);
   const t = STRINGS[lang];
   const [selection, setSelection] = useState<Selection>({ theme: "all", level: "all" });
-  const [screen, setScreen] = useState<Screen>({ name: "home" });
+  const [screen, setScreen] = useState<Screen>({ name: "learn" });
   const [run, setRun] = useState(0);
   // Onglet « Comprendre » : section ouverte, et section dont on joue le « Teste-toi ».
   const [guideOpen, setGuideOpen] = useState<string | null>(null);
   const [guideTest, setGuideTest] = useState<Section | null>(null);
 
-  // Lien direct : ?page=comprendre (ou apropos) et ?lang=fr (ou en, nl) ouvrent l'app sur cette page, dans cette langue.
+  // L'app s'ouvre sur « Comprendre », en français. Lien direct : ?page=jouer, ?page=apropos et ?lang=en (ou nl) changent cela.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("lang");
@@ -55,7 +55,7 @@ export default function TokenQuest() {
     const page = params.get("page");
     // Lecture de l'adresse après le premier rendu : la page statique reste identique côté serveur et côté navigateur.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (page === "comprendre" || page === "learn") setScreen({ name: "learn" });
+    if (page === "jouer" || page === "play") setScreen({ name: "home" });
     else if (page === "apropos" || page === "about") setScreen({ name: "about" });
   }, []);
 

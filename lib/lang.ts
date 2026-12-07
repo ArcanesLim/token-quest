@@ -1,5 +1,5 @@
 // Langue de l'interface, gardée dans le navigateur (localStorage).
-// Première visite : français ou néerlandais si le navigateur l'est, anglais sinon.
+// Première visite : français (choix de Cedric). Ensuite, la langue choisie par le joueur est mémorisée.
 // Exposée comme un « store » externe pour useSyncExternalStore.
 
 export type Lang = "en" | "fr" | "nl";
@@ -14,10 +14,9 @@ function detect(): Lang {
     const saved = window.localStorage.getItem(KEY);
     if (saved === "en" || saved === "fr" || saved === "nl") return saved;
   } catch {
-    // Stockage indisponible : on se rabat sur la langue du navigateur.
+    // Stockage indisponible : on se rabat sur le français.
   }
-  const nav = window.navigator.language?.toLowerCase() ?? "";
-  return nav.startsWith("fr") ? "fr" : nav.startsWith("nl") ? "nl" : "en";
+  return "fr";
 }
 
 export function getLang(): Lang {
@@ -26,7 +25,7 @@ export function getLang(): Lang {
 }
 
 export function getServerLang(): Lang {
-  return "en";
+  return "fr";
 }
 
 export function subscribeLang(listener: () => void) {

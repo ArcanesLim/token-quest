@@ -13,3 +13,18 @@ export const THEME_STYLE: Record<string, string> = {
 export function themeStyle(id: string): string {
   return THEME_STYLE[id] ?? THEME_STYLE.all;
 }
+
+// Texte de la couleur du thème, sur fond blanc (liens de navigation entre fiches).
+const THEME_TEXT: Record<string, string> = {
+  all: "text-t-all",
+  llm: "text-t-llm",
+  prompting: "text-t-prompting",
+  agents: "text-t-agents",
+  coding: "text-t-coding",
+  web: "text-t-web",
+  security: "text-t-security",
+};
+
+export function themeText(id: string): string {
+  return THEME_TEXT[id] ?? THEME_TEXT.all;
+}

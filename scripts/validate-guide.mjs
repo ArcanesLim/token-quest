@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { ecartsLexique } from "./lexique.mjs";
 
-const LANGS = ["en", "fr"];
+const LANGS = ["en", "fr", "nl"];
 const TEXTS = ["title", "summary", "principle", "example", "pitfall", "practice"];
 const errors = [];
 const warnings = [];
@@ -59,7 +59,7 @@ for (const [i, s] of (guide.sections ?? []).entries()) {
     } else steps.forEach((step) => checkText(`${where} schema`, lang, `${step.label} ${step.detail}`));
   }
   if (s.ordered !== undefined && typeof s.ordered !== "boolean") errors.push(`${where} : « ordered » doit valoir true ou false.`);
-  if (s.schema?.en?.length !== s.schema?.fr?.length) errors.push(`${where} : le schéma n'a pas le même nombre d'étapes en anglais et en français.`);
+  if (s.schema?.en?.length !== s.schema?.fr?.length) errors.push(`${where} : le schéma n'a pas le même nombre d'étapes en anglais, en français et en néerlandais.`);
 
   if (!Array.isArray(s.figures) || s.figures.length < 1) errors.push(`${where} : au moins 1 chiffre (« figures »).`);
   for (const [k, f] of (s.figures ?? []).entries()) {
@@ -82,4 +82,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 const figures = guide.sections.reduce((n, s) => n + s.figures.length, 0);
-console.log(`✓ ${guide.sections.length} sections valides dans « Comprendre », ${figures} chiffres sourcés, en anglais et en français.`);
+console.log(`✓ ${guide.sections.length} sections valides dans « Comprendre », ${figures} chiffres sourcés, en anglais, en français et en néerlandais.`);

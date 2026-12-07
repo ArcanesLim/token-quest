@@ -16,6 +16,7 @@ export type GuideText = {
 export type Figure = {
   en: string;
   fr: string;
+  nl: string;
   source: string;
   url: string;
   date: string; // AAAA, AAAA-MM ou AAAA-MM-JJ
@@ -35,6 +36,7 @@ export type Section = {
   figures: Figure[];
   en: GuideText;
   fr: GuideText;
+  nl: GuideText;
 };
 
 export const SECTIONS = data.sections as Section[];

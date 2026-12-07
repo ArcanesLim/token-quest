@@ -45,6 +45,24 @@
             "label": "Conversational LLMs",
             "detail": "late 2022, they write their answers"
           }
+        ],
+        "nl": [
+          {
+            "label": "AI achter de schermen",
+            "detail": "jaren 2000, geen LLM"
+          },
+          {
+            "label": "Spraakassistenten",
+            "detail": "2011, korte commando's"
+          },
+          {
+            "label": "Chatbots met een script",
+            "detail": "rond 2016, vooraf geschreven zinnen"
+          },
+          {
+            "label": "Conversationele LLM's",
+            "detail": "eind 2022, ze schrijven hun antwoorden"
+          }
         ]
       },
       "fr": {
@@ -70,7 +88,8 @@
           "source": "Stanford HAI, AI Index 2026",
           "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy",
           "date": "2026-04-19",
-          "estimate": false
+          "estimate": false,
+          "nl": "88% van de ondervraagde organisaties zei in 2025 AI te gebruiken, tegenover 55% in 2023."
         },
         {
           "fr": "30 novembre 2022 · OpenAI met ChatGPT à la disposition du public.",
@@ -78,9 +97,18 @@
           "source": "Annonce d'OpenAI",
           "url": "https://openai.com/index/chatgpt/",
           "date": "2022-11-30",
-          "estimate": false
+          "estimate": false,
+          "nl": "30 november 2022 · OpenAI stelt ChatGPT beschikbaar voor het grote publiek."
         }
-      ]
+      ],
+      "nl": {
+        "title": "Wat is AI, en wat is het verschil met een LLM?",
+        "summary": "AI is de technologie; de LLM is slechts één categorie ervan: die welke tekst schrijft.",
+        "principle": "Artificiële intelligentie, of AI, is een familie van technologieën. Het gaat om programma's die taken uitvoeren waarvoor je normaal menselijk oordeelsvermogen nodig hebt. Een LLM (Large Language Model) is een type AI dat is ontworpen om tekst te verwerken en te produceren. Het is de motor achter tools zoals ChatGPT of Claude.\nLang voor ChatGPT gebruikte je al AI, zonder dat je je daar per se van bewust was. Hier zijn vier etappes van de intrede ervan in onze apps.\n1. Jaren 2000 · AI achter de schermen. Je mailbox filtert spam, websites raden je producten aan en automatische vertaaltools helpen je een pagina in een andere taal te lezen.\n2. 2011 · Spraakassistenten. Met Siri kun je aan je telefoon vragen om Paul te bellen of je het weer te geven.\n3. Rond 2016 · Chatbots met een script. Op websites en in berichtenapps antwoorden veel bots met vooraf geschreven zinnen. Zodra je vraag buiten het script valt, draait het gesprek al snel in cirkels.\n4. Eind 2022 · Conversationele LLM's worden mainstream. Met de lancering van ChatGPT ontdekt het grote publiek een assistent die zijn antwoorden schrijft terwijl het gesprek vordert. Claude en Gemini volgen.",
+        "example": "Op je telefoon analyseert gezichtsontgrendeling je gezicht om na te gaan dat jij het echt bent. Als je ChatGPT opent om een e-mail anders te formuleren, schrijft een LLM de tekst. Twee toepassingen van AI, twee verschillende technologieën.",
+        "pitfall": "“AI” en “LLM” voor synoniemen houden. Stel je een fabriek voor die machinepech wil voorspellen. Een AI-systeem kan ongewone trillingen opmerken in sensormetingen. Een LLM kan vervolgens helpen om het onderhoudsrapport te schrijven.",
+        "practice": "1. Wanneer je een tool “met AI” te zien krijgt, vraag dan wat die concreet doet. Schrijft hij een tekst, herkent hij voorwerpen op een foto of raadt hij producten aan?\n2. Om een e-mail te schrijven, een document samen te vatten, een passage te vertalen of je te helpen programmeren, is een tool op basis van een LLM een goed vertrekpunt."
+      }
     },
     {
       "id": "naissance-llm",
@@ -155,6 +183,36 @@
             "label": "Inference",
             "detail": "it answers in your app"
           }
+        ],
+        "nl": [
+          {
+            "label": "Verzamelen",
+            "detail": "robots halen het web binnen"
+          },
+          {
+            "label": "Filteren",
+            "detail": "menu's, cookies en dubbels verwijderd"
+          },
+          {
+            "label": "Tokenisatie",
+            "detail": "woorden worden getallen"
+          },
+          {
+            "label": "Pre-training",
+            "detail": "maanden rekenwerk"
+          },
+          {
+            "label": "De gewichten",
+            "detail": "een bestand met getallen, geen woorden meer"
+          },
+          {
+            "label": "Post-training",
+            "detail": "bijgestuurd door mensen en programma's"
+          },
+          {
+            "label": "Inference",
+            "detail": "het model antwoordt in je app"
+          }
         ]
       },
       "fr": {
@@ -180,7 +238,8 @@
           "source": "Meta",
           "url": "https://ai.meta.com/blog/meta-llama-3/",
           "date": "2024-04-18",
-          "estimate": false
+          "estimate": false,
+          "nl": "Meer dan 15 biljoen tokens: wat Llama 3 van Meta las tijdens de training."
         },
         {
           "fr": "Environ 128 000 tokens différents : le vocabulaire de Llama 3, de Meta. Chacun y a son numéro.",
@@ -188,7 +247,8 @@
           "source": "Meta",
           "url": "https://ai.meta.com/blog/meta-llama-3/",
           "date": "2024-04-18",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 128.000 verschillende tokens: het vocabulaire van Llama 3 van Meta. Elk heeft zijn eigen nummer."
         },
         {
           "fr": "Environ 810 gigaoctets : le fichier des poids de Llama 3.1 405B, écrit sur 16 bits par poids.",
@@ -196,7 +256,8 @@
           "source": "Hugging Face",
           "url": "https://huggingface.co/blog/llama31",
           "date": "2024-07-23",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 810 gigabyte: het gewichtenbestand van Llama 3.1 405B, geschreven met 16 bits per gewicht."
         },
         {
           "fr": "30,84 millions d'heures de GPU H100 pour entraîner Llama 3.1 405B ; au prix de location d'environ 2 dollars l'heure retenu par Epoch AI, cela fait environ 60 millions de dollars de calcul (notre calcul), hors achat des machines et recherche.",
@@ -204,7 +265,8 @@
           "source": "Meta (fiche technique de Llama 3.1, reprise par NVIDIA)",
           "url": "https://docs.api.nvidia.com/nim/reference/meta-llama-3_1-405b",
           "date": "2024-07-23",
-          "estimate": true
+          "estimate": true,
+          "nl": "30,84 miljoen H100 GPU-uren om Llama 3.1 405B te trainen; tegen de huurprijs van ongeveer $2 per uur die Epoch AI hanteert, is dat ongeveer $60 miljoen aan rekenwerk (onze berekening), exclusief de aankoop van de machines en het onderzoek."
         },
         {
           "fr": "Plus de 16 000 processeurs graphiques H100 de Nvidia pour entraîner Llama 3.1.",
@@ -212,7 +274,8 @@
           "source": "Meta",
           "url": "https://ai.meta.com/blog/meta-llama-3-1/",
           "date": "2024-07-23",
-          "estimate": false
+          "estimate": false,
+          "nl": "Meer dan 16.000 grafische processoren Nvidia H100 om Llama 3.1 te trainen."
         },
         {
           "fr": "Environ 490 millions de dollars pour entraîner Grok 4 (xAI, 2025).",
@@ -220,7 +283,8 @@
           "source": "Epoch AI",
           "url": "https://epoch.ai/data-insights/grok-4-training-resources",
           "date": "2025-09-12",
-          "estimate": true
+          "estimate": true,
+          "nl": "Ongeveer $490 miljoen om Grok 4 te trainen (xAI, 2025)."
         },
         {
           "fr": "Multiplié par 3,5 chaque année depuis 2020 : le coût de calcul des entraînements de pointe, soit un doublement tous les 7 mois environ.",
@@ -228,7 +292,8 @@
           "source": "Epoch AI",
           "url": "https://epoch.ai/trends",
           "date": "2026-11-05",
-          "estimate": false
+          "estimate": false,
+          "nl": "3,5 keer hoger elk jaar sinds 2020: de rekenkost van de grootste trainingsruns, wat neerkomt op een verdubbeling ongeveer om de 7 maanden."
         },
         {
           "fr": "Jusqu'à 400 dollars de l'heure proposés pour certaines missions d'avocats spécialisés qui règlent des LLM en 2026 ; 170 dollars pour des physiciens.",
@@ -236,7 +301,8 @@
           "source": "Bloomberg via PYMNTS",
           "url": "https://www.pymnts.com/news/artificial-intelligence/2026/ai-labs-pay-lawyers-400-an-hour-to-train-models/",
           "date": "2026-10-20",
-          "estimate": false
+          "estimate": false,
+          "nl": "Tot $400 per uur aangeboden voor sommige opdrachten aan gespecialiseerde juristen die LLM's bijsturen in 2026; $170 voor natuurkundigen."
         },
         {
           "fr": "50 systèmes d'IA notables sortis par des entreprises américaines en 2025, contre 40 en 2024 ; 30 sortis par des entreprises chinoises en 2025, contre 15 en 2024.",
@@ -244,9 +310,18 @@
           "source": "Stanford HAI via The Next Web",
           "url": "https://thenextweb.com/news/stanford-ai-index-2026-china-us-performance-gap",
           "date": "2026-04-19",
-          "estimate": false
+          "estimate": false,
+          "nl": "50 opmerkelijke AI-systemen uitgebracht door Amerikaanse bedrijven in 2025, tegenover 40 in 2024; 30 uitgebracht door Chinese bedrijven in 2025, tegenover 15 in 2024."
         }
-      ]
+      ],
+      "nl": {
+        "title": "Hoe wordt een LLM gemaakt, en waaruit bestaat hij?",
+        "summary": "Het programma dat de antwoorden schrijft, en zijn weg van het web naar jouw ChatGPT of jouw Claude.",
+        "principle": "Een LLM (Large Language Model) is een generatieve conversationele AI, een AI die een gesprek voert. Het zijn ChatGPT, Claude, Gemini, Llama… Alles begint met een enorme compressie van het web tot een inert bestand dat uitsluitend uit getallen bestaat. Een ongelooflijk dure operatie, die maar af en toe opnieuw wordt gedaan: het bestand van Llama 3.1 van Meta weegt bijvoorbeeld ongeveer 810 gigabyte, kwam uit op 23 juli 2024 en vergde bijna 31 miljoen uur rekenwerk op GPU's, ongeveer $60 miljoen tegen de huurprijs van de machines. De stappen:\n1. Verzamelen · De teksten worden bijeengebracht. Robots doorkruisen het web en halen pagina's op. Dat heet de crawl. Afhankelijk van het model voegen teams andere bronnen toe, zoals boeken, artikelen of computercode.\n2. Filteren · De data wordt gesorteerd. Een webpagina bevat veel meer dan de tekst die je leest. Menu's, cookiebanners en de tags waarmee de pagina wordt weergegeven, worden verwijderd. Ook dubbels worden geschrapt, en men probeert een deel van de persoonsgegevens te verwijderen. Computercode kan bewaard blijven wanneer die deel uitmaakt van de data die voor de training bedoeld is.\n3. Tokenisatie · De tekst wordt een reeks getallen. De code die het dichtst bij de machine staat, is binair: nullen en enen. Elke letter is een reeks nullen en enen. Elk woord wordt een getal (token), als een ID van 0 tot ongeveer 128.000 bij Llama 3 van Meta (“tafel” zou bijvoorbeeld 9.421 kunnen worden). Teksten worden dus in kleine stukjes (tokens) geknipt. Een token kan een heel woord zijn, een stuk van een woord of een leesteken. Elk stukje krijgt een nummer in het vocabulaire van het model. Een zin wordt zo een reeks getallen die het model kan verwerken. Een LLM ziet dus nooit een letter, alleen getallen.\n4. Pre-training · Het model leert voorspellen wat er daarna komt. Het krijgt het begin van een tekst te zien en moet het volgende token voorspellen. Bij de grootste LLM's voeren duizenden grafische processoren (bijvoorbeeld Nvidia-chips) maandenlang ontelbare kleine, eenvoudige berekeningen parallel uit om statistisch te bepalen welk token het meest waarschijnlijk volgt. Bij elke fout worden de instellingen bijgesteld. Dit leerproces, afkomstig uit machine learning, bepaalt de gewichten, ook parameters genoemd, waarvan het aantal ruwweg de kracht van het model weergeeft: bijvoorbeeld 405 miljard parameters voor Llama 3.1. Zijn voorspelling wordt vergeleken met het echte vervolg van de tekst, waarna zijn instellingen worden aangepast zodat hij de volgende keer iets beter voorspelt. Op enorme schaal herhaald, laat deze oefening hem regelmatigheden leren in de taal, de code en de teksten waarop hij traint.\n5. De gewichten · De aangeleerde instellingen worden opgeslagen. Deze instellingen, gewichten genoemd, zijn getallen. De grootste modellen hebben er honderden miljarden. Stel je evenveel knoppen voor die tijdens de training worden afgesteld. Hun combinatie bepaalt hoe het model reageert op de tekst die het ontvangt.\n6. Post-training (fine-tuning) · Het model leert beter antwoorden. Het vervolg van een tekst voorspellen en nuttig een vraag beantwoorden zijn twee verschillende oefeningen. Daarom wordt het model getraind op gekozen voorbeelden, zodat het instructies opvolgt, een idee uitlegt of een formaat respecteert. Mensen, soms specialisten, en programma's kunnen helpen om voorbeelden te maken of antwoorden te beoordelen. Deze fine-tuning vertegenwoordigt in feite maar een fractie van de totale kost om de LLM te maken.\n7. Inference · Het model beantwoordt je vraag. Je typt je prompt in de applicatie. Die geeft je vraag door aan het model, samen met de context waarover ze beschikt. Het model produceert zijn antwoord token na token. Deze berekening heet inference.",
+        "example": "Maak de zin af: “Er was eens een…”. Je dacht waarschijnlijk aan “koning”. Het model leert dit soort regelmatigheden door zinnen te zien. Maar na “Ik zag hem op een…” zijn “dag” en “avond” twee aannemelijke vervolgen. De context helpt het model te kiezen.\nDaarom kan een antwoord ook natuurlijk klinken en toch een fout bevatten. Als je het vraagt een rechterlijke uitspraak te citeren, kan het model een verwijzing produceren die op een echte beslissing lijkt, tot en met het dossiernummer. Om te weten of ze bestaat, moet je ze terugvinden in een betrouwbare bron.",
+        "pitfall": "Denken dat het model zichzelf bijtraint terwijl je ermee praat. Als je een datum corrigeert, kan het je correctie gebruiken in de rest van het gesprek, omdat ze in de conversatie staat. Zijn gewichten blijven dezelfde. Een applicatie kan het ook recente informatie geven door het toegang te geven tot het web of tot een document. Ook dan gebruikt het die om te antwoorden, zonder zijn gewichten te wijzigen.",
+        "practice": "1. Kies de LLM volgens het soort taak (tekst, code, beeld,...) of het juiste model binnen je LLM (opus 5.1, sonnet,...). Een snel model volstaat vaak om een e-mail anders te formuleren. Om een complex dossier te analyseren kan een model dat meer tijd neemt nuttig zijn.\n2. Vergelijk antwoorden wanneer de inzet het rechtvaardigt. Elke LLM heeft zijn eigen trainingsdata en instellingen. Stel dezelfde vraag aan twee LLM's, kijk dan waar hun antwoorden verschillen en waarop ze steunen. Ze kunnen ook allebei fout zijn.\n3. Open de geciteerde bronnen. Controleer bij een rechterlijke uitspraak of ze bestaat en lees de passage die het antwoord zou moeten ondersteunen. Een verzonnen verwijzing is een voorbeeld van wat een hallucinatie wordt genoemd.\n4. Graaf dieper wanneer een antwoord twijfelachtig lijkt. Vraag het model op welke veronderstellingen het steunt en wat zijn conclusie zou kunnen veranderen.\n5. Vraag het te zoeken naar wat er niet klopt. Probeer “Wat is het zwakste punt in mijn redenering?” of “Welk ernstig bezwaar kan er tegen mij worden ingebracht?”"
+      }
     },
     {
       "id": "llm-application",
@@ -319,6 +394,36 @@
             "label": "The answer",
             "detail": "shown in the interface"
           }
+        ],
+        "nl": [
+          {
+            "label": "De interface",
+            "detail": "je typt je prompt"
+          },
+          {
+            "label": "De system prompt",
+            "detail": "de instructies van de app"
+          },
+          {
+            "label": "Het geheugen",
+            "detail": "je notities en de geschiedenis"
+          },
+          {
+            "label": "De assemblage",
+            "detail": "één tekst, naar de LLM gestuurd"
+          },
+          {
+            "label": "De LLM",
+            "detail": "leest alles, voorspelt het antwoord"
+          },
+          {
+            "label": "De tools",
+            "detail": "zoeken op het web, bestanden"
+          },
+          {
+            "label": "Het antwoord",
+            "detail": "getoond in de interface"
+          }
         ]
       },
       "fr": {
@@ -344,7 +449,8 @@
           "source": "OpenAI",
           "url": "https://openai.com/index/devday-2026-recap/",
           "date": "2026-09-29",
-          "estimate": false
+          "estimate": false,
+          "nl": "1,2 miljard wekelijkse gebruikers voor ChatGPT."
         },
         {
           "fr": "En janvier 2026, Apple et Google ont annoncé que la prochaine génération des LLM d'Apple, derrière Siri et Apple Intelligence, serait construite sur Gemini.",
@@ -352,7 +458,8 @@
           "source": "Google",
           "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
           "date": "2026-01-12",
-          "estimate": false
+          "estimate": false,
+          "nl": "In januari 2026 kondigden Apple en Google aan dat de volgende generatie LLM's van Apple, achter Siri en Apple Intelligence, op Gemini gebouwd zou worden."
         },
         {
           "fr": "Depuis septembre 2025, Microsoft 365 Copilot propose les LLM d'OpenAI et aussi ceux d'Anthropic.",
@@ -360,7 +467,8 @@
           "source": "Microsoft",
           "url": "https://microsoft.com/en-us/microsoft-365/blog/2025/09/24/expanding-model-choice-in-microsoft-365-copilot/",
           "date": "2025-09-24",
-          "estimate": false
+          "estimate": false,
+          "nl": "Sinds september 2025 biedt Microsoft 365 Copilot de LLM's van OpenAI aan, en ook die van Anthropic."
         },
         {
           "fr": "Près de 32 milliards de tokens par minute : ce que traitent les LLM de Google.",
@@ -368,7 +476,8 @@
           "source": "Alphabet",
           "url": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
           "date": "2026-10-28",
-          "estimate": false
+          "estimate": false,
+          "nl": "Bijna 32 miljard tokens per minuut: wat de LLM's van Google verwerken."
         },
         {
           "fr": "Environ 5 200 mots : le system prompt publié par Anthropic pour Claude Opus 5.5 dans ses applications (pas dans l'API), contre environ 120 mots pour Claude 3 Haiku en 2024.",
@@ -376,10 +485,19 @@
           "source": "Anthropic",
           "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5",
           "date": "2026-11-09",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 5.200 woorden: de system prompt die Anthropic publiceerde voor Claude Opus 5.5 in zijn apps (niet de API), tegenover ongeveer 120 woorden voor Claude 3 Haiku in 2024."
         }
       ],
-      "ordered": true
+      "ordered": true,
+      "nl": {
+        "title": "Wat is een AI-applicatie?",
+        "summary": "Het venster waarin je met je AI praat, en alles wat er achter de schermen gebeurt zodat de LLM je kan antwoorden.",
+        "principle": "De LLM draait op de servers van zijn aanbieder (OpenAI, Anthropic, Google…) en doet maar één ding: een tekst lezen en het volgende token voorspellen. Hij heeft geen geheugen, geen toegang tot het web en geen instructies. Wanneer je een vraag stelt in ChatGPT, Claude of Gemini, gebruik je een applicatie. Het model op de server produceert het antwoord. Tussen het moment waarop je op “Verzenden” klikt en het moment waarop het antwoord verschijnt, kan de applicatie een eerder gesprek opzoeken, een bestand lezen of een zoekopdracht op het web uitvoeren.\n1. De interface · Je typt je vraag. Dit is het deel dat je ziet. Je schrijft je prompt, voegt een document toe, vindt je gesprekken terug en kiest, afhankelijk van de applicatie, het model (GPT 6.2, Sonnet 2,...) dat je wilt gebruiken.\n2. De system prompt · De dienst geeft zijn instructies. Achter het invoervak geeft de dienst het model instructies over zijn rol, de toon die het moet aannemen of de regels die het moet volgen. Hij kan het ook nuttige informatie geven, zoals de datum van vandaag.\n3. Het geheugen · De applicatie haalt context op. Ze kan eerdere berichten uit het gesprek doorgeven, voorkeuren die je hebt opgeslagen of informatie die uit andere gesprekken is bewaard. Wat ze oppikt, hangt af van haar functies en van je instellingen.\n4. De assemblage · De applicatie bereidt de aanvraag voor. Ze verzamelt je bericht, de instructies en de beschikbare context. Het model krijgt zo wat het nodig heeft om een vraag als “Maak het korter” te begrijpen, ook al zeggen je drie woorden niet welke tekst moet worden ingekort.\n5. Het model · Het verwerkt wat het ontvangt. Op basis van die elementen kan het beginnen te schrijven of de hulp van een tool inroepen.\n6. De tools · De applicatie kan halen wat ontbreekt. Als een zoekopdracht op het web of het lezen van een bestand nodig is en de tool beschikbaar is, voert de dienst die uit en geeft het resultaat door aan het model. Het model kan dat dan gebruiken om zijn antwoord voort te zetten.\n7. Het antwoord · De interface toont het. Afhankelijk van de applicatie zie je de tekst verschijnen terwijl hij wordt geschreven, soms met links naar de geraadpleegde bronnen.",
+        "example": "Je vraagt: “Ik hou morgen een barbecue. Gaat het regenen?”\nAls de applicatie de datum heeft en weet dat je in Lyon woont, kan ze deze twee gegevens aan het model doorgeven. Als zoeken op het web beschikbaar is, kan de dienst de weersvoorspelling voor Lyon opzoeken en het resultaat terugsturen. Je krijgt dan een antwoord dat je kan zeggen of je de barbecue beter 's middags of 's avonds plant.\nEen ontwikkelaar die hetzelfde model gebruikt via een API, dat wil zeggen de verbinding waarmee zijn eigen programma er aanvragen naar kan sturen, kan een vergelijkbaar resultaat krijgen. Hij moet dan zelf de nodige context aanleveren en het model toegang geven tot actuele voorspellingen.",
+        "pitfall": "Denken dat alles wat je op het scherm ziet nog voor het model staat. De context window is de hoeveelheid tekst die het model in één keer kan verwerken, gemeten in tokens. Een lang gesprek, documenten en de resultaten van meerdere zoekopdrachten kunnen dit venster vullen.\nAfhankelijk van de applicatie kan een deel van het gesprek dan worden samengevat of weggelaten. Een instructie die helemaal aan het begin is gegeven, kan dus zichtbaar blijven in je geschiedenis terwijl het model ze niet meer ontvangt. Dat is een van de redenen waarom het gaandeweg anders kan beginnen te antwoorden.",
+        "practice": "1. Bepaal welk model je gebruikt (in het menu bovenaan het gesprek of naast het invoervak).\n2. Controleer wat de applicatie over je heeft onthouden. Verbeter in de instellingen voor geheugen of personalisatie verouderde informatie en verwijder wat je niet meer wilt laten hergebruiken.\n3. Maak voor een lopend onderwerp een “Project” (RAG) aan als de applicatie dat toelaat. Verzamel de documenten en werkinstructies op één plek, zodat je ze van het ene gesprek naar het andere terugvindt.\n4. Als een gesprek aansleept, begin dan opnieuw vanuit een korte samenvatting. Herhaal in een nieuw gesprek de vraag, de genomen beslissingen en de instructies die nog van belang zijn.\n5. Controleer bij een vraag over de actualiteit de getoonde bronnen. Als de applicatie een zoekopdracht heeft uitgevoerd, open dan de links en bekijk de datum van de informatie."
+      }
     },
     {
       "id": "ferme-open-weight",
@@ -443,6 +561,32 @@
             "label": "Your GPU",
             "detail": "enough memory to run"
           }
+        ],
+        "nl": [
+          {
+            "label": "De gewichten",
+            "detail": "het bestand van de LLM"
+          },
+          {
+            "label": "Gesloten",
+            "detail": "bewaard door de aanbieder"
+          },
+          {
+            "label": "Open-weight",
+            "detail": "gepubliceerd door hun maker"
+          },
+          {
+            "label": "Hugging Face",
+            "detail": "waar je ze downloadt"
+          },
+          {
+            "label": "Quantisatie",
+            "detail": "afgerond om minder te wegen"
+          },
+          {
+            "label": "Je GPU",
+            "detail": "genoeg geheugen om te draaien"
+          }
         ]
       },
       "ordered": false,
@@ -469,7 +613,8 @@
           "source": "Meta (Mark Zuckerberg)",
           "url": "https://about.fb.com/news/2024/07/open-source-ai-is-the-path-forward/",
           "date": "2024-07-23",
-          "estimate": false
+          "estimate": false,
+          "nl": "2024: Meta legt uit dat het verkopen van toegang tot zijn LLM's niet zijn bedrijfsmodel is, en dat een open Llama een standaard wordt waarrond tools worden gebouwd."
         },
         {
           "fr": "Environ 140 Go (gigaoctets, l'unité de taille des fichiers) de mémoire graphique rien que pour charger les poids d'un LLM qui en compte 70 milliards, écrits sur 16 bits (les 0 et 1 qui écrivent chaque nombre) ; 70 Go sur 8 bits, 35 Go sur 4 bits, et il faut prévoir davantage pour les calculs et la conversation.",
@@ -477,7 +622,8 @@
           "source": "Hugging Face",
           "url": "https://huggingface.co/blog/llama31",
           "date": "2024-07-23",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 140 GB (gigabyte, de eenheid voor bestandsgroottes) grafisch geheugen alleen al om de gewichten te laden van een LLM die er 70 miljard heeft, opgeslagen met 16 bits (de nullen en enen die elk getal schrijven); 70 GB bij 8 bits, 35 GB bij 4 bits, en je hebt daarbovenop nog meer nodig voor de berekeningen en het gesprek."
         },
         {
           "fr": "109 milliards de poids, et pourtant Llama 4 Scout, de Meta, tient sur un seul GPU H100 une fois compressé sur 4 bits.",
@@ -485,7 +631,8 @@
           "source": "Meta",
           "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
           "date": "2025-04-05",
-          "estimate": false
+          "estimate": false,
+          "nl": "109 miljard gewichten, en toch past Llama 4 Scout van Meta op één enkele H100 GPU zodra het is gecomprimeerd tot 4 bits."
         },
         {
           "fr": "25 000 à 30 000 dollars pour un GPU H100 de Nvidia, qui ne publie pas ses prix, selon une estimation des analystes de Raymond James (2024).",
@@ -493,7 +640,8 @@
           "source": "CNBC",
           "url": "https://www.cnbc.com/2024/01/18/mark-zuckerberg-indicates-meta-is-spending-billions-on-nvidia-ai-chips.html",
           "date": "2024-01-18",
-          "estimate": true
+          "estimate": true,
+          "nl": "$25.000 tot $30.000 voor één Nvidia H100 GPU (Nvidia publiceert geen prijzen), volgens een schatting van analisten van Raymond James uit 2024."
         },
         {
           "fr": "Environ 5,6 millions de dollars : le coût de calcul estimé (heures de GPU) du dernier entraînement de DeepSeek-V3, hors recherche et essais préalables.",
@@ -501,7 +649,8 @@
           "source": "DeepSeek",
           "url": "https://arxiv.org/abs/2412.19437",
           "date": "2024-12-27",
-          "estimate": true
+          "estimate": true,
+          "nl": "Ongeveer $5,6 miljoen: de geschatte rekenkost (GPU-uren) van de laatste trainingsrun van DeepSeek-V3, exclusief onderzoek en eerdere experimenten."
         },
         {
           "fr": "151 448 versions dérivées de Qwen, d'Alibaba : la famille qui compte le plus de versions dérivées sur Hugging Face.",
@@ -509,7 +658,8 @@
           "source": "Hugging Face",
           "url": "https://huggingface.co/blog/state-of-open-models-summer-2026",
           "date": "2026-08-14",
-          "estimate": false
+          "estimate": false,
+          "nl": "151.448 afgeleide versies van Qwen van Alibaba: de familie met de meeste afgeleide versies op Hugging Face."
         },
         {
           "fr": "Avril 2026 : Meta sort Muse Spark, son premier grand LLM sans poids publiés.",
@@ -517,9 +667,18 @@
           "source": "The Decoder",
           "url": "https://the-decoder.com/metas-muse-spark-is-its-first-frontier-model-and-its-first-without-open-weights/",
           "date": "2026-04-08",
-          "estimate": false
+          "estimate": false,
+          "nl": "April 2026: Meta brengt Muse Spark uit, zijn eerste grote LLM zonder gepubliceerde gewichten."
         }
-      ]
+      ],
+      "nl": {
+        "title": "Gesloten en open-weight LLM's",
+        "summary": "Sommige LLM's kun je gratis downloaden: waarom, en met welke beperkingen.",
+        "principle": "Het onderscheid kan wat theoretisch aanvoelen wanneer je eerste contact met AI ChatGPT of Claude is. Dan hoor je over een bedrijf dat zijn model op zijn eigen servers laat draaien, of over een ontwikkelaar die een model aanpast aan het vocabulaire en de taken van een beroep. En je vraagt je af of je hetzelfde zou kunnen doen met de tool die je al gebruikt.\nHier komt het onderscheid van pas. Bij een gesloten model ga je doorgaans via de dienst van de aanbieder en heb je de opties die die biedt. Bij een open-weight model kun je de gewichten downloaden en het model op je eigen machine laten draaien of bij een host naar keuze, onder de voorwaarden van zijn licentie. Deze keuze verandert wat je kunt aanpassen, wie je je data toevertrouwt, en wat je zelf moet installeren, betalen en onderhouden.\nIn de vorige sectie zagen we dat de gewichten de miljarden instellingen zijn die een model tijdens zijn training verwerft. Compatibele software kan deze bestanden laden en het model laten draaien.\n- Gesloten model. De aanbieder houdt de gewichten voor zich. Je gebruikt het model in een applicatie of bereikt het via een API, zoals bij de GPT-modellen van OpenAI, Claude van Anthropic of Gemini van Google.\n- Open-weight model. De uitgever publiceert de gewichten. Je kunt ze downloaden, vaak op Hugging Face, en het model dan laten draaien waar je wilt, binnen de grenzen van zijn licentie. Dat is het geval voor veel modellen uit de families Llama, Qwen, DeepSeek en Mistral.\nWaarom de gewichten vrijgeven na zoveel investeringen in de training? Uitgevers vinden er verschillende voordelen in. Meta wil dat ontwikkelaars Llama overnemen en er tools omheen bouwen. Alibaba kan klanten aantrekken voor zijn cloud die Qwen daar willen laten draaien. Mistral kan zijn modellen bekend maken terwijl het aan bedrijven toegang tot andere modellen en diensten verkoopt.\nOm een gedownload model te laten draaien, kun je bestaande software op je computer gebruiken, een server huren of langs een host gaan die de installatie voor zijn rekening neemt. Dit is een geavanceerd gebruik van LLM's.",
+        "example": "Een bureau wil productfiches schrijven op basis van de catalogi van zijn klanten. Het kan een gesloten model gebruiken via een API en per gebruik betalen. Het kan ook een Qwen-model downloaden en het laten draaien op een server die het huurt.\nDe versie die het wilde testen, overschrijdt het geheugen van zijn grafische kaart. Dus probeert het een gequantiseerde versie van hetzelfde model, en daarna een kleiner model. Om te beslissen legt het hun dezelfde producten voor en kijkt het naar wat in zijn vak telt. Kloppen de kenmerken? Is de toon goed? Hoe lang duurt het om elke fiche na te lezen?",
+        "pitfall": "Denken dat het woord open-weight je alles over het model vertelt. In de praktijk beantwoordt het één enkele vraag: “Kan ik de gewichten downloaden?” Drie dingen blijven nog te controleren.\n- De licentie. Ze bepaalt wat je met het model mag doen, met name als je het in een commercieel product wilt gebruiken of wilt herverspreiden. De data en de trainingsmethode kunnen privé blijven. Je krijgt de taart. Het recept kan bij de banketbakker blijven.\n- De kost. Ook al is de download gratis, je hebt hardware of een hostingdienst nodig om het model te laten draaien. Kwaliteit en snelheid hangen af van het gekozen model, de taak en de hardware.\n- Privacy. Als je het model gebruikt op de website van een host, ontvangt die host je aanvragen. Om documenten op je eigen machine te verwerken, heb je een lokale installatie nodig die de verwerking ter plaatse doet.",
+        "practice": ""
+      }
     },
     {
       "id": "tes-donnees",
@@ -583,6 +742,32 @@
             "label": "In-house open-weight",
             "detail": "everything stays in-house, if set up right"
           }
+        ],
+        "nl": [
+          {
+            "label": "Je bericht",
+            "detail": "getypt in de applicatie"
+          },
+          {
+            "label": "De aanbieder",
+            "detail": "waar de LLM draait"
+          },
+          {
+            "label": "De training",
+            "detail": "ja of nee, volgens de instelling"
+          },
+          {
+            "label": "De bewaring",
+            "detail": "een tijdje bewaard, ook zonder training"
+          },
+          {
+            "label": "De justitie",
+            "detail": "kan bevelen alles te bewaren"
+          },
+          {
+            "label": "Interne open-weight",
+            "detail": "alles blijft bij jou, als het goed is ingesteld"
+          }
         ]
       },
       "ordered": false,
@@ -609,7 +794,8 @@
           "source": "OpenAI",
           "url": "https://help.openai.com/en/articles/7730893-data-controls-faq",
           "date": "2026-12",
-          "estimate": false
+          "estimate": false,
+          "nl": "Op persoonlijke ChatGPT-accounts staat training standaard aan; een “tijdelijke chat” is daarvan uitgesloten, maar kan voor de veiligheid tot 30 dagen bewaard worden."
         },
         {
           "fr": "5 ans : la conservation des conversations Claude (offres Free, Pro et Max) si l'utilisateur accepte qu'elles servent à l'entraînement, selon la règle fixée par Anthropic en août 2025 ; sinon, la règle de conservation de 30 jours déjà en place s'applique.",
@@ -617,7 +803,8 @@
           "source": "Anthropic",
           "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
           "date": "2025-08-28",
-          "estimate": false
+          "estimate": false,
+          "nl": "5 jaar: zo lang worden Claude-gesprekken (aanbiedingen Free, Pro en Max) bewaard als de gebruiker aanvaardt dat ze voor training dienen, volgens de regel die Anthropic in augustus 2025 vastlegde; anders geldt de bestaande bewaarregel van 30 dagen."
         },
         {
           "fr": "Environ 2 mois : la durée pendant laquelle Google garde désormais les conversations Gemini, même historique coupé, contre 72 heures avant novembre 2026 ; jusqu'à 3 ans pour celles relues par des humains.",
@@ -625,7 +812,8 @@
           "source": "Google",
           "url": "https://support.google.com/gemini/answer/13594961?hl=en",
           "date": "2026-12-02",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 2 maanden: zo lang bewaart Google voortaan Gemini-gesprekken, zelfs met uitgeschakelde geschiedenis, tegenover 72 uur vóór november 2026; tot 3 jaar voor gesprekken die door mensen worden nagelezen."
         },
         {
           "fr": "Depuis le 1er mars 2023, les données envoyées à l'API d'OpenAI ne servent pas à l'entraînement par défaut, mais sont gardées jusqu'à 30 jours pour repérer les abus.",
@@ -633,7 +821,8 @@
           "source": "OpenAI",
           "url": "https://openai.com/enterprise-privacy/",
           "date": "2026-01-08",
-          "estimate": false
+          "estimate": false,
+          "nl": "Sinds 1 maart 2023 worden gegevens die naar de API van OpenAI worden gestuurd standaard niet voor training gebruikt, maar tot 30 dagen bewaard om misbruik op te sporen."
         },
         {
           "fr": "Mai à septembre 2025 : sur ordre d'une juge, dans le procès du New York Times, OpenAI a dû garder les conversations ChatGPT et les données de l'API, même celles que les utilisateurs avaient effacées.",
@@ -641,7 +830,8 @@
           "source": "OpenAI",
           "url": "https://openai.com/index/response-to-nyt-data-demands/",
           "date": "2025-10-22",
-          "estimate": false
+          "estimate": false,
+          "nl": "Mei tot september 2025: op bevel van een rechter in het proces van de New York Times moest OpenAI de ChatGPT-gesprekken en de API-gegevens bewaren, zelfs die welke gebruikers hadden gewist."
         },
         {
           "fr": "20 millions de conversations ChatGPT anonymisées : ce qu'OpenAI doit remettre aux journaux qui l'attaquent, a confirmé un juge fédéral américain en janvier 2026.",
@@ -649,9 +839,18 @@
           "source": "ABA Journal",
           "url": "https://www.abajournal.com/news/article/chatgpt-creator-must-turn-over-20m-chat-logs-in-copyright-litigation-federal-judge-says",
           "date": "2026-01-08",
-          "estimate": false
+          "estimate": false,
+          "nl": "20 miljoen geanonimiseerde ChatGPT-gesprekken: dat moet OpenAI overhandigen aan de kranten die het aanklagen, bevestigde een Amerikaanse federale rechter in januari 2026."
         }
-      ]
+      ],
+      "nl": {
+        "title": "Wat gebeurt er met je gegevens als je een AI gebruikt?",
+        "summary": "“Niet gebruikt voor training” betekent niet “geen kopie”.",
+        "principle": "Je zet training uit in de instellingen van je AI en stuurt er dan een klantdossier naartoe. De aanbieder ontvangt het dossier toch en kan er een kopie van bewaren: je hebt alleen voorkomen dat het gebruikt wordt om de volgende LLM te trainen.\nAls je een bestand aan een online AI toevoegt, vertrouw je het toe aan de aanbieder (het bedrijf dat de LLM op zijn servers laat draaien). Dat geldt bij een gratis account, een zakelijk abonnement of een API (de toegangspoort van een dienst voor programma's). Wat verschilt per aanbod, is wat de aanbieder ermee mag doen. Twee vragen:\n1. Training: mag hij je berichten en bestanden hergebruiken om de volgende LLM te trainen? Bij een consumentenaccount vaak ja, standaard: het is aan jou om de instelling uit te zetten. Bij zakelijke aanbiedingen en via de API is het standaard nee.\n2. Bewaring: bewaart hij een kopie, en hoelang? Ja, een tijdje, ook zonder training, om je geschiedenis te tonen of misbruik op te sporen. Een gesprek uit je geschiedenis verwijderen wist niet per se de kopie van de aanbieder, en een rechter kan hem bevelen alles te bewaren.\nEn als de servers in Europa staan? Een Amerikaanse aanbieder kan je gegevens in de Verenigde Staten verwerken. Sommige aanbiedingen beloven opslag in Europa: controleer of ook de verwerking (het moment waarop de LLM je bestand leest) daar gebeurt. De AVG (de Europese wet op de persoonsgegevens) regelt het doorsturen van persoonsgegevens naar de Verenigde Staten. Maar de locatie van de server regelt niet alles: een Amerikaanse wet, de CLOUD Act, laat de Amerikaanse justitie toe om gegevens op te eisen bij een Amerikaanse aanbieder, ook als ze in Europa zijn opgeslagen.",
+        "example": "Een boekhoudkantoor wil de balans van een klant laten samenvatten om de daling van diens marge te verklaren. De AI heeft alleen de cijfers en de periode nodig: het kantoor maakt een uittreksel, zonder de naam van de klant of zijn identificatiegegevens, met afgeronde bedragen. Als het volledige dossier op kantoor moet blijven, gebruikt het een open-weight LLM (een LLM waarvan de gewichten te downloaden zijn) die op de eigen machines staat, en controleert het dat de gekoppelde tools en de back-ups hem niet naar buiten sturen.",
+        "pitfall": "“Je gegevens worden niet gebruikt voor training” lezen en in gedachten het vakje “privacy” aanvinken. Die zin beantwoordt maar één vraag: je moet nog nagaan wat de aanbieder ontvangt, wat hij bewaart en wie erbij kan.",
+        "practice": "1. Zet training uit in de instellingen als je dat niet wilt, en ga er dan van uit dat alles wat je verstuurt aan de aanbieder wordt doorgegeven.\n2. Anonimiseer voordat je iets toevoegt: stuur alleen wat nodig is voor de taak. De naam weglaten volstaat niet als het adres, het beroep of de omstandigheden nog toelaten de persoon te herkennen.\n3. Houd wachtwoorden, inlogcodes, API-sleutels, identificatienummers en kopieën van identiteitsdocumenten buiten de chat. Gebruik een verzonnen waarde om het formaat van een veld te tonen."
+      }
     },
     {
       "id": "etendre-llm",
@@ -717,6 +916,32 @@
             "label": "Agent",
             "detail": "acts, reads the result, decides"
           }
+        ],
+        "nl": [
+          {
+            "label": "Context window",
+            "detail": "je plakt je document"
+          },
+          {
+            "label": "RAG",
+            "detail": "de nuttige documenten, teruggevonden"
+          },
+          {
+            "label": "MCP-connectoren",
+            "detail": "gekoppelde tools en gegevens"
+          },
+          {
+            "label": "Skills",
+            "detail": "vooraf gedefinieerde complexe instructies, geladen indien nodig"
+          },
+          {
+            "label": "Instructies van de map",
+            "detail": "een bestand dat bij elke sessie wordt gelezen"
+          },
+          {
+            "label": "Agent",
+            "detail": "handelt, leest het resultaat, beslist"
+          }
         ]
       },
       "ordered": false,
@@ -743,9 +968,18 @@
           "source": "Anthropic",
           "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
           "date": "2026-10-22",
-          "estimate": false
+          "estimate": false,
+          "nl": "Meer dan 70 agentplatformen hebben skills overgenomen in het formaat Agent Skills, door Anthropic gelanceerd in oktober 2025, waaronder ChatGPT, Cursor, GitHub Copilot en VS Code."
         }
-      ]
+      ],
+      "nl": {
+        "title": "Hoe breid je de mogelijkheden van een LLM uit?",
+        "summary": "Documenten, tools, skills, agents: hoe vergroot je de kracht van je Claude, je ChatGPT?",
+        "principle": "In de kern produceert een LLM een antwoord op basis van wat hij geleerd heeft en van de informatie die hem tijdens je gesprek (sessie) wordt meegegeven. De applicatie biedt echter tools en functies om zijn mogelijkheden uit te breiden en hem aan te passen aan wat jij hem vraagt te doen, voor persoonlijk gebruik. Het kan gaan om contextinformatie (jouw situatie, je documenten, je contracten, ...). Het kan gaan om software die je gebruikt en die informatie bevat of functies heeft die je hem wilt laten gebruiken. Het kan gaan om reeksen handelingen (workflow) die je hem wilt laten uitvoeren, onder jouw controle of niet, waarbij hij meer of minder op zijn eigen oordeel steunt. Zes middelen, die je kunt combineren.\n1. De context window (de hoeveelheid informatie die de LLM tijdens de sessie kan onthouden): je formuleert je prompt min of meer volledig en gedetailleerd, voegt er documenten, schermafbeeldingen, beelden... aan toe, en je verfijnt en vult hem aan tijdens de sessie naargelang de antwoorden die je krijgt.\n2. De RAG (Retrieval-Augmented Generation), een functie van de applicatie van je LLM waarmee je werkgegevens kunt opslaan. Het is bijvoorbeeld de functie Projecten in ChatGPT, die je kunt vermenigvuldigen per thema, bv. mijn verhuur, mijn vakanties, mijn bedrijf,... De sessie start vanuit die Projecten, die de basis-contextgegevens vormen: de software steunt erop om de prompt samen te stellen die naar de LLM wordt gestuurd, die dan zijn antwoord formuleert.\n3. MCP-connectoren (Model Context Protocol): een standaard om externe applicaties (Plugin) aan je AI te koppelen, bv. Canva, Google Agenda, Gmail, .... Je AI kan jouw applicatie dan lezen, erin schrijven of ze gewoon gebruiken. Connectoren worden alleen aangeboden als de uitgever van de externe applicatie eerst een ad-hocverbinding heeft ontwikkeld.\n4. Skills (voorgemaakte prompts van anderen, geladen op aanvraag): instructies, soms met scripts (kleine programma's), opgeslagen in een map die je kunt downloaden op platformen zoals Hugging Face en gebruiken om de resultaten van je prompts te verbeteren. De AI-applicatie weet wanneer ze die moet gebruiken, op basis van de context van de sessie. Ze kunnen de resultaten van prompts aanzienlijk verbeteren, bv. een prompt om de layout van websites te verbeteren, een ontwerp te bekritiseren, een site lokaal te testen, code na te lezen en beveiligingslekken te vinden,...\n5. De instructies van een werkmap. Je schrijft ze in gewone taal in een bestand dat in de hoofdmap van de map op je computer staat. Bij Claude Code heet dat bestand CLAUDE.md. Je zet erin welke regels voor de hele map gelden, zodat je ze niet bij elke sessie moet herhalen.\nIn de map Keukenprojecten, waarin je de projecten volgt van klanten die voor een nieuwe keuken hebben getekend, kun je bijvoorbeeld schrijven:\nAanmaak van het project. Maak bij elk nieuw project de submappen aan volgens het model Modeles/Cuisine/. Zoek een contactfiche in de CRM en een klantfiche in Odoo. Maak alleen de ontbrekende fiches aan. Als je een controle niet kunt uitvoeren of een fiche niet kunt aanmaken, vraag me dan het over te nemen.\nFoto's van de werf. Zet ze in map X en zet ze om naar JPEG. Elke foto mag maximaal 100 MB groot zijn.\nBerichten aan de klant. Schrijf ze in de taal van het getekende contract. Als ik je een kladversie in een andere taal geef, vertaal die dan naar die van het contract. Als de taal van het contract onzeker is, vraag me ze te bevestigen.\nMetingen. Uniformeer hun presentatie en controleer of alle nodige maten op de opmeting staan en uitgedrukt zijn in millimeters. Als een maat ontbreekt, als de eenheid ontbreekt of als de maat in een andere eenheid is uitgedrukt, stuur dan een alarm-e-mail naar de accountverantwoordelijke. Wacht tot de opmeting volledig is en al haar maten in millimeters zijn uitgedrukt voordat je ze aan de productie doorgeeft.\nHet bestand zegt de assistent wat hij moet doen. Om die instructies uit te voeren, heeft hij de bijbehorende toegang nodig, met name lees- en schrijfrechten in de CRM en Odoo, en toegang tot de mailbox om de alarmmails te versturen.\n6. De agent · Een programma dat sommige beslissingen aan de AI overlaat. Je geeft hem een doel, regels om te volgen en toegang tot bepaalde software. Het programma kan stappen opleggen, zoals de gegevens controleren voordat hij ze gebruikt of om jouw akkoord vragen voordat hij een e-mail verstuurt. Op bepaalde momenten kiest het model zelf wat er volgt, op basis van wat hij vindt. Hij kan ontbrekende informatie opzoeken, een andere methode proberen of stoppen en jou vragen te beslissen.\nDe agent kan starten op jouw verzoek of op een vooraf bepaald tijdstip. Een geplande taak (bijvoorbeeld met cron) dient om hem automatisch te starten. Een herstelmechanisme kan hem laten hervatten na een onderbreking.",
+        "example": "Voorbeeld 1 · Elke ochtend je e-mails sorteren. Om 8 uur leest de agent de nieuwe berichten. Hij gooit reclame in de prullenbak, bereidt conceptantwoorden voor bij berichten die een antwoord vragen en zet per e-mail ontvangen facturen die nog niet via Peppol zijn gepasseerd in de map die je met je boekhouder deelt. Als een bericht dubbelzinnig is, laat hij het aan jou om na te kijken. Jij bent het die de antwoorden nalees en verstuurt.\nVoorbeeld 2 · De documenten van het bedrijf ordenen. Elke ochtend loopt de agent de documenten na die de dag ervoor in de cloud van het bedrijf zijn neergezet en ordent ze in de map van de betrokken dochteronderneming. Bij elk contract controleert hij of het getekend is en raadpleegt hij Odoo om te zien of de betaling is ontvangen.\n- Getekend en betaald: hij archiveert het contract.\n- Niet getekend: hij mailt het contract naar de klant met het verzoek het te tekenen en terug te sturen.\n- Niet betaald: hij meldt het dossier aan de boekhouding, die beslist of de klant een herinnering krijgt of de accountverantwoordelijke gewaarschuwd wordt.",
+        "pitfall": "",
+        "practice": "Voor een vraag over één enkel document plak je het gewoon: de context window volstaat vaak. Als je dezelfde instructie vaak herhaalt, zet ze dan in een bestand CLAUDE.md in de hoofdmap van de map in plaats van ze opnieuw te typen. Controleer, voordat je een MCP-connector koppelt of een skill downloadt, wie hem heeft gepubliceerd (iedereen kan er een in het officiële register laten opnemen)."
+      }
     },
     {
       "id": "agent-ordinateur",
@@ -801,6 +1035,28 @@
             "label": "It reads",
             "detail": "and starts again"
           }
+        ],
+        "nl": [
+          {
+            "label": "Hij kijkt",
+            "detail": "scherm, bestanden"
+          },
+          {
+            "label": "Hij beslist",
+            "detail": "de volgende actie"
+          },
+          {
+            "label": "Hij vraagt je akkoord",
+            "detail": "volgens het controleniveau"
+          },
+          {
+            "label": "Hij handelt",
+            "detail": "klik, toetsaanslag, commando"
+          },
+          {
+            "label": "Hij leest het na",
+            "detail": "en begint opnieuw"
+          }
         ]
       },
       "fr": {
@@ -826,7 +1082,8 @@
           "source": "Anthropic",
           "url": "https://www.anthropic.com/news/3-5-models-and-computer-use",
           "date": "2024-10-22",
-          "estimate": false
+          "estimate": false,
+          "nl": "22 oktober 2024: Anthropic lanceert “computer use”, het vermogen van Claude om het scherm te zien en de muis en het toetsenbord te gebruiken, in publieke test; het beschrijft het dan als onvolmaakt en foutgevoelig."
         },
         {
           "fr": "42,9 % de réussite pour les attaques par prompt injection contre Claude 3.7 Sonnet utilisé en agent d'ordinateur, dans un test de chercheurs (RedTeamCUA) ; étude de 2025, sur une version plus ancienne.",
@@ -834,9 +1091,18 @@
           "source": "arXiv (RedTeamCUA)",
           "url": "https://arxiv.org/html/2505.21936v5",
           "date": "2025-05",
-          "estimate": false
+          "estimate": false,
+          "nl": "42,9% succes voor aanvallen met prompt injection tegen Claude 3.7 Sonnet gebruikt als computeragent, in een test van onderzoekers (RedTeamCUA); een studie uit 2025, op een oudere versie."
         }
-      ]
+      ],
+      "nl": {
+        "title": "Een agent op je computer",
+        "summary": "Wanneer je LLM niet langer alleen antwoordt, maar ook naar je scherm kijkt, klikt en commando's voor je uitvoert.",
+        "principle": "Tot nu toe antwoordt je AI in een venster. Een agent op je computer gaat verder: hij handelt in jouw plaats, op drie manieren.\n1. Via het scherm: hij maakt schermafbeeldingen, herkent de knoppen, beweegt de muis, klikt en typt, zoals jij.\n2. Via commando's: hij leest en wijzigt bestanden en start programma's in een terminal. Dat is het geval bij Claude Code, om te programmeren.\nEen klein programma dat op je computer staat, voert zijn verzoeken uit. Alles wat de agent op het scherm of in je bestanden ziet, kan dus naar de aanbieder van de LLM gaan.\nAlles hangt af van hoeveel controle je hem laat:\n- Alleen-lezen: hij kijkt, hij raakt niets aan.\n- Met jouw akkoord: hij vraagt het je vóór elke actie.\n- Autonoom: hij handelt zelfstandig.\n3. Via de browser: een extensie, zoals Claude in Chrome, geeft de agent de controle over je browser. Hij opent pagina's, klikt, vult formulieren in en leest de inhoud van pagina's. Hij kan ook een site debuggen: de console lezen (de foutmeldingen die de pagina achter de schermen toont) en de netwerkverzoeken (de uitwisselingen van de pagina met de servers), en dan zeggen wat er misgaat. Hij werkt met jouw aanmeldingen: op een site waar je bent ingelogd, heeft hij jouw rechten.\nDrie risico's: een onomkeerbare actie (verwijderen, een e-mail versturen, betalen); blootgestelde geheimen (wachtwoorden, sleutels); en een instructie die verborgen zit in een webpagina of een document en de agent kaapt, wat een prompt injection heet.",
+        "example": "Je vraagt een agent om de facturen in je map Downloads te ordenen. Hij antwoordt: “Ik verplaats 12 bestanden naar Facturen/2026 en verwijder 3 dubbels.” Jij aanvaardt de verplaatsing en weigert de verwijdering: je hebt de controle behouden over de actie die je niet kunt terugdraaien.",
+        "pitfall": "Op “altijd toestaan” klikken om sneller te gaan. De agent heeft dan je akkoord niet meer nodig, ook niet de dag dat een boobytrapped pagina hem een verborgen instructie geeft.",
+        "practice": "1. Bewaar je wachtwoorden en sleutels in een versleutelde kluis, buiten het bereik van de agent: een versleuteld schijfimage dat je op een Mac maakt met Schijfhulpprogramma, een met BitLocker of VeraCrypt versleuteld volume op een pc.\n2. Laat de bevestigingsfunctie aanstaan voor alles wat verwijdert, verstuurt of betaalt.\n3. Vermijd het openen van gevoelige sites (bank, betaling) terwijl hij in je browser werkt."
+      }
     },
     {
       "id": "couts",
@@ -883,6 +1149,24 @@
             "label": "Output",
             "detail": "text written, pricier"
           }
+        ],
+        "nl": [
+          {
+            "label": "Abonnement",
+            "detail": "vaste prijs, begrensd gebruik"
+          },
+          {
+            "label": "API",
+            "detail": "elk token wordt gefactureerd"
+          },
+          {
+            "label": "Input",
+            "detail": "verstuurde tekst, goedkoper"
+          },
+          {
+            "label": "Output",
+            "detail": "geschreven tekst, duurder"
+          }
         ]
       },
       "fr": {
@@ -908,7 +1192,8 @@
           "source": "Anthropic",
           "url": "https://claude.com/pricing",
           "date": "2026-12-05",
-          "estimate": false
+          "estimate": false,
+          "nl": "$ 0, $ 20, $ 100 of $ 200 per maand: de formules van de Claude-app (Free, Pro, Max, Ultra)."
         },
         {
           "fr": "4 $ par million de tokens en entrée et 20 $ en sortie pour Claude Opus 5.5 : la sortie coûte 5 fois plus. Claude Haiku 5.5 coûte 0,10 $ et 0,50 $, soit 40 fois moins (pour des requêtes jusqu'à 100 000 tokens).",
@@ -916,7 +1201,8 @@
           "source": "Anthropic (Claude API Docs)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
           "date": "2026-12-05",
-          "estimate": false
+          "estimate": false,
+          "nl": "$ 4 per miljoen tokens als input en $ 20 als output voor Claude Opus 5.5: output kost 5 keer meer. Claude Haiku 5.5 kost $ 0,10 en $ 0,50, dus 40 keer minder (voor aanvragen tot 100.000 tokens)."
         },
         {
           "fr": "Près de 4 fois moins cher : Claude Opus 4 coûtait 15 $ en entrée et 75 $ en sortie par million de tokens, Claude Opus 5.5 coûte 4 $ et 20 $. Mais les LLM Claude récents découpent un même texte en environ 30 % de tokens en plus.",
@@ -924,7 +1210,8 @@
           "source": "Anthropic (Claude API Docs)",
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
           "date": "2026-12-05",
-          "estimate": false
+          "estimate": false,
+          "nl": "Bijna 4 keer goedkoper: Claude Opus 4 kostte $ 15 input en $ 75 output per miljoen tokens, Claude Opus 5.5 kost $ 4 en $ 20. Maar recente Claude-LLM's knippen dezelfde tekst op in ongeveer 30% meer tokens."
         },
         {
           "fr": "Environ 13 fois moins cher chaque année depuis 2023, pour un même niveau de performance ; la baisse ralentit avec le temps.",
@@ -932,7 +1219,8 @@
           "source": "Epoch AI",
           "url": "https://epoch.ai/publications/the-plunging-price-of-thought",
           "date": "2026-09-22",
-          "estimate": true
+          "estimate": true,
+          "nl": "Ongeveer 13 keer goedkoper elk jaar sinds 2023, voor hetzelfde prestatieniveau; de daling vertraagt met de tijd."
         },
         {
           "fr": "Plus de 700 LLM accessibles avec un seul crédit prépayé chez l'agrégateur OpenRouter, sans majoration du prix des requêtes ; il prend 5,5 % de frais sur l'achat de crédits par carte.",
@@ -940,10 +1228,19 @@
           "source": "OpenRouter",
           "url": "https://openrouter.ai/pricing",
           "date": "2026-12-05",
-          "estimate": false
+          "estimate": false,
+          "nl": "Meer dan 700 LLM's bereikbaar met één enkel vooruitbetaald tegoed bij de aggregator OpenRouter, zonder opslag op de prijs van de aanvragen; hij rekent 5,5% kosten op tegoed dat met een kaart wordt gekocht."
         }
       ],
-      "ordered": false
+      "ordered": false,
+      "nl": {
+        "title": "Hoeveel kost toegang tot een LLM?",
+        "summary": "Abonnement of betalen per token: begrijp je factuur voordat ze de hoogte in gaat.",
+        "principle": "Je kunt beginnen met een gratis aanbod of een abonnement betalen. Wanneer je eigen software het model bevraagt, ga je doorgaans via een API (Application Programming Interface) en betaal je volgens je verbruik van tokens. Een aggregator laat je ook toegang krijgen tot meerdere modellen via één enkele API.\n1. Het gratis aanbod of het abonnement · Je gebruikt de applicatie. Met het gratis aanbod kun je de dienst uitproberen, met beperkingen op het aantal aanvragen of de beschikbare modellen. Het abonnement geeft je doorgaans meer ruimte voor een vaste prijs per maand. Je betaalt niet elk antwoord apart, maar het model dat je kiest bepaalt je verbruik bij elke sessie en kan zijn eigen quotumlimiet hebben. Ook al blijft de prijs vast, het gebruik en de eventueel ingestelde rate limits zijn niet altijd makkelijk te begrijpen. Om een zin te verbeteren, een kort bericht te vertalen of een recept aan te passen, volstaat een snel en dus weinig diepgaand model ruimschoots.\n2. De API · Je software bevraagt de LLM. Een API laat twee programma's met elkaar communiceren, dankzij een API-sleutel waarmee ze elkaar herkennen. Je e-mailprogramma stuurt bijvoorbeeld een e-mail naar je LLM zodat die een concept opstelt. De factuur hangt doorgaans af van het aantal tokens als input (het bericht, de instructies en de doorgegeven context) en tokens als output (wat het model produceert). Het tarief hangt ook af van het model dat het verzoek verwerkt.\n3. De aggregator · Eén enkele API voor meerdere modellen. Met een dienst zoals OpenRouter koop je tegoed en geef je dat uit aan verschillende modellen. Dat is handig als je af en toe hetzelfde dossier aan meerdere modellen wilt voorleggen, zonder voor elke applicatie een abonnement te nemen. Bekijk, om de kosten te vergelijken, het tarief van elk model en de eventuele kosten op de aankoop van tegoed.",
+        "example": "",
+        "pitfall": "",
+        "practice": "Kies in een applicatie het model naargelang de taak. Begin voor een correctie of een korte vertaling met een snel model. Bewaar het krachtigere model voor aanvragen die een grondige analyse vragen."
+      }
     },
     {
       "id": "prompt-systeme",
@@ -1008,6 +1305,32 @@
             "label": "Guardrails",
             "detail": "limited rights, caps, tests"
           }
+        ],
+        "nl": [
+          {
+            "label": "Directe vraag",
+            "detail": "één prompt, één antwoord"
+          },
+          {
+            "label": "Vibe coding",
+            "detail": "jij beschrijft, de agent codeert"
+          },
+          {
+            "label": "Workflow",
+            "detail": "pad vastgelegd door code"
+          },
+          {
+            "label": "Agent",
+            "detail": "de LLM kiest de stappen"
+          },
+          {
+            "label": "Menselijke controle",
+            "detail": "goedkeuren voor er gehandeld wordt"
+          },
+          {
+            "label": "Vangrails",
+            "detail": "beperkte rechten, plafonds, tests"
+          }
         ]
       },
       "fr": {
@@ -1033,7 +1356,8 @@
           "source": "Euronews",
           "url": "https://www.euronews.com/2025/11/06/vibe-coding-named-word-of-the-year-by-collins-dictionary",
           "date": "2025-11-06",
-          "estimate": false
+          "estimate": false,
+          "nl": "Februari 2025: Andrej Karpathy, medeoprichter van OpenAI, lanceert de uitdrukking “vibe coding”, later door het Collins-woordenboek uitgeroepen tot woord van het jaar 2025."
         },
         {
           "fr": "Un quart des start-up de la promotion d'hiver 2025 de Y Combinator avaient un code écrit à 95 % par des outils d'IA, selon Jared Friedman, associé de Y Combinator.",
@@ -1041,7 +1365,8 @@
           "source": "TechCrunch",
           "url": "https://techcrunch.com/2025/03/06/a-quarter-of-startups-in-ycs-current-cohort-have-codebases-that-are-almost-entirely-ai-generated",
           "date": "2025-03-06",
-          "estimate": false
+          "estimate": false,
+          "nl": "Een kwart van de start-ups uit de wintergroep van 2025 van Y Combinator had code die voor 95% door AI-tools was geschreven, volgens Jared Friedman, partner bij Y Combinator."
         },
         {
           "fr": "75 % du nouveau code de Google est généré par des outils d'IA puis approuvé par des ingénieurs, contre 50 % à l'automne 2025, selon Sundar Pichai, son patron.",
@@ -1049,7 +1374,8 @@
           "source": "Google",
           "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/",
           "date": "2026-04-22",
-          "estimate": false
+          "estimate": false,
+          "nl": "75% van de nieuwe code van Google wordt gegenereerd door AI-tools en daarna goedgekeurd door ingenieurs, tegenover 50% in het najaar van 2025, volgens Sundar Pichai, de topman."
         },
         {
           "fr": "Plus de 10 670 applications peuvent être reliées entre elles par l'outil d'automatisation Zapier.",
@@ -1057,10 +1383,19 @@
           "source": "Zapier",
           "url": "https://zapier.com/apps",
           "date": "2026-12-05",
-          "estimate": false
+          "estimate": false,
+          "nl": "Meer dan 10.670 applicaties kunnen met elkaar verbonden worden door de automatiseringstool Zapier."
         }
       ],
-      "ordered": false
+      "ordered": false,
+      "nl": {
+        "title": "Van prompt naar systeem",
+        "summary": "Directe vraag, vibe coding, workflow, agent: van één vraag naar een tool die zelfstandig werkt.",
+        "principle": "Met een LLM kun je van een simpele vraag naar een tool gaan die zelfstandig werkt.\n1. De directe vraag. Je schrijft een prompt (alle tekst die naar de LLM wordt gestuurd) en hij antwoordt. Jij leest na, kopieert en beslist.\nOm verder te gaan, bouw je een tool. Vibe coding is een manier om die te bouwen: je beschrijft in gewone taal de tool die je wilt, bijvoorbeeld “een pagina die mijn offertes berekent”, en een agent voor code (een LLM met een prompt, tools en een lus, hier gespecialiseerd in code) schrijft de applicatie voor je. Zo kun je applicaties en systemen opzetten die min of meer geautomatiseerd zijn. Het gaat snel, maar vaak zonder de geproduceerde code te lezen. Een prototype dat je in een namiddag hebt gekregen, is niet klaar voor echte gegevens.\nDie tool kan op twee manieren werken.\n2. De workflow (stappen die vooraf door code zijn vastgelegd). De regels voor wat er na elkaar komt, liggen vooraf vast (als dit, dan dat): ontvangen, sorteren, registreren. De LLM komt maar in sommige stappen tussenbeide, soms in geen enkele.\n3. De agent. Deze keer kiest de LLM zelf de volgende stap: zoeken, lezen, schrijven, en dan opnieuw beginnen tot hij het resultaat heeft, of tot een vastgelegde limiet.\nIn alle gevallen kun je een menselijke controle houden: iemand keurt goed vóór elke actie met gevolgen, zoals een betaling of een e-mail naar een klant. Hoe zelfstandiger het systeem handelt, hoe meer vangrails (beperkte rechten, uitgavenplafonds) en tests het nodig heeft.",
+        "example": "Een denkbeeldig vastgoedkantoor krijgt aanvragen voor bezoeken per e-mail. Stap 1: een medewerkster plakt elke e-mail in ChatGPT om het antwoord op te stellen. Stap 2: met vibe coding beschrijft de zaakvoerder aan een agent voor code de tool die hij wil, en krijgt hij in een namiddag een eerste versie. Stap 3: elke ochtend laat de tool een workflow draaien die de e-mails in drie categorieën sorteert en in een tabel noteert; de LLM doet alleen het sorteren. Stap 4: de tool wordt een agent, die de aanvraag leest, de agenda raadpleegt, een tijdstip voorstelt en het antwoord klaarmaakt. Een persoon keurt het goed vóór het verzonden wordt.",
+        "pitfall": "Denken dat een agent altijd beter is dan een workflow. Wanneer het pad bekend is en zich herhaalt, is een workflow vaak goedkoper, voorspelbaarder en makkelijker te testen; een agent is verantwoord wanneer het pad van geval tot geval verandert.",
+        "practice": "1. Begin bij een nieuwe taak met de directe vraag; automatiseer pas wanneer je dezelfde stappen herhaalt.\n2. Spoor de acties met gevolgen op (betalen, verzenden, verwijderen) en plaats vlak ervoor een menselijke goedkeuring.\n3. Vraag bij vibe coding om kleine, leesbare wijzigingen, en controleer of een voorgestelde bibliotheek (herbruikbare code geschreven door anderen) echt bestaat en bekend is voor je ze installeert: LLM's verzinnen er soms."
+      }
     },
     {
       "id": "economie-llm",
@@ -1132,6 +1467,36 @@
             "label": "The bet",
             "detail": "spend before earning"
           }
+        ],
+        "nl": [
+          {
+            "label": "Abonnees",
+            "detail": "vaste prijs per maand"
+          },
+          {
+            "label": "Bedrijven",
+            "detail": "aanbod voor teams"
+          },
+          {
+            "label": "API",
+            "detail": "betalen per token"
+          },
+          {
+            "label": "Training",
+            "detail": "rekenwerk voor de volgende LLM's"
+          },
+          {
+            "label": "Inferentie",
+            "detail": "rekenwerk bij elk antwoord"
+          },
+          {
+            "label": "Salarissen",
+            "detail": "schaarse onderzoekers"
+          },
+          {
+            "label": "De gok",
+            "detail": "uitgeven voor je verdient"
+          }
         ]
       },
       "fr": {
@@ -1157,7 +1522,8 @@
           "source": "OpenAI",
           "url": "https://openai.com/blog/a-business-that-scales-with-the-value-of-intelligence",
           "date": "2026-01-18",
-          "estimate": false
+          "estimate": false,
+          "nl": "Meer dan 20 miljard dollar aan geannualiseerde inkomsten voor OpenAI eind 2025, tegenover ongeveer 2 miljard in 2023."
         },
         {
           "fr": "13,1 milliards de dollars de chiffre d'affaires pour OpenAI en 2025, et 8 milliards de dollars de trésorerie consommée (dépensés en plus de ce qu'elle a encaissé).",
@@ -1165,7 +1531,8 @@
           "source": "CNBC",
           "url": "https://www.cnbc.com/2026/02/20/openai-resets-spend-expectations-targets-around-600-billion-by-2030.html",
           "date": "2026-02-20",
-          "estimate": false
+          "estimate": false,
+          "nl": "13,1 miljard dollar omzet voor OpenAI in 2025, en 8 miljard dollar aan verbruikte kasmiddelen (uitgegeven bovenop wat er binnenkwam)."
         },
         {
           "fr": "Plus de 40 % des revenus d'OpenAI venaient des entreprises en mars 2026 ; le reste, surtout des abonnements grand public.",
@@ -1173,7 +1540,8 @@
           "source": "OpenAI",
           "url": "https://openai.com/index/accelerating-the-next-phase-ai/",
           "date": "2026-03-31",
-          "estimate": false
+          "estimate": false,
+          "nl": "Meer dan 40% van de inkomsten van OpenAI kwam in maart 2026 van bedrijven; de rest vooral van abonnementen voor het grote publiek."
         },
         {
           "fr": "80 % des revenus d'Anthropic au premier semestre 2026 venaient de l'usage facturé au token (API et entreprises), 20 % des abonnements, selon son prospectus d'entrée en Bourse.",
@@ -1181,7 +1549,8 @@
           "source": "CNBC",
           "url": "https://www.cnbc.com/2026/10/26/anthropic-ipo-live-updates-ai-s-1-filing.html",
           "date": "2026-10-26",
-          "estimate": false
+          "estimate": false,
+          "nl": "80% van de inkomsten van Anthropic in het eerste halfjaar van 2026 kwam uit het gebruik dat per token wordt aangerekend (API en bedrijven), 20% uit abonnementen, volgens zijn prospectus voor de beursgang."
         },
         {
           "fr": "Environ 10 milliards de dollars de revenus pour OpenAI au troisième trimestre 2026, mais environ deux fois plus de dépenses.",
@@ -1189,7 +1558,8 @@
           "source": "TechCrunch / Bloomberg",
           "url": "https://techcrunch.com/2026/11/11/openais-quarterly-revenue-reportedly-crosses-10b-for-the-first-time/",
           "date": "2026-11-11",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 10 miljard dollar aan inkomsten voor OpenAI in het derde kwartaal van 2026, maar ongeveer twee keer zoveel aan uitgaven."
         },
         {
           "fr": "Environ 895 milliards de dollars : des engagements d'achats futurs d'Anthropic, presque tous en calcul, étalés sur plusieurs années, selon son prospectus d'entrée en Bourse. Ce n'est pas une dette déjà contractée.",
@@ -1197,10 +1567,19 @@
           "source": "CNBC",
           "url": "https://www.cnbc.com/2026/11/02/anthropic-ant-s-1-quarter-financials.html",
           "date": "2026-11-02",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 895 miljard dollar: toekomstige aankoopverplichtingen van Anthropic, bijna allemaal rekenkracht, gespreid over meerdere jaren, volgens zijn prospectus voor de beursgang. Dit is geen schuld die al is aangegaan."
         }
       ],
-      "ordered": false
+      "ordered": false,
+      "nl": {
+        "title": "De economie van grote LLM's",
+        "summary": "Wie betaalt voor LLM's, wat ze kosten, en waarom sommige nog geld verliezen.",
+        "principle": "Een bedrijf dat een LLM maakt, zoals OpenAI of Anthropic, verdient op drie manieren geld.\n1. De abonnementen voor het grote publiek: een vaste prijs per maand om de applicatie te gebruiken.\n2. De aanbiedingen voor bedrijven: abonnementen voor hele teams.\n3. De API (de toegangspoort van een dienst voor programma's): de software van bedrijven betaalt voor elke token (een stukje van een woord) die verstuurd en ontvangen wordt.\nDe volgorde hangt af van de aanbieder: begin 2026 haalde OpenAI het grootste deel van zijn inkomsten uit abonnementen voor het grote publiek; Anthropic uit het gebruik dat per token wordt aangerekend.\nTegenover die inkomsten staan drie grote uitgaven: de rekenkracht om elke nieuwe LLM te trainen, maandenlang; de inferentie (het werk van de grafische processors bij elk antwoord); de salarissen van schaarse onderzoekers.\nBij OpenAI stijgen de inkomsten snel, maar ze dekken de uitgaven nog niet: het gaf in het derde kwartaal van 2026 ongeveer twee keer zoveel uit als het verdiende. De aanbieders sluiten voor de komende jaren gigantische contracten voor rekenkracht af, en gokken erop dat de inkomsten zullen volgen. En de concurrentie duwt de prijzen omlaag: kleine LLM's die getraind worden om grote na te bootsen, en open-weight LLM's (waarvan de gewichten te downloaden zijn, vaak gratis).",
+        "example": "",
+        "pitfall": "",
+        "practice": ""
+      }
     },
     {
       "id": "data-centers",
@@ -1263,6 +1642,32 @@
             "label": "Private credit, insurers",
             "detail": "take on part of the risk"
           }
+        ],
+        "nl": [
+          {
+            "label": "Data center",
+            "detail": "GPU's, elektriciteit, koeling"
+          },
+          {
+            "label": "De reuzen",
+            "detail": "hun kas volstaat niet meer"
+          },
+          {
+            "label": "De lening",
+            "detail": "op hun naam of op de machines"
+          },
+          {
+            "label": "De constructies",
+            "detail": "een aparte vennootschap, huurgelden"
+          },
+          {
+            "label": "De banken",
+            "detail": "lenen uit, verkopen dan door"
+          },
+          {
+            "label": "Private krediet, verzekeraars",
+            "detail": "nemen een deel van het risico over"
+          }
         ]
       },
       "fr": {
@@ -1288,7 +1693,8 @@
           "source": "Amazon",
           "url": "https://aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report",
           "date": "2026-10-29",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 220 miljard dollar: de totale investeringen die Amazon voor 2026 plant, niet alleen voor AI."
         },
         {
           "fr": "−42,4 milliards de dollars : le flux de trésorerie libre d'Amazon sur douze mois (ce qui reste une fois l'activité encaissée et les investissements payés), contre +14,8 milliards un an plus tôt, à cause de 94,8 milliards d'achats d'équipements en plus.",
@@ -1296,7 +1702,8 @@
           "source": "Amazon",
           "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
           "date": "2026-10-29",
-          "estimate": false
+          "estimate": false,
+          "nl": "−42,4 miljard dollar: de vrije kasstroom van Amazon over twaalf maanden (wat overblijft nadat de activiteit is geïnd en de investeringen zijn betaald), tegenover +14,8 miljard een jaar eerder, door 94,8 miljard extra aankopen van uitrusting."
         },
         {
           "fr": "Jusqu'à environ 80 milliards de dollars : la nouvelle ligne de prêt d'Amazon pour acheter du matériel d'infrastructure, garantie par une partie de ce matériel ; chaque somme empruntée se rembourse en cinq ans. C'est un plafond : rien n'était encore emprunté au 30 septembre 2026.",
@@ -1304,7 +1711,8 @@
           "source": "Amazon (rapport trimestriel 10-Q)",
           "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
           "date": "2026-10-30",
-          "estimate": false
+          "estimate": false,
+          "nl": "Tot ongeveer 80 miljard dollar: de nieuwe kredietlijn van Amazon om infrastructuurmateriaal te kopen, gewaarborgd door een deel van dat materiaal; elk geleend bedrag wordt in vijf jaar terugbetaald. Het is een plafond: op 30 september 2026 was er nog niets geleend."
         },
         {
           "fr": "Près de la moitié des commandes restantes d'Oracle (contrats signés pas encore exécutés) viennent de contrats avec OpenAI ; en juillet 2026, S&P a abaissé la note d'Oracle à BBB-, un cran au-dessus de la catégorie spéculative.",
@@ -1312,7 +1720,8 @@
           "source": "Reuters (repris par Euronext)",
           "url": "https://live.euronext.com/en/financial-news/analysis-oracle-corp-goes-high-stakes-ratings-gamble-ai-strategy",
           "date": "2026-08-04",
-          "estimate": false
+          "estimate": false,
+          "nl": "Bijna de helft van de resterende bestellingen van Oracle (ondertekende contracten die nog niet uitgevoerd zijn) komt uit contracten met OpenAI; in juli 2026 verlaagde S&P de rating van Oracle tot BBB-, een trapje boven de speculatieve categorie."
         },
         {
           "fr": "Environ 85 cents par dollar : le prix auquel HSBC a revendu environ 300 millions de dollars de sa part d'un prêt de 18 milliards, qui finance un campus de data centers lié à Oracle.",
@@ -1320,7 +1729,8 @@
           "source": "Bloomberg (The Star)",
           "url": "https://www.thestar.com.my/business/business-news/2026/11/17/hsbc-sold-us300mil-troubled-data-centre-loan-at-discount",
           "date": "2026-11-17",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 85 cent per dollar: de prijs waaraan HSBC ongeveer 300 miljoen dollar van zijn deel in een lening van 18 miljard doorverkocht, die een campus van data centers gelinkt aan Oracle financiert."
         },
         {
           "fr": "Environ 500 millions de dollars de crédits liés à une douzaine de data centers : ING les a mis aux enchères sans trouver assez d'acheteurs.",
@@ -1328,7 +1738,8 @@
           "source": "Bloomberg Law",
           "url": "https://news.bloomberglaw.com/insurance/ings-500-million-data-center-loan-auction-stalls-on-low-bids",
           "date": "2026-11-20",
-          "estimate": false
+          "estimate": false,
+          "nl": "Ongeveer 500 miljoen dollar aan kredieten gelinkt aan een twaalftal data centers: ING bood ze te koop aan zonder voldoende kopers te vinden."
         },
         {
           "fr": "1 à 3 ans : la durée de vie économique du matériel d'IA, selon des informations de marché citées par la BCE, alors que les grands groupes amortissent leurs serveurs sur 5 à 6 ans dans leurs comptes.",
@@ -1336,7 +1747,8 @@
           "source": "BCE / ECB",
           "url": "https://www.ecb.europa.eu/press/financial-stability-publications/fsr/focus/2026/html/ecb.fsrbox202611_03~4fd1449eaa.en.html",
           "date": "2026-11",
-          "estimate": true
+          "estimate": true,
+          "nl": "1 tot 3 jaar: de economische levensduur van AI-materiaal, volgens marktinformatie die de ECB aanhaalt, terwijl de grote groepen hun servers in hun boekhouding over 5 tot 6 jaar afschrijven."
         },
         {
           "fr": "Octobre 2026 : le FMI avertit qu'un investissement et des profits plus faibles ou moins durables dans l'IA pourraient déclencher une correction des marchés, amplifiée par l'endettement.",
@@ -1344,7 +1756,8 @@
           "source": "FMI / IMF",
           "url": "https://www.imf.org/en/publications/gfsr/issues/2026/10/13/global-financial-stability-report-october-2026",
           "date": "2026-10-13",
-          "estimate": false
+          "estimate": false,
+          "nl": "Oktober 2026: het IMF waarschuwt dat lagere of minder duurzame investeringen en winsten in AI een correctie van de markten kunnen uitlokken, versterkt door de schuldenlast."
         },
         {
           "fr": "Octobre 2026 : Srini Ramaswamy, économiste de la Fed de Dallas, juge le financement des data centers un peu plus sûr, car garanti par la capacité de calcul elle-même, à condition que l'IA soit largement adoptée.",
@@ -1352,10 +1765,19 @@
           "source": "Fed de Dallas / Dallas Fed",
           "url": "https://www.dallasfed.org/research/swe/2026/swe2619",
           "date": "2026-10-07",
-          "estimate": false
+          "estimate": false,
+          "nl": "Oktober 2026: Srini Ramaswamy, econoom bij de Fed van Dallas, vindt de financiering van data centers iets veiliger, omdat ze gewaarborgd is door de rekencapaciteit zelf, op voorwaarde dat AI breed wordt aangenomen."
         }
       ],
-      "ordered": false
+      "ordered": false,
+      "nl": {
+        "title": "Data centers: financiering en risico op een zeepbel",
+        "summary": "Wie financiert de fabrieken van de AI, en wie draagt het risico?",
+        "principle": "Een data center voor AI is een gebouw vol servers met GPU's (chips die talloze kleine berekeningen tegelijk uitvoeren), dat veel elektriciteit vraagt en onophoudelijk gekoeld wordt: daar wordt een LLM getraind en geeft hij daarna zijn antwoorden.\n1. De reuzen betalen eerst uit hun eigen kas: Amazon, Microsoft, Alphabet (Google) en Meta investeren er honderden miljarden dollars per jaar in. Maar de rekening is nu hoger dan wat sommigen van hen binnenhalen: velen lenen.\n2. Meer en meer zien we dat de loutere handtekening van deze grote bedrijven, met tot nu toe recordwinsten, de banken niet meer volstaat om gerust te stellen. Ze vragen echte waarborgen op deze leningen van een nieuw soort, zowel door hun omvang als door de aard van de activiteiten die ze financieren. De gebouwen en de machines worden als onderpand gevraagd.\n3. De bedragen zijn van zo'n omvang, nooit eerder gezien, dat de banken niet kunnen volgen. Voor de banken zijn er twee zorgen: 1) de chips kunnen bij de volgende innovatie al verouderd zijn, terwijl de leningen die ze financieren over jaren lopen; en 2) de bankregels (Bazel) verplichten hen meer eigen vermogen vast te zetten voor deze uitzonderlijke leningen. Op deze schaal moeten meerdere kapitaalbronnen samengebracht worden. Er worden nieuwe financieringsconstructies gecreëerd (Hyperion): Meta ging samen met fondsen die door Blue Owl worden beheerd. Deze speciale constructie haalde 27,3 miljard dollar op bij obligatiebeleggers, via een plaatsing georganiseerd door Morgan Stanley. De projectvennootschap bouwt het data center en verhuurt het aan Meta. De huur helpt om de obligaties terug te betalen. Dit soort constructie maakt het mogelijk het geld van grote institutionele beleggers aan te boren, zoals verzekeraars en pensioenfondsen. Sommige banken zijn begonnen contracten door te verkopen, maar zonder succes of met korting, wat geen goed teken is. Zoeken de banken die AI financieren een uitweg? Moeilijk te zeggen. ING lanceerde een verkoop onder gesloten omslag van ongeveer 500 miljoen dollar aan leningen om zijn risico te verlichten en kapitaal vrij te maken, maar vond geen koper. HSBC verkocht ongeveer 300 miljoen door met korting. Société Générale probeert ook ongeveer 300 miljoen te verkopen, die de markt boven 90 cent per dollar waardeert, zonder dat er tot nu toe een verkoop is aangekondigd.\nHet IMF waarschuwt dat een daling van de AI-winsten de markten kan doen kelderen.",
+        "example": "Stel je voor dat een bank je genoeg leent om duizend spelconsoles te kopen, die jij verhuurt aan een grote keten van speelhallen. Je betaalt over vijf jaar terug, en de consoles dienen als waarborg: als je niet meer betaalt, neemt de bank ze terug. Maar na twee of drie jaar zijn ze achterhaald. Als de keten nieuwe wil, is je voorraad veel minder waard, en de waarborg van de bank ook. De bank, ongerust, verkoopt je lening met korting aan een fonds of een verzekeraar, die het risico aanvaardt in ruil voor de korting. Het risico is niet verdwenen: het is van hand veranderd. Dat is, in het klein, wat er met de data centers gebeurt.",
+        "pitfall": "",
+        "practice": ""
+      }
     }
   ]
 }

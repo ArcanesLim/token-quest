@@ -1,6 +1,6 @@
 # Token Quest
 
-Jeu de questionnaire à choix multiples, en anglais et en français (sélecteur FR | EN), pour apprendre le fonctionnement de l'IA, du code et des workflows IA. Usage personnel, société Arcanes.
+Jeu de questionnaire à choix multiples, en anglais, en français et en néerlandais (sélecteur FR | EN | NL), pour apprendre le fonctionnement de l'IA, du code et des workflows IA. Usage personnel, société Arcanes.
 
 En ligne : https://token-quest-roan.vercel.app (tout push sur `master` y est déployé par Vercel, projet `token-quest` de l'équipe « Advizio »).
 
@@ -34,6 +34,8 @@ Ajouter un objet dans la liste `questions` de `data/questions.json`, avec ses de
   "en": { "term": "…", "question": "…", "correct": "…", "distractors": ["…", "…", "…"],
           "principle": "…", "example": "…", "pitfall": "…", "practice": "…" },
   "fr": { "term": "… (terme anglais)", "question": "…", "correct": "…", "distractors": ["…", "…", "…"],
+          "principle": "…", "example": "…", "pitfall": "…", "practice": "…" },
+  "nl": { "term": "…", "question": "…", "correct": "…", "distractors": ["…", "…", "…"],
           "principle": "…", "example": "…", "pitfall": "…", "practice": "…" }
 }
 ```
@@ -53,7 +55,7 @@ Ajouter un objet dans la liste `questions` de `data/questions.json`, avec ses de
 | `pitfall` | « Le piège » : l'erreur classique, en une ou deux phrases ; `""` s'il n'y en a pas |
 | `practice` | « Dans ta pratique » : 1 à 3 actions applicables, mises en évidence (30 à 70 mots) ; `""` pour ne pas l'afficher |
 
-Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonne réponse ne doit pas être systématiquement la plus longue (le build bloque au-delà de 40 % des questions, dans chaque langue). Vocabulaire : lexique unique `data/lexique.json`, dans les deux langues. Le jargon technique garde sa forme (LLM, token, prompt, repository, merge, staging…), jamais traduit ni remplacé par un synonyme ; il est expliqué une fois entre parenthèses à sa première mention dans une carte de niveau Bases. Un synonyme interdit (« le modèle », « jeton », « dépôt »…) bloque le build ; le contenu entre parenthèses et les exceptions du lexique ne sont pas contrôlés. En français : tutoiement, espace insécable avant « : ; ? ! % » (le contrôle avertit sinon). Un nouveau thème s'ajoute dans la liste `themes` (`id`, puis `en` et `fr` avec `label` et `description`), sans toucher au code.
+Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonne réponse ne doit pas être systématiquement la plus longue (le build bloque au-delà de 40 % des questions, dans chaque langue). Vocabulaire : lexique unique `data/lexique.json`, dans les trois langues. Le jargon technique garde sa forme (LLM, token, prompt, repository, merge, staging…), jamais traduit ni remplacé par un synonyme ; il est expliqué une fois entre parenthèses à sa première mention dans une carte de niveau Bases. Un synonyme interdit (« le modèle », « jeton », « dépôt »…) bloque le build ; le contenu entre parenthèses et les exceptions du lexique ne sont pas contrôlés. En français : tutoiement, espace insécable avant « : ; ? ! % » (le contrôle avertit sinon). Un nouveau thème s'ajoute dans la liste `themes` (`id`, puis `en`, `fr` et `nl` avec `label` et `description`), sans toucher au code.
 
 ## Modifier l'onglet « Comprendre »
 
@@ -65,9 +67,9 @@ Les réponses sont mélangées à chaque affichage. Varier la longueur : la bonn
 | `updated` | Date de la dernière vérification des chiffres (`AAAA-MM-JJ`) |
 | `questions` | Au moins 3 identifiants de questions du quiz, joués par le bouton « Teste-toi » |
 | `ordered` | Facultatif ; `false` si les étapes du schéma ne se suivent pas (pastilles, pas de flèches) |
-| `schema` | `fr` et `en` : 2 à 8 étapes `{ "label", "detail" }`, même nombre dans les deux langues |
-| `fr`, `en` | `title`, `summary`, `principle`, `example`, `pitfall` (`""` s'il n'y en a pas), `practice` |
-| `figures` | Au moins 1 chiffre : `fr`, `en`, `source`, `url` (https), `date` (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`), `estimate` (`true` pour une estimation) |
+| `schema` | `fr`, `en` et `nl` : 2 à 8 étapes `{ "label", "detail" }`, même nombre dans les trois langues |
+| `fr`, `en`, `nl` | `title`, `summary`, `principle`, `example`, `pitfall` (`""` s'il n'y en a pas), `practice` |
+| `figures` | Au moins 1 chiffre : `fr`, `en`, `nl`, `source`, `url` (https), `date` (`AAAA`, `AAAA-MM` ou `AAAA-MM-JJ`), `estimate` (`true` pour une estimation) |
 
 Règle : aucun chiffre sans source, adresse et date ; une estimation dit qui estime. `scripts/validate-guide.mjs` contrôle ces champs, l'existence des questions liées et le lexique, et bloque le build en cas d'erreur.
 

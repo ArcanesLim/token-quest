@@ -230,10 +230,10 @@ function Part({ title, children }: { title: string; children: string }) {
   );
 }
 
-// « 2025-06 » → « juin 2025 » / « June 2025 » ; « 2026-12-05 » → « 5 décembre 2026 ».
+// « 2025-06 » → « juin 2025 » / « June 2025 » / « juni 2025 » ; « 2026-12-05 » → « 5 décembre 2026 ».
 function formatDate(date: string, lang: Lang) {
   const [y, m, d] = date.split("-").map(Number);
   if (!m) return String(y);
   const options: Intl.DateTimeFormatOptions = d ? { day: "numeric", month: "long", year: "numeric" } : { month: "long", year: "numeric" };
-  return new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", { ...options, timeZone: "UTC" }).format(Date.UTC(y, m - 1, d || 1));
+  return new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : lang === "nl" ? "nl-BE" : "en-GB", { ...options, timeZone: "UTC" }).format(Date.UTC(y, m - 1, d || 1));
 }

@@ -1,17 +1,26 @@
 // Bouton rond rouge, présent sur chaque écran : un clic ouvre un e-mail pour signaler ce qui cloche.
 // « BULLSHIT » suit l'arc du haut, « BUTTON » celui du bas. L'arc du bas est plus large (76 contre 50) :
 // son espacement de lettres est multiplié par 1,3 environ pour que l'écart paraisse le même.
+import type { Lang } from "@/lib/lang";
+
 const ADRESSE = "roos.cedric@gmail.com";
 // Écart ajouté entre les lettres de « BUTTON », dont l'arc est plus large que celui de « BULLSHIT ».
 const ECART_BUTTON = 9;
 
-export default function BullshitButton({ context, lang }: { context: string; lang: "fr" | "en" }) {
+export default function BullshitButton({ context, lang }: { context: string; lang: Lang }) {
   const subject = "Bullshit Button · Token Quest";
   const body =
     lang === "fr"
       ? `Écran : ${context}\n\nCe qui cloche :\n`
-      : `Screen: ${context}\n\nWhat's wrong:\n`;
-  const aide = lang === "fr" ? "Pas clair, erroné, aidez à améliorer le tutto. 🙂" : "Unclear, wrong, help improve the tutto. 🙂";
+      : lang === "nl"
+        ? `Scherm: ${context}\n\nWat er schort:\n`
+        : `Screen: ${context}\n\nWhat's wrong:\n`;
+  const aide =
+    lang === "fr"
+      ? "Pas clair, erroné, aidez à améliorer le tutto. 🙂"
+      : lang === "nl"
+        ? "Onduidelijk, fout? Help de boel verbeteren. 🙂"
+        : "Unclear, wrong, help improve the tutto. 🙂";
   const href = `mailto:${ADRESSE}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   return (
     <div className="mt-16 flex justify-center">
@@ -26,7 +35,7 @@ export default function BullshitButton({ context, lang }: { context: string; lan
       <a
         aria-describedby="bullshit-aide"
         href={href}
-        aria-label={lang === "fr" ? "Bullshit Button : envoyer un e-mail pour signaler un problème" : "Bullshit Button: send an email to report a problem"}
+        aria-label={lang === "fr" ? "Bullshit Button : envoyer un e-mail pour signaler un problème" : lang === "nl" ? "Bullshit Button: stuur een e-mail om een probleem te melden" : "Bullshit Button: send an email to report a problem"}
         className="group inline-block rounded-full transition hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink focus-visible:ring-offset-4 active:scale-95"
       >
         <svg viewBox="0 0 200 200" className="h-44 w-44 sm:h-52 sm:w-52" aria-hidden>

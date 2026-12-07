@@ -27,12 +27,14 @@ export type Question = {
   type: QuestionType;
   en: QuestionText;
   fr: QuestionText;
+  nl: QuestionText;
 };
 
 export type Theme = {
   id: string;
   en: { label: string; description: string };
   fr: { label: string; description: string };
+  nl: { label: string; description: string };
 };
 
 export const THEMES: Theme[] = raw.themes;

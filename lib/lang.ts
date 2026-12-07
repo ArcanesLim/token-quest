@@ -1,9 +1,9 @@
 // Langue de l'interface, gardée dans le navigateur (localStorage).
-// Première visite : français si le navigateur est en français, anglais sinon.
+// Première visite : français ou néerlandais si le navigateur l'est, anglais sinon.
 // Exposée comme un « store » externe pour useSyncExternalStore.
 
-export type Lang = "en" | "fr";
-export const LANGS: Lang[] = ["fr", "en"];
+export type Lang = "en" | "fr" | "nl";
+export const LANGS: Lang[] = ["fr", "en", "nl"];
 
 const KEY = "token-quest:lang";
 let cache: Lang | null = null;
@@ -12,11 +12,12 @@ const listeners = new Set<() => void>();
 function detect(): Lang {
   try {
     const saved = window.localStorage.getItem(KEY);
-    if (saved === "en" || saved === "fr") return saved;
+    if (saved === "en" || saved === "fr" || saved === "nl") return saved;
   } catch {
     // Stockage indisponible : on se rabat sur la langue du navigateur.
   }
-  return window.navigator.language?.toLowerCase().startsWith("fr") ? "fr" : "en";
+  const nav = window.navigator.language?.toLowerCase() ?? "";
+  return nav.startsWith("fr") ? "fr" : nav.startsWith("nl") ? "nl" : "en";
 }
 
 export function getLang(): Lang {

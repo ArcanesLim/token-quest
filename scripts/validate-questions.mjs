@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { ecartsLexique } from "./lexique.mjs";
 
 const FILE = new URL("../data/questions.json", import.meta.url);
-const LANGS = ["en", "fr"];
+const LANGS = ["en", "fr", "nl"];
 const LEVELS = ["basics", "practitioner", "expert"];
 const TYPES = ["definition", "distinction", "scenario"];
 const errors = [];
@@ -118,6 +118,6 @@ if (errors.length > 0) {
 }
 
 const count = (key, value) => data.questions.filter((q) => q[key] === value).length;
-console.log(`✓ ${data.questions.length} questions valides, en anglais et en français.`);
+console.log(`✓ ${data.questions.length} questions valides, en anglais, en français et en néerlandais.`);
 console.log(`  Thèmes : ${[...themeIds].map((t) => `${t} ${count("theme", t)}`).join(" · ")}`);
 console.log(`  Niveaux : ${LEVELS.map((l) => `${l} ${count("level", l)}`).join(" · ")}`);

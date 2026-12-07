@@ -313,6 +313,32 @@
         "motif": "\\brepo\\b",
         "utiliser": "repository"
       }
+    ],
+    "nl": [
+      {
+        "motif": "\\bopslagplaats(en)?\\b",
+        "utiliser": "repository"
+      },
+      {
+        "motif": "\\bcontextvenster(s)?\\b",
+        "utiliser": "context window"
+      },
+      {
+        "motif": "\\bsysteemprompt(s)?\\b",
+        "utiliser": "system prompt"
+      },
+      {
+        "motif": "\\b(groot )?taalmodel(len)?\\b",
+        "utiliser": "LLM"
+      },
+      {
+        "motif": "\\bzandbak(ken)?\\b",
+        "utiliser": "sandbox"
+      },
+      {
+        "motif": "\\bmodel(len)?\\b",
+        "utiliser": "LLM"
+      }
     ]
   },
   "exceptions": {
@@ -347,6 +373,13 @@
       "big paid models",
       "the engine behind",
       "a language model"
+    ],
+    "nl": [
+      "business models?",
+      "embeddingmodel(len)?",
+      "verdienmodel(len)?",
+      "Model Context Protocol",
+      "model parallelism"
     ]
   },
   "tolerances": {
@@ -356,6 +389,9 @@
       ],
       "en": [
         "\\bmodels?\\b"
+      ],
+      "nl": [
+        "\\bmodel(len)?\\b"
       ]
     },
     "llm-application": {
@@ -365,6 +401,9 @@
       ],
       "en": [
         "\\bmodels?\\b"
+      ],
+      "nl": [
+        "\\bmodel(len)?\\b"
       ]
     },
     "ferme-open-weight": {
@@ -374,6 +413,9 @@
       ],
       "en": [
         "\\bmodels?\\b"
+      ],
+      "nl": [
+        "\\bmodel(len)?\\b"
       ]
     },
     "etendre-llm": {
@@ -382,6 +424,9 @@
       ],
       "en": [
         "\\bmodels?\\b"
+      ],
+      "nl": [
+        "\\bmodel(len)?\\b"
       ]
     },
     "couts": {
@@ -392,6 +437,9 @@
       ],
       "en": [
         "\\bmodels?\\b"
+      ],
+      "nl": [
+        "\\bmodel(len)?\\b"
       ]
     }
   }

@@ -81,9 +81,11 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
             onClick={() => go(SECTIONS[index - 1].id)}
             aria-label={SECTIONS[index - 1][lang].title}
             title={SECTIONS[index - 1][lang].title}
-            className={`min-h-11 min-w-11 text-left text-5xl leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink ${sectionText(index)}`}
+            className={`flex min-h-11 min-w-11 items-center text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ink ${sectionText(index)}`}
           >
-            ⟵
+            <svg viewBox="0 0 48 24" className="h-8 w-14" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden>
+              <path d="M46 12H4M14 2 4 12l10 10" />
+            </svg>
           </button>
         ) : (
           <span />
@@ -94,9 +96,11 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
             onClick={() => go(SECTIONS[index + 1].id)}
             aria-label={SECTIONS[index + 1][lang].title}
             title={SECTIONS[index + 1][lang].title}
-            className={`min-h-11 min-w-11 text-right text-5xl leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink ${sectionText(index)}`}
+            className={`flex min-h-11 min-w-11 items-center justify-end text-right focus:outline-none focus-visible:ring-2 focus-visible:ring-ink ${sectionText(index)}`}
           >
-            ⟶
+            <svg viewBox="0 0 48 24" className="h-8 w-14" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="square" strokeLinejoin="miter" aria-hidden>
+              <path d="M2 12h42M34 2l10 10-10 10" />
+            </svg>
           </button>
         )}
       </nav>

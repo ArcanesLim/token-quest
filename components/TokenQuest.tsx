@@ -14,7 +14,7 @@ import {
   type Selection,
 } from "@/lib/game";
 import { STRINGS } from "@/lib/i18n";
-import { getLang, getServerLang, subscribeLang } from "@/lib/lang";
+import { getLang, getServerLang, setLang, subscribeLang, LANGS } from "@/lib/lang";
 import {
   getProgress,
   getServerProgress,
@@ -45,6 +45,19 @@ export default function TokenQuest() {
   // Onglet « Comprendre » : section ouverte, et section dont on joue le « Teste-toi ».
   const [guideOpen, setGuideOpen] = useState<string | null>(null);
   const [guideTest, setGuideTest] = useState<Section | null>(null);
+
+  // Lien direct : ?page=comprendre (ou apropos) et ?lang=fr (ou en, nl) ouvrent l'app sur cette page, dans cette langue.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.get("lang");
+    const found = LANGS.find((code) => code === wanted);
+    if (found) setLang(found);
+    const page = params.get("page");
+    // Lecture de l'adresse après le premier rendu : la page statique reste identique côté serveur et côté navigateur.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (page === "comprendre" || page === "learn") setScreen({ name: "learn" });
+    else if (page === "apropos" || page === "about") setScreen({ name: "about" });
+  }, []);
 
   // La langue de la page (lecteurs d'écran, césure) suit le sélecteur.
   useEffect(() => {

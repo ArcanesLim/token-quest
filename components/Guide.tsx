@@ -5,7 +5,7 @@ import type React from "react";
 import { SECTIONS, type Figure, type Section, type Step } from "@/lib/guide";
 import type { Strings } from "@/lib/i18n";
 import type { Lang } from "@/lib/lang";
-import { themeStyle, themeText } from "@/lib/themeStyle";
+import { themeStyle, themeDecoration } from "@/lib/themeStyle";
 
 // Onglet « Comprendre » : la liste des sections, puis une section ouverte avec son schéma,
 // le principe, un exemple, le piège, les chiffres sourcés, « Dans ta pratique » et « Teste-toi ».
@@ -13,7 +13,7 @@ import { themeStyle, themeText } from "@/lib/themeStyle";
 // Chaque section prend, à tour de rôle, la couleur d'un thème (jamais le noir, réservé au mélange).
 const SECTION_COLORS = ["llm", "prompting", "agents", "coding", "web", "security"];
 const sectionColor = (index: number) => themeStyle(SECTION_COLORS[index % SECTION_COLORS.length]);
-const sectionText = (index: number) => themeText(SECTION_COLORS[index % SECTION_COLORS.length]);
+const sectionDecoration = (index: number) => themeDecoration(SECTION_COLORS[index % SECTION_COLORS.length]);
 
 type Props = {
   lang: Lang;
@@ -76,14 +76,14 @@ export default function Guide({ lang, t, openId, onOpen, onTest }: Props) {
 
       <nav className="flex justify-between gap-4 border-t-2 border-ink pt-4 text-sm font-medium">
         {index > 0 ? (
-          <button type="button" onClick={() => go(SECTIONS[index - 1].id)} className={`min-h-11 text-left underline underline-offset-4 ${sectionText(index)}`}>
+          <button type="button" onClick={() => go(SECTIONS[index - 1].id)} className={`min-h-11 text-left underline decoration-4 underline-offset-4 ${sectionDecoration(index)}`}>
             ← {SECTIONS[index - 1][lang].title}
           </button>
         ) : (
           <span />
         )}
         {index < SECTIONS.length - 1 && (
-          <button type="button" onClick={() => go(SECTIONS[index + 1].id)} className={`min-h-11 text-right underline underline-offset-4 ${sectionText(index)}`}>
+          <button type="button" onClick={() => go(SECTIONS[index + 1].id)} className={`min-h-11 text-right underline decoration-4 underline-offset-4 ${sectionDecoration(index)}`}>
             {SECTIONS[index + 1][lang].title} →
           </button>
         )}

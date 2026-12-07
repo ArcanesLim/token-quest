@@ -14,17 +14,17 @@ export function themeStyle(id: string): string {
   return THEME_STYLE[id] ?? THEME_STYLE.all;
 }
 
-// Texte de la couleur du thème, sur fond blanc (liens de navigation entre fiches).
-const THEME_TEXT: Record<string, string> = {
-  all: "text-t-all",
-  llm: "text-t-llm",
-  prompting: "text-t-prompting",
-  agents: "text-t-agents",
-  coding: "text-t-coding",
-  web: "text-t-web",
-  security: "text-t-security",
+// Soulignement de la couleur du thème, texte noir (liens de navigation entre fiches).
+const THEME_DECORATION: Record<string, string> = {
+  all: "decoration-t-all",
+  llm: "decoration-t-llm",
+  prompting: "decoration-t-prompting",
+  agents: "decoration-t-agents",
+  coding: "decoration-t-coding",
+  web: "decoration-t-web",
+  security: "decoration-t-security",
 };
 
-export function themeText(id: string): string {
-  return THEME_TEXT[id] ?? THEME_TEXT.all;
+export function themeDecoration(id: string): string {
+  return THEME_DECORATION[id] ?? THEME_DECORATION.all;
 }

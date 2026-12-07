@@ -28,9 +28,10 @@ import Home from "@/components/Home";
 import LanguageToggle from "@/components/LanguageToggle";
 import Play from "@/components/Play";
 import Results from "@/components/Results";
+import Setup from "@/components/Setup";
 
 type Screen =
-  | { name: "home" | "learn" | "about" }
+  | { name: "home" | "setup" | "learn" | "about" }
   | { name: "play"; mode: Mode; deck: Card[]; run: number }
   | { name: "results"; mode: Mode; log: AnswerLog[]; bestStreak: number; newBest: boolean };
 
@@ -78,7 +79,7 @@ export default function TokenQuest() {
   }
 
   const contextLabel =
-    screen.name === "learn" ? (guideOpen ? `Comprendre / ${guideOpen}` : "Comprendre") : screen.name === "results" ? "Résultats" : screen.name === "about" ? "À propos" : "Accueil";
+    screen.name === "learn" ? (guideOpen ? `Comprendre / ${guideOpen}` : "Comprendre") : screen.name === "results" ? "Résultats" : screen.name === "about" ? "À propos" : screen.name === "setup" ? "Niveau" : "Accueil";
 
   const tab = screen.name === "about" ? "about" : screen.name === "learn" || ("mode" in screen && screen.mode === "guide") ? "learn" : "play";
 
@@ -120,11 +121,23 @@ export default function TokenQuest() {
           lang={lang}
           t={t}
           progress={progress}
+          onChoose={(theme) => {
+            setSelection({ ...selection, theme });
+            setScreen({ name: "setup" });
+            window.scrollTo({ top: 0 });
+          }}
+          onReview={() => start("review")}
+          reviewCount={reviewPool.length}
+        />
+      )}
+      {screen.name === "setup" && (
+        <Setup
+          lang={lang}
+          t={t}
           selection={selection}
           onSelect={setSelection}
           onStart={() => start("normal")}
-          onReview={() => start("review")}
-          reviewCount={reviewPool.length}
+          onBack={() => setScreen({ name: "home" })}
         />
       )}
       {screen.name === "play" && (

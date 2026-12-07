@@ -12,7 +12,6 @@ export type Strings = {
   progressLabel: string;
   answered: string;
   accuracy: string;
-  bestStreak: string;
   mastered: string;
   masteredHint: string;
   pct: (n: number) => string;
@@ -32,6 +31,7 @@ export type Strings = {
   reviewMistakes: (n: number) => string;
   reviewHintLabel: string;
   reviewHint: string;
+  changeTheme: string;
   reset: string;
   resetConfirm: string;
   quit: string;
@@ -93,7 +93,6 @@ const en: Strings = {
   progressLabel: "Your progress",
   answered: "Answered",
   accuracy: "Accuracy",
-  bestStreak: "Best streak",
   mastered: "Mastered",
   masteredHint: "A question counts as mastered once you answer it correctly twice in a row.",
   pct: (n) => `${n}%`,
@@ -118,6 +117,7 @@ const en: Strings = {
   reviewHintLabel: "About review",
   reviewHint:
     "Replays the questions you got wrong last time, across all themes and levels, until you get them right.",
+  changeTheme: "← Change theme",
   reset: "Reset progress",
   resetConfirm: "Click again to erase all progress",
   quit: "← Quit",
@@ -185,15 +185,14 @@ const en: Strings = {
 
 const fr: Strings = {
   title: "Token Quest — comprendre vraiment l'IA",
-  tagline: "Tout ce que tu n'as jamais voulu savoir sur l'IA, mais qu'on va te demander.",
+  tagline: "Tout ce que tu n'as jamais voulu savoir sur l'IA, mais qu'on te demande de savoir.",
   languageLabel: "Langue",
   moreInfo: "Plus d'infos",
   progressLabel: "Ta progression",
   answered: "Réponses",
   accuracy: "Réussite",
-  bestStreak: "Meilleure série",
   mastered: "Maîtrisées",
-  masteredHint: "Une question est maîtrisée dès que tu y réponds juste deux fois de suite.",
+  masteredHint: "Une question est maîtrisée dès que tu y réponds correctement deux fois de suite.",
   pct: (n) => `${n} %`,
   theme: "Thème",
   mixedLabel: "Mélange",
@@ -216,6 +215,7 @@ const fr: Strings = {
   reviewHintLabel: "À propos de la révision",
   reviewHint:
     "Rejoue les questions ratées à la dernière tentative, tous thèmes et niveaux confondus, jusqu'à ce que tu les réussisses.",
+  changeTheme: "← Changer de thème",
   reset: "Effacer la progression",
   resetConfirm: "Clique encore pour tout effacer",
   quit: "← Quitter",
